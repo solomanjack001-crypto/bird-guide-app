@@ -1,5 +1,7 @@
 # Birds API — backend
 
+**已上线（2026-11-17）：https://birds-api.solomanjack001.workers.dev**（经 Cloudflare 控制台部署，D1 birds-db 已绑定，feedback 实测可写）。仓库代码为源码真相，控制台里是打包后的单文件版；后续更新优先用 wrangler 部署，控制台粘贴为备选。
+
 薄 API 层，跑在 Cloudflare Workers 上。设计原则：**App 离线要用的数据全部在数据包里**（`data/pack/birds.sqlite`，按版本从 Release / R2 下载），后端只管小而动态的东西。后端挂了，App 查鸟、听叫声不受影响。
 
 ## 分层
