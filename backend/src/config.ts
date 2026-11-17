@@ -1,21 +1,21 @@
 // Datapack descriptor served by GET /v1/manifest.
-// Synced by hand from data/pack/manifest.json (datapack v1.0.0, built 2026-11-17).
+// Synced by hand from data/pack/manifest.json (datapack v1.1.0, built 2026-11-17).
 // When a new datapack ships: bump version, update hashes/sizes, and set
 // PACK_BASE_URL in wrangler.toml to the new download location.
 export const DATAPACK = {
   pack: "birds-datapack",
-  version: "1.0.0",
+  version: "1.1.0",
   built: "2026-11-17",
   taxonomy: "AviList v2026",
   sqlite: {
     file: "birds.sqlite",
     size_bytes: 58249216,
-    sha256: "b7998029f4633a8cfeb18a2b1608b0d9152e26451f975a10bc9aa9db7c6dbbcc",
+    sha256: "86a9032548c3281dc96e33bc2695eea2a4d7fb53532e06fdf379b67a5914edad",
   },
   sqlite_gz: {
     file: "birds.sqlite.gz",
-    size_bytes: 19187484,
-    sha256: "f5582577ade825e7347b9299ddd800238c0c2bfe2c87406b88cdeb6bb4f08cce",
+    size_bytes: 19219846,
+    sha256: "f0518893acdcc316457f7064002888cc2c374c4431379d1c4f856d8d521084e5",
   },
   counts: {
     species: 11011,

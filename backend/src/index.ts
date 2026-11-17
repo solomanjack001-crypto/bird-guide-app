@@ -32,7 +32,7 @@ interface QuizSeedItem {
 const seed = quizSeed as QuizSeedItem[];
 const API_VERSION = "0.1.0";
 const DEFAULT_PACK_BASE =
-  "https://github.com/solomanjack001-crypto/bird-guide-app/releases/download/datapack-v1";
+  "https://github.com/solomanjack001-crypto/bird-guide-app/releases/download/datapack-v1.1";
 
 function json(data: unknown, status = 200, cacheSeconds = 0): Response {
   const headers: Record<string, string> = {

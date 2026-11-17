@@ -50,6 +50,5 @@ npm run deploy            # 发布到 birds-api.<账号子域名>.workers.dev
 ## 已知取舍与待办
 
 - quiz 的答案随题目一起下发、App 本地判对错（休闲题库可接受；将来若做排行榜再改服务端判定）。
-- quiz 种子目前 15 种（EP01 的 16 种里有 1 种在 xeno-canto 的 3 条优选都没有直链音频）；叫声覆盖扩到中国常见种后，改由数据生产线生成 `quiz_seed.json`。
-- 数据包 v1.1 待修：iNaturalist 的 16 条 featured 叫声在库里只有观察页链接、没有音频直链（`file_url` 为空），补齐后 quiz 可优先用 CC BY 的 featured 集。
+- quiz 种子为 EP01 的 16 种 featured 集（iNaturalist，全部 CC BY 4.0、带音频直链；数据包 v1.1 起）。注意黄鹂（Oriolus chinensis）在 xeno-canto 被禁下载，只能用这条 iNaturalist 录音。叫声覆盖扩到中国常见种后，改由数据生产线生成 `quiz_seed.json`。
 - 数据包下载地址由 `wrangler.toml` 的 `PACK_BASE_URL` 控制，迁 R2 只改这一行，不动代码。
