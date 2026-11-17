@@ -1,5 +1,12 @@
 # App Store 上架清单
 
+## 账号节奏（2026-11-17 定）
+
+1. **现在**：注册 xeno-canto（免费，2 分钟）→ API Key 经安全录入给 Bodhi，解锁数据包 v1 的全量叫声匹配
+2. **开发期**：只用免费 Apple ID（Personal Team）在 Xcode 模拟器 + 泉自己 iPhone 上跑，不花钱
+3. **MVP 接近完成时**（数据包 v1 + 核心页面可跑通后再办）：注册 Apple Developer Program，$99/年从付款成功起算 365 天，早办纯浪费；预留 1-2 周给注册审核与可能的身份验证
+4. **开发者账号到手当天**：在 App Store Connect 建 App 记录抢注上架名——「Birds」单名大概率已被占（上架名全球唯一），备选加长名「Birds · 世界鸟类图鉴」一类，App 内显示名仍叫 Birds
+
 ## 须泉本人办（Bodhi 代办不了）
 
 - [ ] Apple Developer Program：$99/年，本人身份注册（付款需能过验证的 Visa/Mastercard 实体卡最稳）
