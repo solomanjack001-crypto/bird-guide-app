@@ -20,9 +20,10 @@ xcuserdata/
 Pods/
 Carthage/Build/
 
-# Data - large assets not in git
-data-pipeline/raw/
-data-pipeline/output/*.sqlite
+# Data - large assets not in git (datapack ships as GitHub Release assets)
+data/raw/
+data/pack/*.sqlite
+data/pack/_*.json
 *.mp3
 *.wav
 *.m4a
