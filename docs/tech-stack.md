@@ -18,9 +18,9 @@
 - 不租传统服务器：数据包/图片/音频走静态分发（见上），动态需求只有每日一鸟、题库、反馈、远程配置
 - API 层：Cloudflare Workers（TypeScript），骨架已建于仓库 `backend/`，接口 manifest / daily-bird / quiz / feedback，本地实测通过；部署需泉的 Cloudflare 登录（一次性）
 - 动态数据：Cloudflare D1（托管 SQLite），只放排期/反馈/配置小表；物种大数据永远留在数据包里，App 离线可用、后端故障不影响核心功能
-- 仓库 monorepo：`Birds/`（前端，待建）+ `backend/` + `data/`
+- 仓库 monorepo：`Birds/`（前端，骨架已建）+ `backend/` + `data/`
 
 ## 待定
 
-- [ ] 最低 iOS 版本（建议 iOS 17，SwiftData 可用）
-- [ ] Bundle ID（建议 com.solomanjack.birds，办开发者账号时定稿）
+- [x] 最低 iOS 版本：工程已按 iOS 17 建（2026-11-17 骨架），如需改在工程设置里调
+- [x] Bundle ID：工程已用 com.solomanjack.birds，办开发者账号时定稿
