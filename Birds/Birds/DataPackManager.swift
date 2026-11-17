@@ -89,7 +89,17 @@ final class DataPackManager: ObservableObject {
     // MARK: - gzip
 
     /// Inflates a .gz file (RFC 1952) with the Compression framework's
-    /// raw-DEFLATE stream decoder, writing to disk in chunks.
+    /// zlib stream decoder, writing to disk in chunks.
+    ///
+    /// NOTE: `COMPRESSION_ZLIB` decodes a zlib (RFC 1950) stream, not raw
+    /// DEFLATE — feeding it the bare payload fails with "incorrect header
+    /// check", so a first launch would download fine and then die in
+    /// unpacking every time. The stream fed to the decoder is therefore
+    /// rebuilt as zlib: the 2-byte header `78 9C`, then the raw DEFLATE
+    /// payload, then the 4-byte Adler-32 of the decompressed bytes. The
+    /// Adler-32 can only be known once the output exists, so it is
+    /// accumulated while writing and fed last, with FINALIZE; the decoder
+    /// verifies it and reports END only on a match.
     static func gunzip(source: URL, destination: URL) throws {
         let data = try Data(contentsOf: source)
         guard data.count > 18, data[0] == 0x1f, data[1] == 0x8b, data[2] == 8 else {
@@ -110,7 +120,9 @@ final class DataPackManager: ObservableObject {
             offset += 1
         }
         if flags & 0x02 != 0 { offset += 2 } // FHCRC
-        let deflate = [UInt8](data.subdata(in: offset..<(data.count - 8)))
+        // zlib header + raw DEFLATE payload; the Adler-32 trailer is
+        // appended after decoding, once the output is known.
+        let input = [UInt8]([0x78, 0x9C]) + [UInt8](data.subdata(in: offset..<(data.count - 8)))
 
         FileManager.default.createFile(atPath: destination.path, contents: nil)
         let out = try FileHandle(forWritingTo: destination)
@@ -124,33 +136,76 @@ final class DataPackManager: ObservableObject {
 
         let chunkSize = 1 << 20
         var outBuffer = [UInt8](repeating: 0, count: chunkSize)
+        var adlerA: UInt32 = 1
+        var adlerB: UInt32 = 0
+
+        func writeProduced(_ count: Int) throws {
+            guard count > 0 else { return }
+            try out.write(contentsOf: Data(outBuffer[0..<count]))
+            for byte in outBuffer[0..<count] {
+                adlerA = (adlerA + UInt32(byte)) % 65521
+                adlerB = (adlerB + adlerA) % 65521
+            }
+        }
+
         var srcIndex = 0
         var status = COMPRESSION_STATUS_OK
-        while status != COMPRESSION_STATUS_END {
+        while status == COMPRESSION_STATUS_OK {
             if stream.src_size == 0 {
-                let end = min(srcIndex + chunkSize, deflate.count)
+                if srcIndex >= input.count { break } // all input fed; Adler goes next
+                let end = min(srcIndex + chunkSize, input.count)
                 stream.src_size = end - srcIndex
                 srcIndex = end
             }
-            let finished = srcIndex >= deflate.count && stream.src_size == 0
-            status = deflate.withUnsafeBufferPointer { srcBuf in
+            status = input.withUnsafeBufferPointer { srcBuf in
                 outBuffer.withUnsafeMutableBufferPointer { dstBuf in
                     stream.src_ptr = srcBuf.baseAddress!.advanced(by: srcIndex - stream.src_size)
                     stream.dst_ptr = dstBuf.baseAddress!
                     stream.dst_size = chunkSize
-                    return compression_stream_process(&stream, finished ? Int32(COMPRESSION_STREAM_FINALIZE.rawValue) : 0)
+                    return compression_stream_process(&stream, 0)
                 }
             }
             guard status == COMPRESSION_STATUS_OK || status == COMPRESSION_STATUS_END else {
                 throw URLError(.cannotDecodeContentData)
             }
-            let produced = chunkSize - stream.dst_size
-            if produced > 0 {
-                try out.write(contentsOf: Data(outBuffer[0..<produced]))
+            try writeProduced(chunkSize - stream.dst_size)
+        }
+        if status == COMPRESSION_STATUS_END {
+            return // lenient decoder finished without the trailer; output is written
+        }
+        guard status == COMPRESSION_STATUS_OK else {
+            throw URLError(.cannotDecodeContentData)
+        }
+
+        // Feed the Adler-32 trailer (big-endian) and finalize; the decoder
+        // verifies it and reports END only on a match. Looped because one
+        // call may fill the output buffer before reaching END.
+        let adler = (adlerB << 16) | adlerA
+        var trailer = [
+            UInt8((adler >> 24) & 0xFF), UInt8((adler >> 16) & 0xFF),
+            UInt8((adler >> 8) & 0xFF), UInt8(adler & 0xFF),
+        ]
+        var trailerStatus = COMPRESSION_STATUS_OK
+        var trailerRounds = 0
+        while trailerStatus == COMPRESSION_STATUS_OK, trailerRounds < 16 {
+            trailerRounds += 1
+            let firstRound = trailerRounds == 1
+            trailerStatus = trailer.withUnsafeMutableBufferPointer { buf in
+                outBuffer.withUnsafeMutableBufferPointer { dstBuf in
+                    stream.src_ptr = buf.baseAddress!
+                    stream.src_size = firstRound ? buf.count : 0
+                    stream.dst_ptr = dstBuf.baseAddress!
+                    stream.dst_size = chunkSize
+                    return compression_stream_process(&stream, Int32(COMPRESSION_STREAM_FINALIZE.rawValue))
+                }
             }
-            if finished && status == COMPRESSION_STATUS_OK && produced == 0 {
+            guard trailerStatus == COMPRESSION_STATUS_OK || trailerStatus == COMPRESSION_STATUS_END else {
                 throw URLError(.cannotDecodeContentData)
             }
+            try writeProduced(chunkSize - stream.dst_size)
+        }
+        guard trailerStatus == COMPRESSION_STATUS_END else {
+            throw URLError(.cannotDecodeContentData)
         }
     }
 }
