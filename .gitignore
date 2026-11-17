@@ -1,0 +1,41 @@
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+app/*.lock
+
+# Android
+app/android/.gradle/
+app/android/local.properties
+*.keystore
+*.jks
+
+# iOS
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+*.xcworkspace
+
+# Data - large assets not in git
+data-pipeline/raw/
+data-pipeline/output/*.sqlite
+*.mp3
+*.wav
+*.m4a
+!docs/**
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secrets
+.env
+*.pem
+secrets.*
