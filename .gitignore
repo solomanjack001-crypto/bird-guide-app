@@ -1,25 +1,24 @@
-# Flutter
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-.pub-cache/
-.pub/
+# Xcode / Swift
 build/
-app/*.lock
-
-# Android
-app/android/.gradle/
-app/android/local.properties
-*.keystore
-*.jks
-
-# iOS
-app/ios/Pods/
-app/ios/.symlinks/
-app/ios/Flutter/Flutter.framework
-app/ios/Flutter/Flutter.podspec
+DerivedData/
+*.xcuserstate
+xcuserdata/
 *.xcworkspace
+!default.xcworkspace
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# CocoaPods / Carthage
+Pods/
+Carthage/Build/
 
 # Data - large assets not in git
 data-pipeline/raw/
