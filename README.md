@@ -1,6 +1,6 @@
-# bird-guide-app
+# Birds
 
-能听叫声的世界鸟类图鉴 — World Bird Guide with Calls
+能听叫声的世界鸟类图鉴 — World Bird Guide with Calls（仓库名 bird-guide-app，App 名 Birds）
 
 介绍全世界 11,011 种鸟类的图鉴 App：每种有图、有中文名、有分类与分布，还能听叫声、练听声辨鸟。目标上架 Apple App Store，与小红书「史前巨兽」鸟叫短视频系列共用数据底座、互相导流。
 
@@ -37,18 +37,18 @@ bird-guide-app/
 │   ├── data-pipeline.md     # 数据管道：贴纸+叫声 -> App 数据库
 │   ├── appstore-checklist.md # 上架清单（账号、审核、隐私政策）
 │   └── roadmap.md           # 里程碑与排期
-├── app/                     # Flutter 工程（待技术路线拍板后初始化）
+├── Birds/                   # SwiftUI 工程（Xcode，待数据包 v1 后初始化）
 └── data-pipeline/           # 数据合成脚本（待数据包 v1 启动）
 ```
 
-## 待拍板（泉）
+## 已拍板（泉，2026-11-17）
 
-1. App 名字：闻鸟 / 万鸟谱 / 鸟叫图鉴 / 清晨鸟叫 / 另定
-2. 技术路线：Flutter（建议）vs SwiftUI
-3. 平台：先只 iOS vs iOS+Android 一起
-4. 账号节奏：xeno-canto 注册、Apple Developer Program（$99/年）何时办
+1. App 名字：**Birds**（注意：App Store 上架名须全球唯一，「Birds」单名大概率已被占，上架时用加长唯一名如「Birds · 世界鸟类图鉴」，App 内显示名仍为 Birds）
+2. 技术路线：**SwiftUI 原生**
+3. 平台：**只做 iOS**
+4. 账号节奏：xeno-canto 现在就办（免费、解锁数据）；Apple Developer Program 等 MVP 接近完成时再办（$99/年从付款起算，开发期用免费 Apple ID 即可跑模拟器和真机）
 
-拍板后第一步：Bodhi 建 App 专用数据包 v1（全量索引 + 中国常见种叫声先行）。
+第一步：Bodhi 建 App 专用数据包 v1（全量索引 + 中国常见种叫声先行）。
 
 ## 关联
 
