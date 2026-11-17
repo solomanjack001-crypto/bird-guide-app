@@ -14,7 +14,7 @@ compatibility_date = "2025-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "birds-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "1b24f308-c99c-4a5f-b5bf-8b0745660344"
 
 [vars]
 # Where the current datapack lives. Today: GitHub Release datapack-v1.
