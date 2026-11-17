@@ -1,0 +1,28 @@
+# Birds API - Cloudflare Worker
+# Deploy:  npm run deploy        (needs `npx wrangler login` once, on 泉's Mac)
+# Local:   npm run dev           (runs fully local, D1 included, no login needed)
+name = "birds-api"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+# --- D1 (dynamic small data: daily-bird schedule, feedback, config) ---
+# Create once with:  npm run db:create
+# Then paste the returned database_id below and apply schema:
+#   npm run db:schema:remote
+# Until database_id is filled in, the Worker still runs: endpoints that need
+# the DB fall back gracefully (daily-bird rotation, feedback accepted-but-not-stored).
+[[d1_databases]]
+binding = "DB"
+database_name = "birds-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+# Where the current datapack lives. Today: GitHub Release datapack-v1.
+# Later: point this at Cloudflare R2 (e.g. https://cdn.tangoai.club/packs/v1) - no code change.
+PACK_BASE_URL = "https://github.com/solomanjack001-crypto/bird-guide-app/releases/download/datapack-v1"
+
+# --- R2 (planned, not yet bound) ---
+# Static assets later: sticker mirror + featured call audio + datapack files.
+# [[r2_buckets]]
+# binding = "ASSETS"
+# bucket_name = "birds-assets"

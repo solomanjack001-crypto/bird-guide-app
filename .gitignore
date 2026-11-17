@@ -39,3 +39,9 @@ data/pack/_*.json
 .env
 *.pem
 secrets.*
+
+# Backend (Cloudflare Workers)
+backend/node_modules/
+backend/.wrangler/
+backend/.dev.vars
+data/pack/*.sqlite.gz

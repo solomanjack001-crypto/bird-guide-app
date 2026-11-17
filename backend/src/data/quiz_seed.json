@@ -1,0 +1,167 @@
+[
+ {
+  "species_id": "Acridotheres_cristatellus",
+  "audio_url": "https://xeno-canto.org/1098649/download",
+  "call_type": "song",
+  "license": "CC BY-NC-SA 4.0",
+  "recordist": "Bo Shunqi 薄顺奇",
+  "page_url": "https://xeno-canto.org/1098649",
+  "scientific_name": "Acridotheres cristatellus",
+  "name_zh": "八哥",
+  "name_en": "Crested Myna"
+ },
+ {
+  "species_id": "Cuculus_canorus",
+  "audio_url": "https://xeno-canto.org/1107501/download",
+  "call_type": "song",
+  "license": "CC BY-NC-SA 4.0",
+  "recordist": "Jacobo Ramil Millarengo",
+  "page_url": "https://xeno-canto.org/1107501",
+  "scientific_name": "Cuculus canorus",
+  "name_zh": "大杜鹃",
+  "name_en": "Common Cuckoo"
+ },
+ {
+  "species_id": "Cuculus_micropterus",
+  "audio_url": "https://xeno-canto.org/1067889/download",
+  "call_type": "song",
+  "license": "CC BY-NC-ND 4.0",
+  "recordist": "Hans Matheve",
+  "page_url": "https://xeno-canto.org/1067889",
+  "scientific_name": "Cuculus micropterus",
+  "name_zh": "四声杜鹃",
+  "name_en": "Indian Cuckoo"
+ },
+ {
+  "species_id": "Cyanopica_cyanus",
+  "audio_url": "https://xeno-canto.org/1143659/download",
+  "call_type": "call",
+  "license": "CC BY-NC-ND 4.0",
+  "recordist": "Ding Li Yong",
+  "page_url": "https://xeno-canto.org/1143659",
+  "scientific_name": "Cyanopica cyanus",
+  "name_zh": "灰喜鹊",
+  "name_en": "Azure-winged Magpie"
+ },
+ {
+  "species_id": "Dendrocopos_major",
+  "audio_url": "https://xeno-canto.org/1175420/download",
+  "call_type": "call",
+  "license": "CC BY-NC-ND 4.0",
+  "recordist": "Ulf Elman",
+  "page_url": "https://xeno-canto.org/1175420",
+  "scientific_name": "Dendrocopos major",
+  "name_zh": "大斑啄木鸟",
+  "name_en": "Great Spotted Woodpecker"
+ },
+ {
+  "species_id": "Dicrurus_macrocercus",
+  "audio_url": "https://xeno-canto.org/1044773/download",
+  "call_type": "call",
+  "license": "CC BY-NC-SA 4.0",
+  "recordist": "Peter Ericsson",
+  "page_url": "https://xeno-canto.org/1044773",
+  "scientific_name": "Dicrurus macrocercus",
+  "name_zh": "黑卷尾",
+  "name_en": "Black Drongo"
+ },
+ {
+  "species_id": "Eudynamys_scolopaceus",
+  "audio_url": "https://xeno-canto.org/1192339/download",
+  "call_type": "call",
+  "license": "CC BY-NC-SA 4.0",
+  "recordist": "Uku Paal",
+  "page_url": "https://xeno-canto.org/1192339",
+  "scientific_name": "Eudynamys scolopaceus",
+  "name_zh": "噪鹃",
+  "name_en": "Asian Koel"
+ },
+ {
+  "species_id": "Motacilla_alba",
+  "audio_url": "https://xeno-canto.org/1154501/download",
+  "call_type": "call",
+  "license": "CC BY-NC-SA 4.0",
+  "recordist": "David Darrell-Lambert",
+  "page_url": "https://xeno-canto.org/1154501",
+  "scientific_name": "Motacilla alba",
+  "name_zh": "白鹡鸰",
+  "name_en": "White Wagtail"
+ },
+ {
+  "species_id": "Passer_montanus",
+  "audio_url": "https://xeno-canto.org/1184679/download",
+  "call_type": "call",
+  "license": "CC BY-NC-SA 4.0",
+  "recordist": "Walter Wallner",
+  "page_url": "https://xeno-canto.org/1184679",
+  "scientific_name": "Passer montanus",
+  "name_zh": "麻雀",
+  "name_en": "Eurasian Tree Sparrow"
+ },
+ {
+  "species_id": "Phoenicurus_auroreus",
+  "audio_url": "https://xeno-canto.org/1107832/download",
+  "call_type": "song",
+  "license": "CC BY-NC-SA 4.0",
+  "recordist": "Zhen niu",
+  "page_url": "https://xeno-canto.org/1107832",
+  "scientific_name": "Phoenicurus auroreus",
+  "name_zh": "北红尾鸲",
+  "name_en": "Daurian Redstart"
+ },
+ {
+  "species_id": "Pica_serica",
+  "audio_url": "https://xeno-canto.org/1147769/download",
+  "call_type": "call",
+  "license": "CC BY-NC-ND 4.0",
+  "recordist": "Peter Boesman",
+  "page_url": "https://xeno-canto.org/1147769",
+  "scientific_name": "Pica serica",
+  "name_zh": "喜鹊",
+  "name_en": "Oriental Magpie"
+ },
+ {
+  "species_id": "Pycnonotus_sinensis",
+  "audio_url": "https://xeno-canto.org/1174970/download",
+  "call_type": "song",
+  "license": "CC BY-NC-SA 4.0",
+  "recordist": "Bo Shunqi 薄顺奇",
+  "page_url": "https://xeno-canto.org/1174970",
+  "scientific_name": "Pycnonotus sinensis",
+  "name_zh": "白头鹎",
+  "name_en": "Light-vented Bulbul"
+ },
+ {
+  "species_id": "Spilopelia_chinensis",
+  "audio_url": "https://xeno-canto.org/1030898/download",
+  "call_type": "song",
+  "license": "CC BY-NC-ND 4.0",
+  "recordist": "Peter Boesman",
+  "page_url": "https://xeno-canto.org/1030898",
+  "scientific_name": "Spilopelia chinensis",
+  "name_zh": "珠颈斑鸠",
+  "name_en": "Spotted Dove"
+ },
+ {
+  "species_id": "Turdus_mandarinus",
+  "audio_url": "https://xeno-canto.org/1180530/download",
+  "call_type": "song",
+  "license": "CC BY-NC-SA 4.0",
+  "recordist": "Bo Shunqi 薄顺奇",
+  "page_url": "https://xeno-canto.org/1180530",
+  "scientific_name": "Turdus mandarinus",
+  "name_zh": "乌鸫",
+  "name_en": "Chinese Blackbird"
+ },
+ {
+  "species_id": "Upupa_epops",
+  "audio_url": "https://xeno-canto.org/1029700/download",
+  "call_type": "song",
+  "license": "CC BY-NC-ND 4.0",
+  "recordist": "Frank Lambert",
+  "page_url": "https://xeno-canto.org/1029700",
+  "scientific_name": "Upupa epops",
+  "name_zh": "戴胜",
+  "name_en": "Common Hoopoe"
+ }
+]
