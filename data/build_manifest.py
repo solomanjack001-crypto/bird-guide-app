@@ -28,7 +28,7 @@ def main() -> None:
 
     manifest = {
         "pack": "birds-datapack",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "built": date.today().isoformat(),
         "taxonomy": "AviList v2026",
         "upstream": {
