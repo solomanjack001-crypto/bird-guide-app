@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Tab 3 播放： now-playing card (or empty state), 猜叫声 entry,
-/// and a quick-listen list of featured species.
+/// Tab 3 播放： now-playing card (or empty state) + 快速播放 list
+/// (each featured species' best recording, prototype v2 layout).
 struct PlayTabView: View {
     let db: BirdDatabase
     @EnvironmentObject var audio: AudioPlayer
@@ -12,8 +12,7 @@ struct PlayTabView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     nowSection
-                    quizEntry
-                    quickListen
+                    quickPlay
                 }
                 .padding(16)
             }
@@ -55,67 +54,111 @@ struct PlayTabView: View {
                 }
                 .buttonStyle(.plain)
             } else {
-                VStack(spacing: 8) {
-                    Image(systemName: "waveform")
-                        .font(.system(size: 36))
+                VStack(spacing: 10) {
+                    Image(systemName: "headphones")
+                        .font(.system(size: 30))
                         .foregroundStyle(Color.inkSub)
-                    Text("还没有在播的录音")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.inkSub)
-                    Text("在图鉴里点任意一条叫声，就会从这里接着听")
+                        .frame(width: 76, height: 76)
+                        .background(Color.searchFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    Text("还没有在播放")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(Color.ink)
+                    Text("从发现页随机听一鸟，或在详情页播放录音")
                         .font(.caption)
                         .foregroundStyle(Color.inkSub)
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 20)
+                .padding(.vertical, 24)
                 .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
         }
     }
 
-    private var quizEntry: some View {
-        NavigationLink {
-            QuizView()
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "ear")
-                    .font(.system(size: 22))
-                    .foregroundStyle(.white)
-                    .frame(width: 44, height: 44)
-                    .background(Color.moss, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("猜叫声")
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundStyle(Color.ink)
-                    Text("听音辨鸟，五题一组")
-                        .font(.caption)
-                        .foregroundStyle(Color.inkSub)
-                }
+    private var quickPlay: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                SectionTitle(text: "快速播放")
                 Spacer()
-                Image(systemName: "chevron.right")
+                Text("每物种质量最高一条")
                     .font(.caption)
                     .foregroundStyle(Color.inkSub)
             }
-            .padding(12)
-            .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        }
-        .buttonStyle(.plain)
-    }
-
-    private var quickListen: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: "精选速听")
             LazyVStack(spacing: 8) {
                 ForEach(featured) { sp in
-                    NavigationLink {
-                        SpeciesDetailView(db: db, speciesId: sp.id)
-                    } label: {
-                        SpeciesListRow(species: sp, db: db)
-                    }
-                    .buttonStyle(.plain)
+                    QuickPlayRow(species: sp, db: db)
                 }
             }
         }
+    }
+}
+
+/// One quick-play row: sticker, name, 「XC… · 类型 · 时长」, pale-green
+/// circular play button; tapping the row opens the species page.
+struct QuickPlayRow: View {
+    let species: SpeciesSummary
+    let db: BirdDatabase
+    @EnvironmentObject var audio: AudioPlayer
+    @State private var call: BirdCall?
+
+    var body: some View {
+        HStack(spacing: 12) {
+            NavigationLink {
+                SpeciesDetailView(db: db, speciesId: species.id)
+            } label: {
+                HStack(spacing: 12) {
+                    StickerView(urlString: species.stickerURL, size: 48)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(species.displayName)
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(Color.ink)
+                            .lineLimit(1)
+                        if let call {
+                            Text(subline(call))
+                                .font(.caption)
+                                .foregroundStyle(Color.inkSub)
+                                .lineLimit(1)
+                        }
+                    }
+                    Spacer(minLength: 4)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            Button {
+                play()
+            } label: {
+                Image(systemName: isCurrent && audio.isPlaying ? "pause.fill" : "play.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(Color.moss)
+                    .frame(width: 48, height: 48)
+                    .background(Color.mossTint, in: Circle())
+            }
+            .buttonStyle(.plain)
+            .disabled(call?.fileURL == nil)
+        }
+        .padding(10)
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .onAppear { if call == nil { call = db.bestCall(for: species.id) } }
+    }
+
+    private func subline(_ call: BirdCall) -> String {
+        var parts = [call.shortRef, call.displayType]
+        if let len = call.lengthText { parts.append(len) }
+        return parts.joined(separator: " · ")
+    }
+
+    private var isCurrent: Bool { audio.nowPlaying?.speciesId == species.id }
+
+    private func play() {
+        if isCurrent {
+            audio.togglePlayPause()
+            return
+        }
+        guard let call, let url = call.fileURL else { return }
+        audio.play(NowPlaying(url: url, title: species.displayName,
+                              subtitle: call.displayType,
+                              speciesId: species.id, stickerURL: species.stickerURL,
+                              licenseLine: call.licenseLine))
     }
 }

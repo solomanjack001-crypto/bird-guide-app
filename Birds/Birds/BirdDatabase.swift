@@ -141,9 +141,11 @@ final class BirdDatabase {
     }
 
     private var enrichedSpeciesSQL: String {
+        // xc_count exists only in datapack v1.3+; fall back to NULL there.
         """
         SELECT s.id, s.name_zh, s.name_en, s.scientific_name, s.family_en, s.family_zh,
                st.cdn_url AS sticker_url, cv.iucn AS iucn,
+               \(hasXcCount ? "s.xc_count" : "NULL") AS xc_count,
                (SELECT COUNT(*) FROM calls c WHERE c.species_id = s.id) AS call_count
         FROM species s
         LEFT JOIN stickers st ON st.species_id = s.id
@@ -159,8 +161,19 @@ final class BirdDatabase {
                        iucn: str(row, "iucn"),
                        stickerURL: str(row, "sticker_url"),
                        callCount: Int(dbl(row, "call_count") ?? 0),
+                       xcCount: Int(dbl(row, "xc_count") ?? 0),
                        familyZh: str(row, "family_zh"),
                        familyEn: str(row, "family_en"))
+    }
+
+    /// Sticker of the first species (by sequence) in an order — used as
+    /// the 分类速览 thumbnail on the Discover tab.
+    func firstSticker(inOrder orderEn: String) -> String? {
+        query("""
+            SELECT st.cdn_url AS url FROM species s
+            JOIN stickers st ON st.species_id = s.id
+            WHERE s.order_en = ? ORDER BY s.seq LIMIT 1
+            """, [orderEn]).first.flatMap { str($0, "url") }
     }
 
     // MARK: - Calls

@@ -32,9 +32,10 @@ struct MiniPlayerBar: View {
                     audio.togglePlayPause()
                 } label: {
                     Image(systemName: audio.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.system(size: 18))
+                        .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(Color.moss)
                         .frame(width: 40, height: 40)
+                        .background(Color.mossTint, in: Circle())
                 }
                 .buttonStyle(.plain)
                 Button {

@@ -38,11 +38,17 @@ struct RootView: View {
                     PlayTabView(db: db)
                         .tabItem { Label("播放", systemImage: "waveform") }
                         .tag(2)
+                    QuizView()
+                        .tabItem { Label("猜叫声", systemImage: "ear") }
+                        .tag(3)
                     MineView(db: db)
                         .tabItem { Label("我的", systemImage: "person.crop.circle") }
-                        .tag(3)
+                        .tag(4)
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .switchToGuideSearch)) { _ in
+                    selectedTab = 1
+                }
+                .onReceive(NotificationCenter.default.publisher(for: .switchToGuideTab)) { _ in
                     selectedTab = 1
                 }
                 .tint(Color.moss)

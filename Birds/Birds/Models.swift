@@ -18,6 +18,10 @@ struct SpeciesSummary: Identifiable, Hashable {
     var iucn: String? = nil
     var stickerURL: String? = nil
     var callCount: Int = 0
+    /// Total recordings on xeno-canto (datapack v1.3+); 0 when unknown.
+    var xcCount: Int = 0
+    /// Count shown on cards: XC total when known, else local picks.
+    var displayCallCount: Int { xcCount > 0 ? xcCount : callCount }
     var familyZh: String? = nil
     var familyEn: String? = nil
 
@@ -44,6 +48,11 @@ struct BirdCall: Identifiable {
     let isFeatured: Bool
 
     var sourceName: String { source == "xeno-canto" ? "xeno-canto" : "iNaturalist" }
+
+    /// Short reference shown in recording rows: 「XC7499」.
+    var shortRef: String {
+        source == "xeno-canto" ? "XC\(sourceRecordingId)" : "iNaturalist \(sourceRecordingId)"
+    }
 
     /// Chinese call-type label (prototype v2 TYPE_ZH mapping): ordered
     /// substring rules over the raw xeno-canto type string.

@@ -69,6 +69,20 @@ extension Color {
     }
 }
 
+/// IUCN badge label with Chinese status: 「LC 无危」.
+func iucnLabel(_ code: String?) -> String {
+    switch (code ?? "").uppercased() {
+    case "LC": return "LC 无危"
+    case "NT": return "NT 近危"
+    case "VU": return "VU 易危"
+    case "EN": return "EN 濒危"
+    case "CR": return "CR 极危"
+    case "EW": return "EW 野外灭绝"
+    case "EX": return "EX 灭绝"
+    default: return code ?? ""
+    }
+}
+
 /// Small capsule badge (11pt medium, spec §二/§六.7).
 struct Badge: View {
     let text: String

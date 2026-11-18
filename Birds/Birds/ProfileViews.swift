@@ -43,6 +43,8 @@ struct MineView: View {
                 Section("关于") {
                     LabeledContent("数据包版本", value: pack.packVersion ?? "-")
                     LabeledContent("物种总数", value: "11,011（AviList v2026）")
+                    LabeledContent("音频数据", value: "xeno-canto")
+                    LabeledContent("形态数据", value: "AVONET 2022")
                     LabeledContent("应用版本", value: "0.1.0")
                     Text("Birds 是一本随身的世界鸟类图鉴：11,011 个物种的分类、分布、形态与叫声，全部离线可用。")
                         .font(.footnote)

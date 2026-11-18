@@ -20,6 +20,7 @@ struct SpeciesDetailView: View {
                         if let note = d.note { noteSection(note) }
                         rangeSection(d)
                         callsSection(d)
+                        if !d.calls.isEmpty { licenseInfoSection(d) }
                         licenseFooter(d)
                     }
                     .padding(16)
@@ -38,22 +39,21 @@ struct SpeciesDetailView: View {
 
     private func header(_ d: SpeciesDetail) -> some View {
         ZStack(alignment: .topTrailing) {
-            VStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 8) {
                 StickerView(urlString: d.stickerURL, size: 128)
+                    .frame(maxWidth: .infinity)
                 Text(d.summary.displayName)
                     .font(.system(size: 34, weight: .bold))
                     .foregroundStyle(Color.ink)
-                    .multilineTextAlignment(.center)
-                Text(d.summary.scientificName)
+                Text("\(d.summary.scientificName) · \(d.summary.nameEn)")
                     .font(.body)
                     .italic()
                     .foregroundStyle(Color.inkSub)
-                Text("\(d.orderZh ?? d.orderEn) · \(d.familyZh ?? d.familyEn)")
-                    .font(.caption)
-                    .foregroundStyle(Color.inkSub)
                 HStack(spacing: 6) {
+                    Badge(text: "\(d.orderZh ?? d.orderEn) · \(d.familyZh ?? d.familyEn)",
+                          fill: Color.searchFill, foreground: Color.ink)
                     if let iucn = d.iucn {
-                        Badge(text: "IUCN \(iucn)", fill: Color.iucn(iucn))
+                        Badge(text: iucnLabel(iucn), fill: Color.iucn(iucn))
                     }
                     if let cp = d.chinaProtection {
                         Badge(text: "国家\(cp)级保护", fill: Color.mossTint, foreground: Color.mossDeep)
@@ -66,16 +66,18 @@ struct SpeciesDetailView: View {
                     .font(.caption2)
                     .foregroundStyle(Color.inkSub)
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 8)
 
             Button {
                 favorites.toggle(speciesId)
             } label: {
                 Image(systemName: favorites.contains(speciesId) ? "heart.fill" : "heart")
-                    .font(.system(size: 20))
-                    .foregroundStyle(favorites.contains(speciesId) ? Color.ochre : Color.inkSub)
+                    .font(.system(size: 19))
+                    .foregroundStyle(Color.ochre)
                     .frame(width: 44, height: 44)
+                    .background(Color.dyn(0x3A3F3A, 0x2A2F2A),
+                                in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
             .buttonStyle(.plain)
         }
@@ -197,7 +199,7 @@ struct SpeciesDetailView: View {
     private func callsSection(_ d: SpeciesDetail) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                SectionTitle(text: "叫声")
+                SectionTitle(text: "叫声录音")
                 if d.callCount > 0, (d.xcCount ?? 0) <= d.callCount {
                     Text("\(d.callCount) 条")
                         .font(.caption)
@@ -250,6 +252,46 @@ struct SpeciesDetailView: View {
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    // MARK: - Per-recording license card (prototype v2 许可信息）
+
+    private func licenseInfoSection(_ d: SpeciesDetail) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionTitle(text: "许可信息")
+            VStack(alignment: .leading, spacing: 5) {
+                ForEach(d.calls) { call in
+                    Text(fullLicenseLine(call))
+                        .font(.caption)
+                        .foregroundStyle(Color.inkSub)
+                }
+                if d.calls.contains(where: { $0.source == "xeno-canto" }) {
+                    Text("音频来源：xeno-canto.org（CC 许可）")
+                        .font(.caption)
+                        .foregroundStyle(Color.inkSub)
+                }
+                if d.calls.contains(where: { $0.source == "inaturalist" }) {
+                    Text("音频来源：iNaturalist（CC 许可）")
+                        .font(.caption)
+                        .foregroundStyle(Color.inkSub)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12)
+            .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+    }
+
+    /// 「录音 #XC7499 · CC BY-NC-ND 2.5 · 记录者 ©X（Brazil，2006-09-23）」
+    private func fullLicenseLine(_ call: BirdCall) -> String {
+        var line = call.licenseLine
+        var extras: [String] = []
+        if let country = call.country, !country.isEmpty { extras.append(country) }
+        if let date = call.recordedDate, !date.isEmpty { extras.append(date) }
+        if !extras.isEmpty {
+            line += "（\(extras.joined(separator: "，"))）"
+        }
+        return line
     }
 
     // MARK: - License footer (always visible, spec §5.3)

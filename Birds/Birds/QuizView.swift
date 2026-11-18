@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 猜叫声 quiz (hosted inside the 播放 tab's navigation stack).
+/// 猜叫声 quiz — its own tab (prototype v2 tab bar).
 struct QuizView: View {
     @EnvironmentObject var audio: AudioPlayer
     @State private var quiz: BirdsAPI.Quiz?
@@ -10,6 +10,12 @@ struct QuizView: View {
     @State private var errorText: String?
 
     var body: some View {
+        NavigationStack {
+            content
+        }
+    }
+
+    private var content: some View {
         Group {
             if let quiz {
                 if index < quiz.questions.count {
@@ -51,15 +57,17 @@ struct QuizView: View {
                 Button {
                     audio.toggle(urlString: q.audio_url)
                 } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: audio.playingURL == q.audio_url ? "stop.circle.fill" : "play.circle.fill")
-                            .font(.system(size: 28))
+                    HStack(spacing: 12) {
+                        Image(systemName: audio.playingURL == q.audio_url ? "stop.fill" : "play.fill")
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 44, height: 44)
+                            .background(Color.moss, in: Circle())
                         Text(audio.playingURL == q.audio_url ? "停止播放" : "播放这段叫声")
                             .font(.system(size: 17, weight: .semibold))
+                            .foregroundStyle(Color.moss)
+                        Spacer()
                     }
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 52, maxHeight: 52)
-                    .background(Color.moss, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 Text("录音：\(q.recordist ?? "佚名") · \(q.license)")
@@ -86,7 +94,7 @@ struct QuizView: View {
                         }
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .background(Color.searchFill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
                     .buttonStyle(.plain)
                 }

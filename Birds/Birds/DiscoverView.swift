@@ -7,6 +7,8 @@ struct DiscoverView: View {
     @EnvironmentObject var audio: AudioPlayer
     @State private var daily: SpeciesSummary?
     @State private var featured: [SpeciesSummary] = []
+    /// Per-order thumbnail + family summary for 分类速览 rows.
+    @State private var orderMeta: [String: (thumb: String?, famLine: String)] = [:]
 
     var body: some View {
         NavigationStack {
@@ -32,7 +34,7 @@ struct DiscoverView: View {
             Text(greeting)
                 .font(.system(size: 28, weight: .bold))
                 .foregroundStyle(Color.ink)
-            Text(dateLine)
+            Text(subline)
                 .font(.subheadline)
                 .foregroundStyle(Color.inkSub)
             // Search entry: jumps to the 图鉴 tab's search (spec keeps search there).
@@ -57,7 +59,18 @@ struct DiscoverView: View {
 
     private var featuredSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(text: "今日精选")
+            HStack(alignment: .firstTextBaseline) {
+                SectionTitle(text: "今日精选")
+                Spacer()
+                Button {
+                    NotificationCenter.default.post(name: .switchToGuideTab, object: nil)
+                } label: {
+                    Text("去图鉴 ›")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.moss)
+                }
+                .buttonStyle(.plain)
+            }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(featuredCards) { sp in
@@ -104,25 +117,38 @@ struct DiscoverView: View {
                     NavigationLink {
                         OrderFamiliesPage(db: db, order: order)
                     } label: {
-                        HStack {
+                        HStack(spacing: 12) {
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .fill(Color.mossTint)
+                                if let thumb = orderMeta[order.nameEn]?.thumb, let url = URL(string: thumb) {
+                                    AsyncImage(url: url) { img in
+                                        img.resizable().scaledToFit()
+                                    } placeholder: {
+                                        Image(systemName: "bird").foregroundStyle(Color.moss)
+                                    }
+                                    .padding(5)
+                                } else {
+                                    Image(systemName: "bird").foregroundStyle(Color.moss)
+                                }
+                            }
+                            .frame(width: 44, height: 44)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(order.displayName)
-                                    .font(.system(size: 16, weight: .medium))
+                                    .font(.system(size: 16, weight: .semibold))
                                     .foregroundStyle(Color.ink)
-                                Text(order.nameEn)
+                                Text(orderMeta[order.nameEn]?.famLine ?? order.nameEn)
                                     .font(.caption)
                                     .foregroundStyle(Color.inkSub)
+                                    .lineLimit(1)
                             }
                             Spacer()
-                            Text("\(order.count) 种")
-                                .font(.caption)
-                                .foregroundStyle(Color.inkSub)
                             Image(systemName: "chevron.right")
                                 .font(.caption2)
                                 .foregroundStyle(Color.inkSub)
                         }
                         .padding(.horizontal, 12)
-                        .frame(height: 52)
+                        .padding(.vertical, 8)
                         .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
                     .buttonStyle(.plain)
@@ -144,18 +170,22 @@ struct DiscoverView: View {
 
     private var greeting: String {
         switch Calendar.current.component(.hour, from: Date()) {
-        case 5..<11: return "早上好，来听鸟鸣"
-        case 11..<14: return "中午好，歇歇耳朵"
-        case 14..<19: return "下午好，听听鸟鸣"
-        default: return "晚上好，夜里也有鸟声"
+        case 5..<11: return "早上好，观鸟人"
+        case 11..<14: return "中午好，观鸟人"
+        case 14..<19: return "下午好，观鸟人"
+        default: return "晚上好，观鸟人"
         }
     }
 
-    private var dateLine: String {
+    private var subline: String {
         let f = DateFormatter()
         f.locale = Locale(identifier: "zh_CN")
-        f.dateFormat = "M月d日 EEEE"
-        return f.string(from: Date())
+        f.dateFormat = "M月d日 · EEEE"
+        var s = f.string(from: Date())
+        if !featuredCards.isEmpty {
+            s += " · 今日推荐 \(featuredCards.count) 位「鸣唱主角」"
+        }
+        return s
     }
 
     private func load() async {
@@ -166,6 +196,16 @@ struct DiscoverView: View {
             // Offline fallback: rotate the featured pool by day of year.
             let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
             if !featured.isEmpty { daily = featured[day % featured.count] }
+        }
+        if orderMeta.isEmpty {
+            var meta: [String: (thumb: String?, famLine: String)] = [:]
+            for order in db.orderGroups() {
+                let fams = db.familyGroups(orderEn: order.nameEn)
+                let names = fams.prefix(3).map { $0.displayName }.joined(separator: " · ")
+                meta[order.nameEn] = (db.firstSticker(inOrder: order.nameEn),
+                                      "\(names) · \(fams.count) 科 · \(order.count) 种")
+            }
+            orderMeta = meta
         }
     }
 }
@@ -183,7 +223,7 @@ struct FeaturedCard: View {
                 }
                 Spacer()
                 if let iucn = species.iucn {
-                    Badge(text: iucn, fill: Color.iucn(iucn))
+                    Badge(text: iucnLabel(iucn), fill: Color.iucn(iucn))
                 }
             }
             StickerView(urlString: species.stickerURL, size: 84)
@@ -206,4 +246,5 @@ struct FeaturedCard: View {
 
 extension Notification.Name {
     static let switchToGuideSearch = Notification.Name("birds.switchToGuideSearch")
+    static let switchToGuideTab = Notification.Name("birds.switchToGuideTab")
 }

@@ -5,9 +5,8 @@ struct SpeciesGridCard: View {
     let species: SpeciesSummary
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .center, spacing: 6) {
             StickerView(urlString: species.stickerURL, size: 64)
-                .frame(maxWidth: .infinity)
             Text(species.displayName)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Color.ink)
@@ -17,16 +16,13 @@ struct SpeciesGridCard: View {
                 .italic()
                 .foregroundStyle(Color.inkSub)
                 .lineLimit(1)
-            HStack(spacing: 4) {
-                if let iucn = species.iucn {
-                    Badge(text: iucn, fill: Color.iucn(iucn))
-                }
-                if species.hasCalls {
-                    Badge(text: "♪ \(species.callCount)", fill: Color.mossTint, foreground: Color.mossDeep)
-                }
-                Spacer(minLength: 0)
+            if species.displayCallCount > 0 {
+                Badge(text: "♪ \(species.displayCallCount) 条录音", fill: Color.mossTint, foreground: Color.mossDeep)
+            } else if let iucn = species.iucn {
+                Badge(text: iucnLabel(iucn), fill: Color.iucn(iucn))
             }
         }
+        .frame(maxWidth: .infinity)
         .padding(10)
         .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
@@ -60,7 +56,7 @@ struct SpeciesListRow: View {
             }
             Spacer(minLength: 4)
             if let iucn = species.iucn {
-                Badge(text: iucn, fill: Color.iucn(iucn))
+                Badge(text: iucnLabel(iucn), fill: Color.iucn(iucn))
             }
             if species.hasCalls {
                 Button {
@@ -107,72 +103,52 @@ struct CallRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Button {
-                toggle()
-            } label: {
-                Image(systemName: icon)
-                    .font(.system(size: 26))
-                    .foregroundStyle(Color.moss)
-                    .frame(width: 44, height: 44)
-            }
-            .buttonStyle(.plain)
-            .disabled(call.fileURL == nil)
-
+            thumb
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
-                    if let q = call.quality {
-                        Badge(text: "质量 \(q)", fill: Color.quality(q))
-                    }
-                    if call.callType?.isEmpty == false {
-                        Badge(text: call.displayType, fill: Color.mossTint, foreground: Color.mossDeep)
-                    }
+                    Text("\(call.shortRef) · \(call.displayType)")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Color.ink)
+                        .lineLimit(1)
                     if call.isFeatured {
                         Badge(text: "精选", fill: Color.ochre)
                     }
-                    Spacer(minLength: 0)
+                }
+                HStack(spacing: 6) {
+                    if let q = call.quality, !q.isEmpty {
+                        Text(q)
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 20, height: 20)
+                            .background(Color.quality(q), in: Circle())
+                    }
                     if let len = call.lengthText {
                         Text(len).font(.caption.monospacedDigit()).foregroundStyle(Color.inkSub)
                     }
+                    if let country = call.country, !country.isEmpty {
+                        Text(country).font(.caption).foregroundStyle(Color.inkSub).lineLimit(1)
+                    }
                 }
-                if let sono = call.sonoURL, let sonoURL = URL(string: sono) {
-                    // Real sonogram from xeno-canto (datapack v1.3+), with a
-                    // thin progress bar while this row is playing.
-                    AsyncImage(url: sonoURL) { phase in
-                        switch phase {
-                        case .success(let img):
-                            img.resizable().scaledToFill()
-                        default:
-                            WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 36,
-                                         tinted: Color.ochre, base: Color.inkSub.opacity(0.35))
-                        }
-                    }
-                    .frame(height: 24)
-                    .clipped()
-                    .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
-                    .overlay(alignment: .bottomLeading) {
-                        if isActive {
-                            GeometryReader { geo in
-                                Rectangle()
-                                    .fill(Color.ochre)
-                                    .frame(width: geo.size.width * progress, height: 2.5)
-                                    .frame(maxHeight: .infinity, alignment: .bottom)
-                            }
-                        }
-                    }
-                } else {
-                    WaveformView(seed: call.sourceRecordingId,
-                                 progress: progress, barCount: 36,
-                                 tinted: Color.ochre, base: Color.inkSub.opacity(0.35))
-                        .frame(height: 24)
+                if let date = call.recordedDate, !date.isEmpty {
+                    Text(date).font(.caption2).foregroundStyle(Color.inkSub)
                 }
                 Text(call.licenseLine)
                     .font(.caption2)
                     .foregroundStyle(Color.inkSub)
                     .lineLimit(1)
-                if let meta = metaLine {
-                    Text(meta).font(.caption2).foregroundStyle(Color.inkSub).lineLimit(1)
-                }
             }
+            Spacer(minLength: 4)
+            Button {
+                toggle()
+            } label: {
+                Image(systemName: icon)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Color.moss)
+                    .frame(width: 48, height: 48)
+                    .background(Color.mossTint, in: Circle())
+            }
+            .buttonStyle(.plain)
+            .disabled(call.fileURL == nil)
         }
         .padding(10)
         .background(isActive ? Color.mossTint.opacity(0.45) : Color.card,
@@ -184,18 +160,50 @@ struct CallRow: View {
         }
     }
 
-    private var metaLine: String? {
-        var parts: [String] = []
-        if let country = call.country, !country.isEmpty { parts.append(country) }
-        if let date = call.recordedDate, !date.isEmpty { parts.append(date) }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    /// Sonogram thumbnail (real XC sonogram on datapack v1.3+, otherwise a
+    /// pseudo-waveform on the dark player well, like the prototype's
+    /// placeholder). Thin ochre progress line while playing.
+    private var thumb: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Color.playerWell)
+            if let sono = call.sonoURL, let sonoURL = URL(string: sono) {
+                AsyncImage(url: sonoURL) { phase in
+                    switch phase {
+                    case .success(let img):
+                        img.resizable().scaledToFill()
+                    default:
+                        WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
+                                     tinted: Color(hex: 0x74C69D), base: Color(hex: 0x3E4A3E))
+                            .padding(.horizontal, 6)
+                    }
+                }
+            } else {
+                WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
+                             tinted: Color(hex: 0x74C69D), base: Color(hex: 0x3E4A3E))
+                    .padding(.horizontal, 6)
+            }
+        }
+        .frame(width: 96, height: 56)
+        .clipped()
+        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .overlay(alignment: .bottomLeading) {
+            if isActive {
+                GeometryReader { geo in
+                    Rectangle()
+                        .fill(Color.ochre)
+                        .frame(width: geo.size.width * progress, height: 2.5)
+                        .frame(maxHeight: .infinity, alignment: .bottom)
+                }
+            }
+        }
     }
 
     private var isActive: Bool { audio.nowPlaying?.url == call.fileURL && call.fileURL != nil }
     private var icon: String {
-        if isActive && audio.isPlaying { return "pause.circle.fill" }
-        if isActive && audio.loadFailed { return "exclamationmark.circle" }
-        return "play.circle.fill"
+        if isActive && audio.isPlaying { return "pause.fill" }
+        if isActive && audio.loadFailed { return "exclamationmark" }
+        return "play.fill"
     }
     private var progress: Double {
         guard isActive, audio.duration > 0 else { return 0 }
