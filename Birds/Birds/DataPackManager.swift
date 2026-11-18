@@ -6,7 +6,7 @@ import Foundation
 /// the backend manifest so a new Release reaches the app without an update.
 @MainActor
 final class DataPackManager: ObservableObject {
-    enum Phase {
+    enum Phase: Equatable {
         case checking
         case downloading
         case unpacking
@@ -54,7 +54,12 @@ final class DataPackManager: ObservableObject {
     @discardableResult
     private func downloadAndInstall(manifest: BirdsAPI.Manifest? = nil) async -> Bool {
         do {
-            let m = try await manifest ?? BirdsAPI.manifest()
+            let m: BirdsAPI.Manifest
+            if let manifest {
+                m = manifest
+            } else {
+                m = try await BirdsAPI.manifest()
+            }
             guard let gzString = m.downloads["sqlite_gz"], let gzURL = URL(string: gzString) else {
                 throw URLError(.badURL)
             }
@@ -128,7 +133,7 @@ final class DataPackManager: ObservableObject {
         let out = try FileHandle(forWritingTo: destination)
         defer { try? out.close() }
 
-        var stream = compression_stream()
+        var stream = compression_stream(dst_ptr: nil, dst_size: 0, src_ptr: nil, src_size: 0, state: nil)
         guard compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_ZLIB) == COMPRESSION_STATUS_OK else {
             throw URLError(.cannotDecodeContentData)
         }
