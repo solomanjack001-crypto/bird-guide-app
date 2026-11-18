@@ -47,3 +47,4 @@ backend/.wrangler/
 backend/.dev.vars
 data/pack/*.sqlite.gz
 backend/dist/
+data/xc_rec.csv.gz
