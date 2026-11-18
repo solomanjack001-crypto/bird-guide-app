@@ -30,7 +30,7 @@ struct RootView: View {
             if let db = pack.database, pack.phase == .ready {
                 TabView(selection: $selectedTab) {
                     DiscoverView(db: db)
-                        .tabItem { Label("发现", systemImage: "compass") }
+                        .tabItem { Label("发现", systemImage: "safari") }
                         .tag(0)
                     GuideView(db: db)
                         .tabItem { Label("图鉴", systemImage: "books.vertical") }
