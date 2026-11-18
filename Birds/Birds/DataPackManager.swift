@@ -133,14 +133,21 @@ final class DataPackManager: ObservableObject {
         let out = try FileHandle(forWritingTo: destination)
         defer { try? out.close() }
 
-        var stream = compression_stream(dst_ptr: nil, dst_size: 0, src_ptr: nil, src_size: 0, state: nil)
+        let chunkSize = 1 << 20
+        var outBuffer = [UInt8](repeating: 0, count: chunkSize)
+        // The memberwise initializer wants non-nil pointers. These values
+        // are never dereferenced: compression_stream_init resets the
+        // stream, and every process call below sets fresh pointers.
+        var stream = outBuffer.withUnsafeMutableBufferPointer { dst in
+            input.withUnsafeBufferPointer { src in
+                compression_stream(dst_ptr: dst.baseAddress!, dst_size: 0,
+                                   src_ptr: src.baseAddress!, src_size: 0, state: nil)
+            }
+        }
         guard compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_ZLIB) == COMPRESSION_STATUS_OK else {
             throw URLError(.cannotDecodeContentData)
         }
         defer { compression_stream_destroy(&stream) }
-
-        let chunkSize = 1 << 20
-        var outBuffer = [UInt8](repeating: 0, count: chunkSize)
         var adlerA: UInt32 = 1
         var adlerB: UInt32 = 0
 
