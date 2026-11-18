@@ -28,7 +28,7 @@ extension Color {
     // Brand
     static let moss = dyn(0x2D6A4F, 0x74C69D)          // 苔林绿 primary
     static let mossDeep = dyn(0x1B4332, 0x40916C)      // pressed / deep green
-    static let mossTint = dyn(0xD8F3DC, 0x24402F)      // pale green fill
+    static let mossTint = dyn(0xD8F3DC, 0x1E3A2F)      // pale green fill (--primary-soft)
     static let ochre = dyn(0xE76F51, 0xF4A261)         // 赭橙 secondary (sound)
     // Paper neutrals
     static let paper = dyn(0xFAF7F2, 0x141614)          // app background
