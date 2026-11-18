@@ -77,10 +77,14 @@ final class DataPackManager: ObservableObject {
             try Self.gunzip(source: tmp, destination: staging)
             try? FileManager.default.removeItem(at: packURL)
             try FileManager.default.moveItem(at: staging, to: packURL)
-            UserDefaults.standard.set(m.version, forKey: versionKey)
+            // Validate BEFORE stamping the version: a corrupt unpack must
+            // not be recorded as installed, or every later launch would
+            // keep reusing the bad file.
             guard let db = BirdDatabase(path: packURL.path) else {
+                try? FileManager.default.removeItem(at: packURL)
                 throw URLError(.cannotDecodeContentData)
             }
+            UserDefaults.standard.set(m.version, forKey: versionKey)
             database = db
             packVersion = m.version
             phase = .ready

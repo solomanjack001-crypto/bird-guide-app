@@ -32,6 +32,17 @@ final class BirdDatabase {
             sqlite3_close(db)
             return nil
         }
+        // sqlite3_open is lazy: a truncated or non-database file (e.g. a
+        // half-written pack from an interrupted first install) opens
+        // "successfully" and only fails at query time with
+        // "file is not a database". Validate with a real read so callers
+        // can treat a bad pack as missing and re-download it.
+        let speciesRows = query("SELECT COUNT(*) AS n FROM species")
+        guard let n = speciesRows.first?["n"] as? Int64, n > 0 else {
+            sqlite3_close(db)
+            db = nil
+            return nil
+        }
         hasRecordedDate = query("PRAGMA table_info(calls)").contains { str($0, "name") == "recorded_date" }
         hasXcCount = query("PRAGMA table_info(species)").contains { str($0, "name") == "xc_count" }
     }
