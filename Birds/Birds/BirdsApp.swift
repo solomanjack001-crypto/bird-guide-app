@@ -52,11 +52,7 @@ struct RootView: View {
                     selectedTab = 1
                 }
                 .tint(Color.moss)
-                .safeAreaInset(edge: .bottom) {
-                    if audio.nowPlaying != nil {
-                        MiniPlayerBar()
-                    }
-                }
+                .modifier(MiniPlayerPlacement(visible: audio.nowPlaying != nil))
                 .sheet(isPresented: $showPlayer) {
                     PlayerView()
                 }
@@ -68,6 +64,31 @@ struct RootView: View {
             }
         }
         .preferredColorScheme(appearance == 1 ? .light : appearance == 2 ? .dark : nil)
+    }
+}
+
+/// Places the mini player above the tab bar. On iOS 26 the tab bar is
+/// a floating glass element and `safeAreaInset` content overlaps it
+/// (seen on the simulator 2026-11-18: the mini player covered the tab
+/// labels); the dedicated bottom-accessory slot is the supported
+/// placement there. Earlier systems keep the bottom inset.
+private struct MiniPlayerPlacement: ViewModifier {
+    let visible: Bool
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content.tabViewBottomAccessory {
+                if visible {
+                    MiniPlayerBar()
+                }
+            }
+        } else {
+            content.safeAreaInset(edge: .bottom, spacing: 0) {
+                if visible {
+                    MiniPlayerBar()
+                }
+            }
+        }
     }
 }
 
