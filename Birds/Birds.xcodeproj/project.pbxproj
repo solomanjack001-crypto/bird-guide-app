@@ -8,11 +8,13 @@
 
 /* Begin PBXBuildFile section */
 		1000000000000000000000A7 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 1000000000000000000000A6 /* libsqlite3.tbd */; };
+		1000000000000000000000A9 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 1000000000000000000000A8 /* libz.tbd */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		1000000000000000000000A4 /* Birds.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Birds.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1000000000000000000000A6 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+		1000000000000000000000A8 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -29,6 +31,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1000000000000000000000A7 /* libsqlite3.tbd in Frameworks */,
+				1000000000000000000000A9 /* libz.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

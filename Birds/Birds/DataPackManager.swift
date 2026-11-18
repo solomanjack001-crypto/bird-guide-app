@@ -1,4 +1,4 @@
-import Compression
+import zlib
 import Foundation
 
 /// Downloads, unpacks and opens the versioned datapack (birds.sqlite).
@@ -98,133 +98,64 @@ final class DataPackManager: ObservableObject {
 
     // MARK: - gzip
 
-    /// Inflates a .gz file (RFC 1952) with the Compression framework's
-    /// zlib stream decoder, writing to disk in chunks.
+    /// Inflates a .gz file (RFC 1952) with the system zlib `inflate`
+    /// (windowBits = MAX_WBITS + 16, i.e. the gzip wrapper), then writes
+    /// the result out in one go. The pack is ~72 MB unpacked, fine to
+    /// hold in memory briefly.
     ///
-    /// NOTE: `COMPRESSION_ZLIB` decodes a zlib (RFC 1950) stream, not raw
-    /// DEFLATE — feeding it the bare payload fails with "incorrect header
-    /// check", so a first launch would download fine and then die in
-    /// unpacking every time. The stream fed to the decoder is therefore
-    /// rebuilt as zlib: the 2-byte header `78 9C`, then the raw DEFLATE
-    /// payload, then the 4-byte Adler-32 of the decompressed bytes. The
-    /// Adler-32 can only be known once the output exists, so it is
-    /// accumulated while writing and fed last, with FINALIZE; the decoder
-    /// verifies it and reports END only on a match.
+    /// This replaces a hand-rolled rebuild for the Compression
+    /// framework (fake zlib header + raw DEFLATE + a manually
+    /// accumulated Adler-32 trailer fed last): the download was fine
+    /// but decoding failed on device every time (gunzipFailed with the
+    /// exact published gz size, verified 2026-11-18). zlib inflate is
+    /// the canonical decoder and checks the gzip CRC itself.
     static func gunzip(source: URL, destination: URL) throws {
         let data = try Data(contentsOf: source)
         guard data.count > 18, data[0] == 0x1f, data[1] == 0x8b, data[2] == 8 else {
             let magic = data.prefix(4).map { String(format: "%02x", $0) }.joined(separator: " ")
             throw PackError.badGzip(size: data.count, magic: magic)
         }
-        var offset = 10
-        let flags = data[3]
-        if flags & 0x04 != 0 { // FEXTRA
-            let xlen = Int(data[offset]) | (Int(data[offset + 1]) << 8)
-            offset += 2 + xlen
-        }
-        if flags & 0x08 != 0 { // FNAME, zero-terminated
-            while data[offset] != 0 { offset += 1 }
-            offset += 1
-        }
-        if flags & 0x10 != 0 { // FCOMMENT, zero-terminated
-            while data[offset] != 0 { offset += 1 }
-            offset += 1
-        }
-        if flags & 0x02 != 0 { offset += 2 } // FHCRC
-        // zlib header + raw DEFLATE payload; the Adler-32 trailer is
-        // appended after decoding, once the output is known.
-        let input = [UInt8]([0x78, 0x9C]) + [UInt8](data.subdata(in: offset..<(data.count - 8)))
 
-        FileManager.default.createFile(atPath: destination.path, contents: nil)
-        let out = try FileHandle(forWritingTo: destination)
-        defer { try? out.close() }
+        var stream = z_stream()
+        guard inflateInit2_(&stream, MAX_WBITS + 16, ZLIB_VERSION, Int32(MemoryLayout<z_stream>.size)) == Z_OK else {
+            throw PackError.gunzipFailed(gzSize: data.count)
+        }
+        defer { inflateEnd(&stream) }
 
         let chunkSize = 1 << 20
-        var outBuffer = [UInt8](repeating: 0, count: chunkSize)
-        // The memberwise initializer wants non-nil pointers. These values
-        // are never dereferenced: compression_stream_init resets the
-        // stream, and every process call below sets fresh pointers.
-        var stream = outBuffer.withUnsafeMutableBufferPointer { dst in
-            input.withUnsafeBufferPointer { src in
-                compression_stream(dst_ptr: dst.baseAddress!, dst_size: 0,
-                                   src_ptr: src.baseAddress!, src_size: 0, state: nil)
-            }
-        }
-        guard compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_ZLIB) == COMPRESSION_STATUS_OK else {
-            throw PackError.gunzipFailed(gzSize: data.count)
-        }
-        defer { compression_stream_destroy(&stream) }
-        var adlerA: UInt32 = 1
-        var adlerB: UInt32 = 0
+        var chunk = [UInt8](repeating: 0, count: chunkSize)
+        var output = Data()
+        output.reserveCapacity(80 << 20)
+        var streamEnded = false
 
-        func writeProduced(_ count: Int) throws {
-            guard count > 0 else { return }
-            try out.write(contentsOf: Data(outBuffer[0..<count]))
-            for byte in outBuffer[0..<count] {
-                adlerA = (adlerA + UInt32(byte)) % 65521
-                adlerB = (adlerB + adlerA) % 65521
-            }
-        }
-
-        var srcIndex = 0
-        var status = COMPRESSION_STATUS_OK
-        while status == COMPRESSION_STATUS_OK {
-            if stream.src_size == 0 {
-                if srcIndex >= input.count { break } // all input fed; Adler goes next
-                let end = min(srcIndex + chunkSize, input.count)
-                stream.src_size = end - srcIndex
-                srcIndex = end
-            }
-            status = input.withUnsafeBufferPointer { srcBuf in
-                outBuffer.withUnsafeMutableBufferPointer { dstBuf in
-                    stream.src_ptr = srcBuf.baseAddress!.advanced(by: srcIndex - stream.src_size)
-                    stream.dst_ptr = dstBuf.baseAddress!
-                    stream.dst_size = chunkSize
-                    return compression_stream_process(&stream, 0)
+        data.withUnsafeBytes { raw in
+            stream.next_in = UnsafeMutablePointer(mutating: raw.bindMemory(to: UInt8.self).baseAddress!)
+            stream.avail_in = uInt(data.count)
+            while !streamEnded {
+                var status: Int32 = Z_OK
+                chunk.withUnsafeMutableBufferPointer { dst in
+                    stream.next_out = dst.baseAddress!
+                    stream.avail_out = uInt(chunkSize)
+                    status = inflate(&stream, Z_NO_FLUSH)
+                }
+                let produced = chunkSize - Int(stream.avail_out)
+                if produced > 0 {
+                    output.append(contentsOf: chunk[0..<produced])
+                }
+                if status == Z_STREAM_END {
+                    streamEnded = true
+                } else if status != Z_OK {
+                    break
+                } else if produced == 0 && stream.avail_in == 0 {
+                    break // truncated stream: no progress possible
                 }
             }
-            guard status == COMPRESSION_STATUS_OK || status == COMPRESSION_STATUS_END else {
-                throw PackError.gunzipFailed(gzSize: data.count)
-            }
-            try writeProduced(chunkSize - stream.dst_size)
         }
-        if status == COMPRESSION_STATUS_END {
-            return // lenient decoder finished without the trailer; output is written
-        }
-        guard status == COMPRESSION_STATUS_OK else {
+        guard streamEnded else {
             throw PackError.gunzipFailed(gzSize: data.count)
         }
-
-        // Feed the Adler-32 trailer (big-endian) and finalize; the decoder
-        // verifies it and reports END only on a match. Looped because one
-        // call may fill the output buffer before reaching END.
-        let adler = (adlerB << 16) | adlerA
-        var trailer = [
-            UInt8((adler >> 24) & 0xFF), UInt8((adler >> 16) & 0xFF),
-            UInt8((adler >> 8) & 0xFF), UInt8(adler & 0xFF),
-        ]
-        var trailerStatus = COMPRESSION_STATUS_OK
-        var trailerRounds = 0
-        while trailerStatus == COMPRESSION_STATUS_OK, trailerRounds < 16 {
-            trailerRounds += 1
-            let firstRound = trailerRounds == 1
-            trailerStatus = trailer.withUnsafeBufferPointer { buf in
-                outBuffer.withUnsafeMutableBufferPointer { dstBuf in
-                    stream.src_ptr = buf.baseAddress!
-                    stream.src_size = firstRound ? buf.count : 0
-                    stream.dst_ptr = dstBuf.baseAddress!
-                    stream.dst_size = chunkSize
-                    return compression_stream_process(&stream, Int32(COMPRESSION_STREAM_FINALIZE.rawValue))
-                }
-            }
-            guard trailerStatus == COMPRESSION_STATUS_OK || trailerStatus == COMPRESSION_STATUS_END else {
-                throw PackError.gunzipFailed(gzSize: data.count)
-            }
-            try writeProduced(chunkSize - stream.dst_size)
-        }
-        guard trailerStatus == COMPRESSION_STATUS_END else {
-            throw PackError.gunzipFailed(gzSize: data.count)
-        }
+        try output.write(to: destination)
+    }
     }
 }
 
