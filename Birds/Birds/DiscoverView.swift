@@ -79,7 +79,7 @@ struct DiscoverView: View {
                   let call = db.bestCall(for: sp.id),
                   let url = call.fileURL else { return }
             audio.play(NowPlaying(url: url, title: sp.displayName,
-                                  subtitle: call.callType ?? "叫声",
+                                  subtitle: call.displayType,
                                   speciesId: sp.id, stickerURL: sp.stickerURL,
                                   licenseLine: call.licenseLine))
             NotificationCenter.default.post(name: .openFullPlayer, object: nil)

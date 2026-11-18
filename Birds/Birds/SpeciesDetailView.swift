@@ -198,7 +198,7 @@ struct SpeciesDetailView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 SectionTitle(text: "叫声")
-                if d.callCount > 0 {
+                if d.callCount > 0, (d.xcCount ?? 0) <= d.callCount {
                     Text("\(d.callCount) 条")
                         .font(.caption)
                         .foregroundStyle(Color.inkSub)
@@ -214,6 +214,11 @@ struct SpeciesDetailView: View {
                             .foregroundStyle(Color.moss)
                     }
                 }
+            }
+            if let xc = d.xcCount, xc > d.callCount {
+                Text("xeno-canto 共收录 \(xc.formatted()) 条 · 精选 \(d.callCount) 条可直接播放")
+                    .font(.caption)
+                    .foregroundStyle(Color.inkSub)
             }
             if d.calls.isEmpty {
                 noCallsCard(d)

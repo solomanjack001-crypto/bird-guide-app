@@ -92,7 +92,7 @@ struct SpeciesListRow: View {
         }
         guard let call = db.bestCall(for: species.id), let url = call.fileURL else { return }
         audio.play(NowPlaying(url: url, title: species.displayName,
-                              subtitle: call.callType ?? "叫声",
+                              subtitle: call.displayType,
                               speciesId: species.id, stickerURL: species.stickerURL,
                               licenseLine: call.licenseLine))
     }
@@ -123,8 +123,8 @@ struct CallRow: View {
                     if let q = call.quality {
                         Badge(text: "质量 \(q)", fill: Color.quality(q))
                     }
-                    if let t = call.callType, !t.isEmpty {
-                        Badge(text: t, fill: Color.mossTint, foreground: Color.mossDeep)
+                    if call.callType?.isEmpty == false {
+                        Badge(text: call.displayType, fill: Color.mossTint, foreground: Color.mossDeep)
                     }
                     if call.isFeatured {
                         Badge(text: "精选", fill: Color.ochre)
@@ -134,10 +134,37 @@ struct CallRow: View {
                         Text(len).font(.caption.monospacedDigit()).foregroundStyle(Color.inkSub)
                     }
                 }
-                WaveformView(seed: call.sourceRecordingId,
-                             progress: progress, barCount: 36,
-                             tinted: Color.ochre, base: Color.inkSub.opacity(0.35))
+                if let sono = call.sonoURL, let sonoURL = URL(string: sono) {
+                    // Real sonogram from xeno-canto (datapack v1.3+), with a
+                    // thin progress bar while this row is playing.
+                    AsyncImage(url: sonoURL) { phase in
+                        switch phase {
+                        case .success(let img):
+                            img.resizable().scaledToFill()
+                        default:
+                            WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 36,
+                                         tinted: Color.ochre, base: Color.inkSub.opacity(0.35))
+                        }
+                    }
                     .frame(height: 24)
+                    .clipped()
+                    .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+                    .overlay(alignment: .bottomLeading) {
+                        if isActive {
+                            GeometryReader { geo in
+                                Rectangle()
+                                    .fill(Color.ochre)
+                                    .frame(width: geo.size.width * progress, height: 2.5)
+                                    .frame(maxHeight: .infinity, alignment: .bottom)
+                            }
+                        }
+                    }
+                } else {
+                    WaveformView(seed: call.sourceRecordingId,
+                                 progress: progress, barCount: 36,
+                                 tinted: Color.ochre, base: Color.inkSub.opacity(0.35))
+                        .frame(height: 24)
+                }
                 Text(call.licenseLine)
                     .font(.caption2)
                     .foregroundStyle(Color.inkSub)
@@ -186,7 +213,7 @@ struct CallRow: View {
             return
         }
         audio.play(NowPlaying(url: url, title: speciesName,
-                              subtitle: call.callType ?? "叫声",
+                              subtitle: call.displayType,
                               speciesId: call.speciesId, stickerURL: stickerURL,
                               licenseLine: call.licenseLine))
         if openPlayer {

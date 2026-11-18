@@ -35,6 +35,7 @@ struct BirdCall: Identifiable {
     let licenseURL: String?
     let quality: String?
     let callType: String?
+    var sonoURL: String? = nil
     let lengthSec: Double?
     let country: String?
     let recordedDate: String?
@@ -43,6 +44,27 @@ struct BirdCall: Identifiable {
     let isFeatured: Bool
 
     var sourceName: String { source == "xeno-canto" ? "xeno-canto" : "iNaturalist" }
+
+    /// Chinese call-type label (prototype v2 TYPE_ZH mapping): ordered
+    /// substring rules over the raw xeno-canto type string.
+    var displayType: String {
+        let s = (callType ?? "").lowercased()
+        if s.isEmpty { return "录音" }
+        let rules: [(needle: String, label: String)] = [
+            ("dawn song", "晨鸣"),
+            ("begging", "乞食鸣叫"),
+            ("alarm", "警报鸣叫"),
+            ("flight", "飞行鸣叫"),
+            ("song", "鸣唱"),
+            ("call", "鸣叫"),
+            ("drumming", "啄击"),
+            ("wing", "振翅声"),
+            ("mechanical", "机械声"),
+        ]
+        for rule in rules where s.contains(rule.needle) { return rule.label }
+        let first = s.split(separator: ",").first.map { String($0).trimmingCharacters(in: .whitespaces) } ?? ""
+        return first.isEmpty ? "录音" : first
+    }
 
     /// 「录音 #XC123456 · CC BY-NC 4.0 · 记录者 ©name」 (spec 02 §5.3)
     var licenseLine: String {
@@ -101,6 +123,8 @@ struct SpeciesDetail {
     let note: FieldNote?
     let calls: [BirdCall]
     let callCount: Int
+    /// Total recordings of this species on xeno-canto (datapack v1.3+).
+    var xcCount: Int? = nil
 }
 
 struct SourceCredit: Identifiable {

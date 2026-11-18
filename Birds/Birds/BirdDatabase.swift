@@ -24,6 +24,8 @@ final class BirdDatabase {
     private var db: OpaquePointer?
     /// Datapack v1.2+ adds calls.recorded_date; older packs lack it.
     private var hasRecordedDate = false
+    /// Datapack v1.3+ adds species.xc_count (total XC recordings per species).
+    private var hasXcCount = false
 
     init?(path: String) {
         guard sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else {
@@ -31,6 +33,7 @@ final class BirdDatabase {
             return nil
         }
         hasRecordedDate = query("PRAGMA table_info(calls)").contains { str($0, "name") == "recorded_date" }
+        hasXcCount = query("PRAGMA table_info(species)").contains { str($0, "name") == "xc_count" }
     }
 
     deinit { sqlite3_close(db) }
@@ -214,6 +217,7 @@ final class BirdDatabase {
                  licenseURL: str(row, "license_url"),
                  quality: str(row, "quality"),
                  callType: str(row, "call_type"),
+                 sonoURL: str(row, "sono_url"),
                  lengthSec: dbl(row, "length_sec"),
                  country: str(row, "country"),
                  recordedDate: str(row, "recorded_date"),
@@ -243,7 +247,7 @@ final class BirdDatabase {
                              sexAge: str(n, "sex_age"), funFact: str(n, "fun_fact"))
         }
 
-        return SpeciesDetail(
+        var result = SpeciesDetail(
             summary: sum,
             authority: str(s, "authority"),
             orderEn: str(s, "order_en") ?? "", orderZh: str(s, "order_zh"),
@@ -265,6 +269,10 @@ final class BirdDatabase {
             note: note,
             calls: calls(for: speciesId, limit: 10),
             callCount: callCount(for: speciesId))
+        if hasXcCount, let xc = dbl(s, "xc_count") {
+            result.xcCount = Int(xc)
+        }
+        return result
     }
 
     // MARK: - Credits
