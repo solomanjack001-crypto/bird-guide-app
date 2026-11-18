@@ -75,6 +75,7 @@ final class DataPackManager: ObservableObject {
             let staging = packURL.appendingPathExtension("new")
             try? FileManager.default.removeItem(at: staging)
             try Self.gunzip(source: tmp, destination: staging)
+            let unpackedSize = (try? FileManager.default.attributesOfItem(atPath: staging.path))?[.size] as? Int ?? -1
             try? FileManager.default.removeItem(at: packURL)
             try FileManager.default.moveItem(at: staging, to: packURL)
             // Validate BEFORE stamping the version: a corrupt unpack must
@@ -82,7 +83,7 @@ final class DataPackManager: ObservableObject {
             // keep reusing the bad file.
             guard let db = BirdDatabase(path: packURL.path) else {
                 try? FileManager.default.removeItem(at: packURL)
-                throw URLError(.cannotDecodeContentData)
+                throw PackError.invalidPack(unpackedSize: unpackedSize)
             }
             UserDefaults.standard.set(m.version, forKey: versionKey)
             database = db
@@ -112,7 +113,8 @@ final class DataPackManager: ObservableObject {
     static func gunzip(source: URL, destination: URL) throws {
         let data = try Data(contentsOf: source)
         guard data.count > 18, data[0] == 0x1f, data[1] == 0x8b, data[2] == 8 else {
-            throw URLError(.cannotDecodeContentData)
+            let magic = data.prefix(4).map { String(format: "%02x", $0) }.joined(separator: " ")
+            throw PackError.badGzip(size: data.count, magic: magic)
         }
         var offset = 10
         let flags = data[3]
@@ -149,7 +151,7 @@ final class DataPackManager: ObservableObject {
             }
         }
         guard compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_ZLIB) == COMPRESSION_STATUS_OK else {
-            throw URLError(.cannotDecodeContentData)
+            throw PackError.gunzipFailed(gzSize: data.count)
         }
         defer { compression_stream_destroy(&stream) }
         var adlerA: UInt32 = 1
@@ -182,7 +184,7 @@ final class DataPackManager: ObservableObject {
                 }
             }
             guard status == COMPRESSION_STATUS_OK || status == COMPRESSION_STATUS_END else {
-                throw URLError(.cannotDecodeContentData)
+                throw PackError.gunzipFailed(gzSize: data.count)
             }
             try writeProduced(chunkSize - stream.dst_size)
         }
@@ -190,7 +192,7 @@ final class DataPackManager: ObservableObject {
             return // lenient decoder finished without the trailer; output is written
         }
         guard status == COMPRESSION_STATUS_OK else {
-            throw URLError(.cannotDecodeContentData)
+            throw PackError.gunzipFailed(gzSize: data.count)
         }
 
         // Feed the Adler-32 trailer (big-endian) and finalize; the decoder
@@ -216,12 +218,34 @@ final class DataPackManager: ObservableObject {
                 }
             }
             guard trailerStatus == COMPRESSION_STATUS_OK || trailerStatus == COMPRESSION_STATUS_END else {
-                throw URLError(.cannotDecodeContentData)
+                throw PackError.gunzipFailed(gzSize: data.count)
             }
             try writeProduced(chunkSize - stream.dst_size)
         }
         guard trailerStatus == COMPRESSION_STATUS_END else {
-            throw URLError(.cannotDecodeContentData)
+            throw PackError.gunzipFailed(gzSize: data.count)
+        }
+    }
+}
+
+/// Stage-tagged datapack errors so a failure screenshot names the exact
+/// step and byte counts instead of a bare NSURLError code.
+enum PackError: LocalizedError {
+    /// The downloaded file is not a gzip stream at all.
+    case badGzip(size: Int, magic: String)
+    /// The gzip stream failed to decode.
+    case gunzipFailed(gzSize: Int)
+    /// Decoding finished but the result is not a valid pack database.
+    case invalidPack(unpackedSize: Int)
+
+    var errorDescription: String? {
+        switch self {
+        case .badGzip(let size, let magic):
+            return "下载到的文件不是 gzip（\(size) 字节，开头 \(magic)）"
+        case .gunzipFailed(let gzSize):
+            return "数据包解压失败（gz \(gzSize) 字节）"
+        case .invalidPack(let unpackedSize):
+            return "解压结果不是有效数据库（\(unpackedSize) 字节）"
         }
     }
 }
