@@ -71,6 +71,10 @@ struct PlayerView: View {
     @EnvironmentObject var favorites: FavoritesStore
     @Environment(\.dismiss) private var dismiss
 
+    private var progress: Double {
+        audio.duration > 0 ? audio.currentTime / audio.duration : 0
+    }
+
     var body: some View {
         Group {
             if let np = audio.nowPlaying {
