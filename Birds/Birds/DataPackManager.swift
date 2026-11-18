@@ -202,7 +202,7 @@ final class DataPackManager: ObservableObject {
         while trailerStatus == COMPRESSION_STATUS_OK, trailerRounds < 16 {
             trailerRounds += 1
             let firstRound = trailerRounds == 1
-            trailerStatus = trailer.withUnsafeMutableBufferPointer { buf in
+            trailerStatus = trailer.withUnsafeBufferPointer { buf in
                 outBuffer.withUnsafeMutableBufferPointer { dstBuf in
                     stream.src_ptr = buf.baseAddress!
                     stream.src_size = firstRound ? buf.count : 0
