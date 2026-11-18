@@ -13,21 +13,29 @@ struct MiniPlayerBar: View {
     var body: some View {
         if let np = audio.nowPlaying {
             HStack(spacing: 10) {
-                StickerView(urlString: np.stickerURL, size: 40)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(np.title)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.ink)
-                        .lineLimit(1)
-                    Text(np.subtitle)
-                        .font(.caption)
-                        .foregroundStyle(Color.inkSub)
-                        .lineLimit(1)
+                // Info area opens the full player; the tap gesture lives
+                // here only, so it can never shadow the two buttons.
+                HStack(spacing: 10) {
+                    StickerView(urlString: np.stickerURL, size: 40)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(np.title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.ink)
+                            .lineLimit(1)
+                        Text(np.subtitle)
+                            .font(.caption)
+                            .foregroundStyle(Color.inkSub)
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 4)
+                    WaveformView(seed: np.url, progress: progress, barCount: 14,
+                                 tinted: Color.ochre, base: Color.inkSub.opacity(0.3))
+                        .frame(width: 44, height: 20)
                 }
-                Spacer(minLength: 4)
-                WaveformView(seed: np.url, progress: progress, barCount: 14,
-                             tinted: Color.ochre, base: Color.inkSub.opacity(0.3))
-                    .frame(width: 44, height: 20)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    NotificationCenter.default.post(name: .openFullPlayer, object: nil)
+                }
                 Button {
                     audio.togglePlayPause()
                 } label: {
@@ -54,10 +62,6 @@ struct MiniPlayerBar: View {
             .shadow(color: Color.black.opacity(0.12), radius: 8, y: 4)
             .padding(.horizontal, 12)
             .padding(.bottom, 6)
-            .contentShape(Rectangle())
-            .onTapGesture {
-                NotificationCenter.default.post(name: .openFullPlayer, object: nil)
-            }
         }
     }
 

@@ -77,10 +77,12 @@ private struct MiniPlayerPlacement: ViewModifier {
 
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
-            content.tabViewBottomAccessory {
-                if visible {
+            if visible {
+                content.tabViewBottomAccessory {
                     MiniPlayerBar()
                 }
+            } else {
+                content
             }
         } else {
             content.safeAreaInset(edge: .bottom, spacing: 0) {
