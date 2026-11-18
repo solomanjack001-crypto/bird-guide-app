@@ -19,22 +19,49 @@ struct BirdsApp: App {
 
 struct RootView: View {
     @EnvironmentObject var pack: DataPackManager
+    @EnvironmentObject var audio: AudioPlayer
+    /// 0 = 跟随系统， 1 = 浅色， 2 = 深色 (set in 我的 → 外观）
+    @AppStorage("appearance") private var appearance = 0
+    @State private var showPlayer = false
+    @State private var selectedTab = 0
 
     var body: some View {
-        if let db = pack.database, pack.phase == .ready {
-            TabView {
-                BrowseView(db: db)
-                    .tabItem { Label("图鉴", systemImage: "books.vertical") }
-                DailyBirdView(db: db)
-                    .tabItem { Label("每日一鸟", systemImage: "sun.max") }
-                QuizView()
-                    .tabItem { Label("猜叫声", systemImage: "ear") }
-                ProfileView(db: db)
-                    .tabItem { Label("我的", systemImage: "person.crop.circle") }
+        Group {
+            if let db = pack.database, pack.phase == .ready {
+                TabView(selection: $selectedTab) {
+                    DiscoverView(db: db)
+                        .tabItem { Label("发现", systemImage: "compass") }
+                        .tag(0)
+                    GuideView(db: db)
+                        .tabItem { Label("图鉴", systemImage: "books.vertical") }
+                        .tag(1)
+                    PlayTabView(db: db)
+                        .tabItem { Label("播放", systemImage: "waveform") }
+                        .tag(2)
+                    MineView(db: db)
+                        .tabItem { Label("我的", systemImage: "person.crop.circle") }
+                        .tag(3)
+                }
+                .onReceive(NotificationCenter.default.publisher(for: .switchToGuideSearch)) { _ in
+                    selectedTab = 1
+                }
+                .tint(Color.moss)
+                .safeAreaInset(edge: .bottom) {
+                    if audio.nowPlaying != nil {
+                        MiniPlayerBar()
+                    }
+                }
+                .sheet(isPresented: $showPlayer) {
+                    PlayerView()
+                }
+                .onReceive(NotificationCenter.default.publisher(for: .openFullPlayer)) { _ in
+                    showPlayer = true
+                }
+            } else {
+                DataPackStatusView()
             }
-        } else {
-            DataPackStatusView()
         }
+        .preferredColorScheme(appearance == 1 ? .light : appearance == 2 ? .dark : nil)
     }
 }
 
@@ -45,9 +72,10 @@ struct DataPackStatusView: View {
         VStack(spacing: 16) {
             Image(systemName: "bird")
                 .font(.system(size: 56))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.moss)
             Text("Birds · 世界鸟类图鉴")
                 .font(.title3.bold())
+                .foregroundStyle(Color.ink)
             switch pack.phase {
             case .checking:
                 ProgressView("正在检查数据包…")
@@ -58,15 +86,18 @@ struct DataPackStatusView: View {
             case .failed(let message):
                 Text("数据包没准备好：\(message)")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.inkSub)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
                 Button("重试") { Task { await pack.bootstrap() } }
                     .buttonStyle(.borderedProminent)
+                    .tint(Color.moss)
             case .ready:
                 ProgressView()
             }
         }
         .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .paperBackground()
     }
 }

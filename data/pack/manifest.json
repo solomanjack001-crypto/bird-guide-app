@@ -1,7 +1,7 @@
 {
   "pack": "birds-datapack",
-  "version": "1.1.0",
-  "built": "2026-11-17",
+  "version": "1.2.0",
+  "built": "2026-11-18",
   "taxonomy": "AviList v2026",
   "upstream": {
     "huashu-bird-sticker": "2.3.6",
@@ -21,14 +21,14 @@
     "stickers": 11011,
     "subspecies": 19835,
     "notes_zh": 1596,
-    "calls": 64,
+    "calls": 29132,
     "sources": 8
   },
   "calls_by_source": {
     "inaturalist": 16,
-    "xeno-canto": 48
+    "xeno-canto": 29116
   },
-  "species_with_calls": 16,
+  "species_with_calls": 9972,
   "sticker_delivery": "CDN on demand (jsDelivr), not bundled",
   "license_policy": "calls: no commercial gate (personal app, 2026-11-17 decision); license recorded per recording with commercial_ok flag",
   "sources": [

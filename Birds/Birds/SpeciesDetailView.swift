@@ -1,122 +1,164 @@
 import SwiftUI
 
+/// Bird species detail (spec 02 §3.3): paper header with sticker, Avonet
+/// data chips, collapsible range, ID notes, top recordings with inline
+/// playback, and an always-visible license footer.
 struct SpeciesDetailView: View {
     let db: BirdDatabase
     let speciesId: String
     @EnvironmentObject var favorites: FavoritesStore
-    @EnvironmentObject var audio: AudioPlayer
     @State private var detail: SpeciesDetail?
+    @State private var rangeExpanded = false
 
     var body: some View {
         Group {
             if let d = detail {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 20) {
                         header(d)
-                        if let url = d.stickerURL, let u = URL(string: url) {
-                            AsyncImage(url: u) { img in
-                                img.resizable().scaledToFit()
-                            } placeholder: {
-                                ProgressView().frame(height: 180)
-                            }
-                            .frame(maxWidth: .infinity)
-                            Text("插图 © huashu-bird-sticker（花叔），CC BY 4.0")
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                        }
-                        taxonomy(d)
+                        dataChips(d)
                         if let note = d.note { noteSection(note) }
-                        traits(d)
                         rangeSection(d)
                         callsSection(d)
+                        licenseFooter(d)
                     }
-                    .padding()
+                    .padding(16)
                 }
             } else {
                 ProgressView()
             }
         }
+        .paperBackground()
         .navigationTitle(detail?.summary.displayName ?? "")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            if detail != nil {
-                Button {
-                    favorites.toggle(speciesId)
-                } label: {
-                    Image(systemName: favorites.contains(speciesId) ? "star.fill" : "star")
+        .onAppear { if detail == nil { detail = db.detail(for: speciesId) } }
+    }
+
+    // MARK: - Header
+
+    private func header(_ d: SpeciesDetail) -> some View {
+        ZStack(alignment: .topTrailing) {
+            VStack(spacing: 8) {
+                StickerView(urlString: d.stickerURL, size: 128)
+                Text(d.summary.displayName)
+                    .font(.system(size: 34, weight: .bold))
+                    .foregroundStyle(Color.ink)
+                    .multilineTextAlignment(.center)
+                Text(d.summary.scientificName)
+                    .font(.body)
+                    .italic()
+                    .foregroundStyle(Color.inkSub)
+                Text("\(d.orderZh ?? d.orderEn) · \(d.familyZh ?? d.familyEn)")
+                    .font(.caption)
+                    .foregroundStyle(Color.inkSub)
+                HStack(spacing: 6) {
+                    if let iucn = d.iucn {
+                        Badge(text: "IUCN \(iucn)", fill: Color.iucn(iucn))
+                    }
+                    if let cp = d.chinaProtection {
+                        Badge(text: "国家\(cp)级保护", fill: Color.mossTint, foreground: Color.mossDeep)
+                    }
+                    if let cites = d.cites {
+                        Badge(text: "CITES \(cites)", fill: Color.mossTint, foreground: Color.mossDeep)
+                    }
+                }
+                Text("插图 © huashu-bird-sticker（花叔），CC BY 4.0")
+                    .font(.caption2)
+                    .foregroundStyle(Color.inkSub)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+
+            Button {
+                favorites.toggle(speciesId)
+            } label: {
+                Image(systemName: favorites.contains(speciesId) ? "heart.fill" : "heart")
+                    .font(.system(size: 20))
+                    .foregroundStyle(favorites.contains(speciesId) ? Color.ochre : Color.inkSub)
+                    .frame(width: 44, height: 44)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    // MARK: - Avonet chips
+
+    private func dataChips(_ d: SpeciesDetail) -> some View {
+        let chips: [(icon: String, value: String, label: String)] = [
+            d.massG.map { ("scalemass", $0 >= 1000 ? String(format: "%.1f kg", $0 / 1000) : String(format: "%.0f g", $0), "体重") },
+            d.wingMM.map { ("ruler", String(format: "%.0f mm", $0), "翅长") },
+            d.tailMM.map { ("ruler", String(format: "%.0f mm", $0), "尾长") },
+            d.tarsusMM.map { ("ruler", String(format: "%.0f mm", $0), "跗跖") },
+        ].compactMap { $0 }
+        return Group {
+            if !chips.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(Array(chips.enumerated()), id: \.offset) { _, chip in
+                            VStack(spacing: 3) {
+                                Image(systemName: chip.icon)
+                                    .font(.system(size: 15))
+                                    .foregroundStyle(Color.moss)
+                                Text(chip.value)
+                                    .font(.system(size: 15, weight: .semibold).monospacedDigit())
+                                    .foregroundStyle(Color.ink)
+                                Text(chip.label)
+                                    .font(.caption2)
+                                    .foregroundStyle(Color.inkSub)
+                            }
+                            .frame(width: 80)
+                            .padding(.vertical, 10)
+                            .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        }
+                        if let habitat = d.habitat {
+                            chipText(title: habitat, label: "栖息地")
+                        }
+                        if let migration = d.migration {
+                            chipText(title: migration, label: "迁徙")
+                        }
+                        if let niche = d.trophicNiche {
+                            chipText(title: niche, label: "食性")
+                        }
+                    }
                 }
             }
         }
-        .onAppear { detail = db.detail(for: speciesId) }
-        .onDisappear { audio.stop() }
     }
 
-    private func header(_ d: SpeciesDetail) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(d.summary.displayName).font(.largeTitle.bold())
-            Text(d.summary.nameEn).font(.title3).foregroundStyle(.secondary)
-            Text(d.summary.scientificName)
-                .font(.body.italic())
-                .foregroundStyle(.secondary)
-            if let pinyin = d.pinyin {
-                Text(pinyin).font(.caption).foregroundStyle(.secondary)
-            }
+    private func chipText(title: String, label: String) -> some View {
+        VStack(spacing: 3) {
+            Text(title)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Color.ink)
+                .lineLimit(1)
+            Text(label)
+                .font(.caption2)
+                .foregroundStyle(Color.inkSub)
         }
+        .frame(minWidth: 80)
+        .padding(.vertical, 10)
+        .padding(.horizontal, 8)
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
-    private func taxonomy(_ d: SpeciesDetail) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("分类").font(.headline)
-            Text("\(d.orderZh ?? d.orderEn) · \(d.familyZh ?? d.familyEn)")
-            if let iucn = d.iucn {
-                Text("IUCN 红色名录：\(iucn)").font(.subheadline).foregroundStyle(.secondary)
-            }
-            if let cp = d.chinaProtection {
-                Text("中国保护级别：\(cp)").font(.subheadline).foregroundStyle(.secondary)
-            }
-            if let cites = d.cites {
-                Text("CITES：\(cites)").font(.subheadline).foregroundStyle(.secondary)
-            }
-        }
-    }
+    // MARK: - Notes & range
 
     private func noteSection(_ note: FieldNote) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("辨识笔记").font(.headline)
+            SectionTitle(text: "辨识笔记")
             if let impression = note.impression {
-                Text(impression)
+                Text(impression).font(.body).foregroundStyle(Color.ink)
             }
             ForEach(note.marks, id: \.self) { mark in
                 Label(mark, systemImage: "checkmark.circle")
                     .font(.subheadline)
+                    .foregroundStyle(Color.ink)
             }
             if let sexAge = note.sexAge {
-                Text(sexAge).font(.subheadline).foregroundStyle(.secondary)
+                Text(sexAge).font(.subheadline).foregroundStyle(Color.inkSub)
             }
             if let fun = note.funFact {
-                Text("冷知识：\(fun)").font(.subheadline)
-            }
-        }
-    }
-
-    private func traits(_ d: SpeciesDetail) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("体型与生态").font(.headline)
-            if let mass = d.massG {
-                Text("体重：\(mass >= 1000 ? String(format: "%.1f kg", mass / 1000) : String(format: "%.0f g", mass))")
-                    .font(.subheadline)
-            }
-            if let wing = d.wingMM {
-                Text("翅长：\(String(format: "%.0f mm", wing))").font(.subheadline)
-            }
-            if let habitat = d.habitat {
-                Text("栖息地：\(habitat)").font(.subheadline)
-            }
-            if let migration = d.migration {
-                Text("迁徙：\(migration)").font(.subheadline)
-            }
-            if let niche = d.trophicNiche {
-                Text("食性：\(niche)").font(.subheadline)
+                Text("冷知识：\(fun)").font(.subheadline).foregroundStyle(Color.ink)
             }
         }
     }
@@ -124,38 +166,99 @@ struct SpeciesDetailView: View {
     private func rangeSection(_ d: SpeciesDetail) -> some View {
         Group {
             if let range = d.rangeZh ?? d.rangeText {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("分布").font(.headline)
-                    Text(range).font(.subheadline)
+                VStack(alignment: .leading, spacing: 6) {
+                    Button {
+                        withAnimation { rangeExpanded.toggle() }
+                    } label: {
+                        HStack {
+                            SectionTitle(text: "分布")
+                            Spacer()
+                            Image(systemName: rangeExpanded ? "chevron.up" : "chevron.down")
+                                .font(.caption)
+                                .foregroundStyle(Color.inkSub)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    if rangeExpanded {
+                        Text(range).font(.subheadline).foregroundStyle(Color.ink)
+                    } else {
+                        Text(range)
+                            .font(.subheadline)
+                            .foregroundStyle(Color.ink)
+                            .lineLimit(2)
+                    }
                 }
             }
         }
     }
 
+    // MARK: - Calls
+
     private func callsSection(_ d: SpeciesDetail) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("叫声").font(.headline)
-            if d.calls.isEmpty {
-                Text("暂无叫声数据").font(.subheadline).foregroundStyle(.secondary)
-            }
-            ForEach(d.calls) { call in
-                HStack(spacing: 10) {
-                    Button {
-                        if let url = call.fileURL { audio.toggle(urlString: url) }
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                SectionTitle(text: "叫声")
+                if d.callCount > 0 {
+                    Text("\(d.callCount) 条")
+                        .font(.caption)
+                        .foregroundStyle(Color.inkSub)
+                }
+                Spacer()
+                if d.callCount > d.calls.count {
+                    NavigationLink {
+                        RecordingsView(db: db, speciesId: speciesId, speciesName: d.summary.displayName,
+                                       stickerURL: d.stickerURL)
                     } label: {
-                        Image(systemName: audio.playingURL == call.fileURL ? "stop.circle.fill" : "play.circle.fill")
-                            .font(.title2)
-                    }
-                    .disabled(call.fileURL == nil)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("\(call.source == "xeno-canto" ? "xeno-canto" : "iNaturalist")\(call.callType.map { " · \($0)" } ?? "")\(call.isFeatured ? " · 精选" : "")")
+                        Text("查看全部")
                             .font(.subheadline)
-                        Text("\(call.recordist ?? "佚名") · \(call.license)")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.moss)
                     }
                 }
             }
+            if d.calls.isEmpty {
+                noCallsCard(d)
+            } else {
+                ForEach(d.calls) { call in
+                    CallRow(call: call, speciesName: d.summary.displayName, stickerURL: d.stickerURL)
+                }
+            }
         }
+    }
+
+    private func noCallsCard(_ d: SpeciesDetail) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("暂无收录录音", systemImage: "waveform.slash")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Color.ink)
+            Text("这个物种在 xeno-canto 上还没有可用的录音。试试同科的其他物种：")
+                .font(.caption)
+                .foregroundStyle(Color.inkSub)
+            ForEach(db.relatedWithCalls(familyEn: d.familyEn, exclude: speciesId)) { rel in
+                NavigationLink {
+                    SpeciesDetailView(db: db, speciesId: rel.id)
+                } label: {
+                    SpeciesListRow(species: rel, db: db)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    // MARK: - License footer (always visible, spec §5.3)
+
+    private func licenseFooter(_ d: SpeciesDetail) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Divider().background(Color.hairline)
+            Text("数据与许可")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Color.inkSub)
+            Text("分类与分布：AviList v2026（CC BY 4.0）；形态生态：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；贴纸插图：huashu-bird-sticker ©花叔（CC BY 4.0）；录音：xeno-canto / iNaturalist 录音者，许可见每条录音标注。")
+                .font(.caption2)
+                .foregroundStyle(Color.inkSub)
+        }
+        .padding(.top, 4)
     }
 }

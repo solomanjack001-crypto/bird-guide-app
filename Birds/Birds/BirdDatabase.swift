@@ -3,17 +3,34 @@ import SQLite3
 
 private let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
 
+/// Recording list filter (spec 02 §3.4): single-select chips.
+enum CallFilter: String, CaseIterable {
+    case all = "全部"
+    case qualityA = "质量 A"
+    case qualityB = "质量 B"
+    case song = "鸣唱"
+    case call = "鸣叫"
+}
+
+enum CallSort {
+    case qualityFirst
+    case newestFirst
+}
+
 /// Read-only access to the datapack's birds.sqlite.
 /// All catalogue data lives here so the app works fully offline;
 /// the backend only serves small dynamic payloads.
 final class BirdDatabase {
     private var db: OpaquePointer?
+    /// Datapack v1.2+ adds calls.recorded_date; older packs lack it.
+    private var hasRecordedDate = false
 
     init?(path: String) {
         guard sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else {
             sqlite3_close(db)
             return nil
         }
+        hasRecordedDate = query("PRAGMA table_info(calls)").contains { str($0, "name") == "recorded_date" }
     }
 
     deinit { sqlite3_close(db) }
@@ -80,32 +97,129 @@ final class BirdDatabase {
     }
 
     func species(inFamily familyEn: String) -> [SpeciesSummary] {
-        query("""
-            SELECT id, name_zh, name_en, scientific_name FROM species
-            WHERE family_en = ? ORDER BY seq
-            """, [familyEn]).map { summary(from: $0) }
+        query(enrichedSpeciesSQL + " WHERE s.family_en = ? ORDER BY s.seq", [familyEn])
+            .map { summary(from: $0) }
     }
 
-    func search(_ text: String) -> [SpeciesSummary] {
+    func search(_ text: String, limit: Int = 120) -> [SpeciesSummary] {
         let like = "%\(text)%"
-        return query("""
-            SELECT id, name_zh, name_en, scientific_name FROM species
-            WHERE name_zh LIKE ? OR name_en LIKE ? OR scientific_name LIKE ? OR pinyin LIKE ?
-            ORDER BY seq LIMIT 120
+        return query(enrichedSpeciesSQL + """
+             WHERE s.name_zh LIKE ? OR s.name_en LIKE ? OR s.scientific_name LIKE ? OR s.pinyin LIKE ?
+             ORDER BY s.seq LIMIT \(limit)
             """, [like, like, like, like]).map { summary(from: $0) }
     }
 
     func summary(for speciesId: String) -> SpeciesSummary? {
-        query("""
-            SELECT id, name_zh, name_en, scientific_name FROM species WHERE id = ?
-            """, [speciesId]).first.map { summary(from: $0) }
+        query(enrichedSpeciesSQL + " WHERE s.id = ?", [speciesId]).first.map { summary(from: $0) }
+    }
+
+    /// Species that have a featured call (the curated set behind 今日精选/猜叫声).
+    func featuredSpecies() -> [SpeciesSummary] {
+        query(enrichedSpeciesSQL + """
+             WHERE s.id IN (SELECT species_id FROM calls WHERE is_featured = 1)
+             ORDER BY s.seq
+            """).map { summary(from: $0) }
+    }
+
+    func randomSpeciesWithCall() -> SpeciesSummary? {
+        query(enrichedSpeciesSQL + """
+             WHERE s.id IN (SELECT species_id FROM calls WHERE file_url IS NOT NULL)
+             ORDER BY RANDOM() LIMIT 1
+            """).map { summary(from: $0) }.first
+    }
+
+    /// Same-family species that do have recordings (empty-state fallback, spec §3.3).
+    func relatedWithCalls(familyEn: String, exclude speciesId: String, limit: Int = 3) -> [SpeciesSummary] {
+        query(enrichedSpeciesSQL + """
+             WHERE s.family_en = ? AND s.id != ?
+               AND s.id IN (SELECT species_id FROM calls WHERE file_url IS NOT NULL)
+             ORDER BY s.seq LIMIT \(limit)
+            """, [familyEn, speciesId]).map { summary(from: $0) }
+    }
+
+    private var enrichedSpeciesSQL: String {
+        """
+        SELECT s.id, s.name_zh, s.name_en, s.scientific_name, s.family_en, s.family_zh,
+               st.cdn_url AS sticker_url, cv.iucn AS iucn,
+               (SELECT COUNT(*) FROM calls c WHERE c.species_id = s.id) AS call_count
+        FROM species s
+        LEFT JOIN stickers st ON st.species_id = s.id
+        LEFT JOIN conservation cv ON cv.species_id = s.id
+        """
     }
 
     private func summary(from row: [String: Any]) -> SpeciesSummary {
         SpeciesSummary(id: str(row, "id") ?? "",
                        nameZh: str(row, "name_zh"),
                        nameEn: str(row, "name_en") ?? "",
-                       scientificName: str(row, "scientific_name") ?? "")
+                       scientificName: str(row, "scientific_name") ?? "",
+                       iucn: str(row, "iucn"),
+                       stickerURL: str(row, "sticker_url"),
+                       callCount: Int(dbl(row, "call_count") ?? 0),
+                       familyZh: str(row, "family_zh"),
+                       familyEn: str(row, "family_en"))
+    }
+
+    // MARK: - Calls
+
+    func callCount(for speciesId: String, filter: CallFilter = .all) -> Int {
+        let (whereClause, params) = filterClause(filter, speciesId: speciesId)
+        return Int(dbl(query("SELECT COUNT(*) AS n FROM calls WHERE \(whereClause)", params).first ?? [:], "n") ?? 0)
+    }
+
+    func calls(for speciesId: String, filter: CallFilter = .all,
+               sort: CallSort = .qualityFirst, limit: Int = 10, offset: Int = 0) -> [BirdCall] {
+        let (whereClause, params) = filterClause(filter, speciesId: speciesId)
+        let order: String
+        switch sort {
+        case .qualityFirst:
+            order = """
+                is_featured DESC,
+                CASE quality WHEN 'A' THEN 0 WHEN 'B' THEN 1 WHEN 'C' THEN 2
+                             WHEN 'D' THEN 3 WHEN 'E' THEN 4 ELSE 5 END,
+                CASE WHEN call_type LIKE '%song%' THEN 0 ELSE 1 END,
+                length_sec DESC
+                """
+        case .newestFirst:
+            order = hasRecordedDate ? "recorded_date DESC, is_featured DESC" : "is_featured DESC, id DESC"
+        }
+        return query("""
+            SELECT * FROM calls WHERE \(whereClause)
+            ORDER BY \(order) LIMIT \(limit) OFFSET \(offset)
+            """, params).map { call(from: $0) }
+    }
+
+    /// The single best playable call for quick actions （随机听一鸟 / 列表播放）.
+    func bestCall(for speciesId: String) -> BirdCall? {
+        calls(for: speciesId, limit: 50).first { $0.fileURL != nil }
+    }
+
+    private func filterClause(_ filter: CallFilter, speciesId: String) -> (String, [String]) {
+        switch filter {
+        case .all: return ("species_id = ?", [speciesId])
+        case .qualityA: return ("species_id = ? AND quality = 'A'", [speciesId])
+        case .qualityB: return ("species_id = ? AND quality = 'B'", [speciesId])
+        case .song: return ("species_id = ? AND call_type LIKE '%song%'", [speciesId])
+        case .call: return ("species_id = ? AND call_type LIKE '%call%'", [speciesId])
+        }
+    }
+
+    private func call(from row: [String: Any]) -> BirdCall {
+        BirdCall(id: Int(dbl(row, "id") ?? 0),
+                 speciesId: str(row, "species_id") ?? "",
+                 source: str(row, "source") ?? "",
+                 sourceRecordingId: str(row, "source_recording_id") ?? "",
+                 recordist: str(row, "recordist"),
+                 license: str(row, "license") ?? "",
+                 licenseURL: str(row, "license_url"),
+                 quality: str(row, "quality"),
+                 callType: str(row, "call_type"),
+                 lengthSec: dbl(row, "length_sec"),
+                 country: str(row, "country"),
+                 recordedDate: str(row, "recorded_date"),
+                 fileURL: str(row, "file_url"),
+                 pageURL: str(row, "page_url"),
+                 isFeatured: (dbl(row, "is_featured") ?? 0) > 0)
     }
 
     // MARK: - Detail
@@ -115,7 +229,6 @@ final class BirdDatabase {
               let sum = summary(for: speciesId) else { return nil }
         let t = query("SELECT * FROM traits WHERE species_id = ?", [speciesId]).first
         let c = query("SELECT * FROM conservation WHERE species_id = ?", [speciesId]).first
-        let st = query("SELECT cdn_url FROM stickers WHERE species_id = ?", [speciesId]).first
         let n = query("SELECT * FROM notes_zh WHERE species_id = ?", [speciesId]).first
 
         var note: FieldNote?
@@ -130,20 +243,6 @@ final class BirdDatabase {
                              sexAge: str(n, "sex_age"), funFact: str(n, "fun_fact"))
         }
 
-        let calls = query("""
-            SELECT * FROM calls WHERE species_id = ?
-            ORDER BY is_featured DESC, quality ASC
-            """, [speciesId]).map {
-            BirdCall(id: Int(dbl($0, "id") ?? 0),
-                     source: str($0, "source") ?? "",
-                     recordist: str($0, "recordist"),
-                     license: str($0, "license") ?? "",
-                     callType: str($0, "call_type"),
-                     fileURL: str($0, "file_url"),
-                     pageURL: str($0, "page_url"),
-                     isFeatured: (dbl($0, "is_featured") ?? 0) > 0)
-        }
-
         return SpeciesDetail(
             summary: sum,
             authority: str(s, "authority"),
@@ -154,15 +253,18 @@ final class BirdDatabase {
             wikipediaZh: str(s, "wikipedia_zh"),
             massG: t.flatMap { dbl($0, "mass_g") },
             wingMM: t.flatMap { dbl($0, "wing_mm") },
+            tailMM: t.flatMap { dbl($0, "tail_mm") },
+            tarsusMM: t.flatMap { dbl($0, "tarsus_mm") },
             habitat: t.flatMap { str($0, "habitat") },
             migration: t.flatMap { str($0, "migration") },
             trophicNiche: t.flatMap { str($0, "trophic_niche") },
             iucn: c.flatMap { str($0, "iucn") },
             cites: c.flatMap { str($0, "cites") },
             chinaProtection: c.flatMap { str($0, "china_protection") },
-            stickerURL: st.flatMap { str($0, "cdn_url") },
+            stickerURL: sum.stickerURL,
             note: note,
-            calls: calls)
+            calls: calls(for: speciesId, limit: 10),
+            callCount: callCount(for: speciesId))
     }
 
     // MARK: - Credits
