@@ -90,7 +90,7 @@ struct DiscoverView: View {
                     .font(.system(size: 17, weight: .semibold))
             }
             .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, height: 50)
+            .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50)
             .background(Color.ochre, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(.plain)

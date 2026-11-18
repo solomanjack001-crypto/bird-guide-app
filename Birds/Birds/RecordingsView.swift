@@ -46,7 +46,7 @@ struct RecordingsView: View {
                         Text("加载更多")
                             .font(.subheadline)
                             .foregroundStyle(Color.moss)
-                            .frame(maxWidth: .infinity, height: 44)
+                            .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44)
                     }
                 }
                 if total > displayCap {

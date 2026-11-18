@@ -58,7 +58,7 @@ struct QuizView: View {
                             .font(.system(size: 17, weight: .semibold))
                     }
                     .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, height: 52)
+                    .frame(maxWidth: .infinity, minHeight: 52, maxHeight: 52)
                     .background(Color.moss, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
                 .buttonStyle(.plain)
