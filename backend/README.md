@@ -51,4 +51,4 @@ npm run deploy            # 发布到 birds-api.<账号子域名>.workers.dev
 
 - quiz 的答案随题目一起下发、App 本地判对错（休闲题库可接受；将来若做排行榜再改服务端判定）。
 - quiz 种子为 EP01 的 16 种 featured 集（iNaturalist，全部 CC BY 4.0、带音频直链；数据包 v1.1 起）。注意黄鹂（Oriolus chinensis）在 xeno-canto 被禁下载，只能用这条 iNaturalist 录音。叫声覆盖扩到中国常见种后，改由数据生产线生成 `quiz_seed.json`。
-- 数据包下载地址由 `wrangler.toml` 的 `PACK_BASE_URL` 控制，迁 R2 只改这一行，不动代码。
+- 数据包下载走 Worker 代理 `GET /v1/pack/<file>`（2026-11-18 改）：仓库是私有的，Release 附件匿名下载是 404，App 下不到。Worker 用密钥 GH_TOKEN（细粒度令牌、只读 bird-guide-app 的 Contents）向 GitHub API 取附件并流式转发；manifest 里的 downloads 已改为本站地址，App 无需改动。R2 公开镜像原为首选方案，但开通 R2 必须绑卡且支付处理失败（2026-11-18 实测），暂缓；将来 R2 开通后可把 downloads 切回直链。

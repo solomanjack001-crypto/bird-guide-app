@@ -16,10 +16,12 @@ binding = "DB"
 database_name = "birds-db"
 database_id = "1b24f308-c99c-4a5f-b5bf-8b0745660344"
 
-[vars]
-# Where the current datapack lives. Today: GitHub Release datapack-v1.
-# Later: point this at Cloudflare R2 (e.g. https://cdn.tangoai.club/packs/v1) - no code change.
-PACK_BASE_URL = "https://github.com/solomanjack001-crypto/bird-guide-app/releases/download/datapack-v1.1"
+# Datapack downloads are proxied by the Worker itself (GET /v1/pack/<file>)
+# because the GitHub repo is private and its Release assets are not public.
+# The proxy needs a secret (set in the dashboard, never in this file):
+#   GH_TOKEN - fine-grained GitHub token, Contents: read, bird-guide-app only.
+# R2 was evaluated 2026-11-18 as the public mirror instead, but activation
+# requires a payment method that would not process; the proxy needs none.
 
 # --- R2 (planned, not yet bound) ---
 # Static assets later: sticker mirror + featured call audio + datapack files.

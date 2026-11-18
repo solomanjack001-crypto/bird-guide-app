@@ -4,6 +4,8 @@
 // (birds.sqlite). This API only serves small dynamic things:
 //   GET  /health          liveness
 //   GET  /v1/manifest     which datapack is current + where to download it
+//   GET  /v1/pack/<file>  datapack download proxy (repo is private; the
+//                         Worker fetches Release assets with GH_TOKEN)
 //   GET  /v1/daily-bird   today's featured species (D1 schedule, rotation fallback)
 //   GET  /v1/quiz         call-guessing quiz built from the featured call set
 //   POST /v1/feedback     corrections / suggestions -> D1
@@ -14,7 +16,9 @@ import quizSeed from "./data/quiz_seed.json";
 
 export interface Env {
   DB?: D1Database;
-  PACK_BASE_URL?: string;
+  /** Fine-grained GitHub token (Contents: read, bird-guide-app only),
+   *  set as a Worker secret. Used only by the /v1/pack proxy. */
+  GH_TOKEN?: string;
 }
 
 interface QuizSeedItem {
@@ -30,9 +34,8 @@ interface QuizSeedItem {
 }
 
 const seed = quizSeed as QuizSeedItem[];
-const API_VERSION = "0.1.0";
-const DEFAULT_PACK_BASE =
-  "https://github.com/solomanjack001-crypto/bird-guide-app/releases/download/datapack-v1.1";
+const API_VERSION = "0.2.0";
+const GH_REPO = "solomanjack001-crypto/bird-guide-app";
 
 function json(data: unknown, status = 200, cacheSeconds = 0): Response {
   const headers: Record<string, string> = {
@@ -108,6 +111,45 @@ function quiz(url: URL): Response {
   return json({ count: questions.length, questions }, 200, 60);
 }
 
+/**
+ * Datapack download proxy. The GitHub repo is private, so release assets
+ * are not publicly downloadable; the Worker fetches them with GH_TOKEN
+ * (GitHub answers with a redirect to a short-lived signed URL, which
+ * fetch follows) and streams the body through. Only the two files of the
+ * current datapack are served.
+ */
+async function packFile(env: Env, file: string): Promise<Response> {
+  const assetId =
+    file === DATAPACK.sqlite_gz.file
+      ? DATAPACK.github_assets.sqlite_gz
+      : file === "manifest.json"
+        ? DATAPACK.github_assets.manifest
+        : null;
+  if (assetId === null) return json({ ok: false, error: "unknown_pack_file" }, 404);
+  if (!env.GH_TOKEN) return json({ ok: false, error: "pack_proxy_not_configured" }, 503);
+
+  const gh = await fetch(`https://api.github.com/repos/${GH_REPO}/releases/assets/${assetId}`, {
+    headers: {
+      authorization: `Bearer ${env.GH_TOKEN}`,
+      accept: "application/octet-stream",
+      "user-agent": "birds-api",
+      "x-github-api-version": "2022-11-28",
+    },
+    redirect: "follow",
+  });
+  if (!gh.ok || !gh.body) {
+    return json({ ok: false, error: "pack_upstream_failed", upstream_status: gh.status }, 502);
+  }
+  const headers = new Headers();
+  headers.set("content-type", file.endsWith(".gz") ? "application/gzip" : "application/json");
+  const len = gh.headers.get("content-length");
+  if (len) headers.set("content-length", len);
+  headers.set("content-disposition", `attachment; filename="${file}"`);
+  headers.set("cache-control", "public, max-age=3600");
+  headers.set("access-control-allow-origin", "*");
+  return new Response(gh.body, { status: 200, headers });
+}
+
 async function feedback(request: Request, env: Env): Promise<Response> {
   let body: Record<string, unknown>;
   try {
@@ -161,18 +203,21 @@ export default {
     }
 
     if (request.method === "GET" && path === "/v1/manifest") {
-      const base = (env.PACK_BASE_URL || DEFAULT_PACK_BASE).replace(/\/+$/, "");
       return json(
         {
           ...DATAPACK,
           downloads: {
-            sqlite_gz: `${base}/${DATAPACK.sqlite_gz.file}`,
-            manifest: `${base}/manifest.json`,
+            sqlite_gz: `${url.origin}/v1/pack/${DATAPACK.sqlite_gz.file}`,
+            manifest: `${url.origin}/v1/pack/manifest.json`,
           },
         },
         200,
         300
       );
+    }
+
+    if (request.method === "GET" && path.startsWith("/v1/pack/")) {
+      return packFile(env, path.slice("/v1/pack/".length));
     }
 
     if (request.method === "GET" && path === "/v1/daily-bird") return dailyBird(env);

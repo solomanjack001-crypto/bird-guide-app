@@ -1,7 +1,9 @@
 // Datapack descriptor served by GET /v1/manifest.
 // Synced by hand from data/pack/manifest.json (datapack v1.1.0, built 2026-11-17).
-// When a new datapack ships: bump version, update hashes/sizes, and set
-// PACK_BASE_URL in wrangler.toml to the new download location.
+// When a new datapack ships: bump version, update hashes/sizes and the
+// GitHub Release asset ids below (the repo is private, so the Worker
+// proxies downloads from the Release with its GH_TOKEN secret; see
+// GET /v1/pack/<file> in index.ts).
 export const DATAPACK = {
   pack: "birds-datapack",
   version: "1.1.0",
@@ -16,6 +18,10 @@ export const DATAPACK = {
     file: "birds.sqlite.gz",
     size_bytes: 19219846,
     sha256: "f0518893acdcc316457f7064002888cc2c374c4431379d1c4f856d8d521084e5",
+  },
+  github_assets: {
+    sqlite_gz: 758287091,
+    manifest: 758287393,
   },
   counts: {
     species: 11011,
