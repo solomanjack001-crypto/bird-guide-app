@@ -156,7 +156,6 @@ final class DataPackManager: ObservableObject {
         }
         try output.write(to: destination)
     }
-    }
 }
 
 /// Stage-tagged datapack errors so a failure screenshot names the exact
