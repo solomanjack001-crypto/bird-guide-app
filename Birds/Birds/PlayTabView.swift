@@ -135,7 +135,7 @@ struct QuickPlayRow: View {
                     .background(Color.mossTint, in: Circle())
             }
             .buttonStyle(.plain)
-            .disabled(call?.fileURL == nil)
+            .disabled(call?.playURL == nil)
         }
         .padding(10)
         .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -155,7 +155,7 @@ struct QuickPlayRow: View {
             audio.togglePlayPause()
             return
         }
-        guard let call, let url = call.fileURL else { return }
+        guard let call, let url = call.playURL else { return }
         audio.play(NowPlaying(url: url, title: species.displayName,
                               subtitle: call.displayType,
                               speciesId: species.id, stickerURL: species.stickerURL,

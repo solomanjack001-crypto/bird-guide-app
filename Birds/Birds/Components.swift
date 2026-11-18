@@ -86,7 +86,7 @@ struct SpeciesListRow: View {
             audio.togglePlayPause()
             return
         }
-        guard let call = db.bestCall(for: species.id), let url = call.fileURL else { return }
+        guard let call = db.bestCall(for: species.id), let url = call.playURL else { return }
         audio.play(NowPlaying(url: url, title: species.displayName,
                               subtitle: call.displayType,
                               speciesId: species.id, stickerURL: species.stickerURL,
@@ -148,7 +148,7 @@ struct CallRow: View {
                     .background(Color.mossTint, in: Circle())
             }
             .buttonStyle(.plain)
-            .disabled(call.fileURL == nil)
+            .disabled(call.playURL == nil)
         }
         .padding(10)
         .background(isActive ? Color.mossTint.opacity(0.45) : Color.card,
@@ -156,7 +156,7 @@ struct CallRow: View {
         .contentShape(Rectangle())
         .onTapGesture {
             // Tapping the row body opens the full player for this call.
-            if call.fileURL != nil { toggle(openPlayer: true) }
+            if call.playURL != nil { toggle(openPlayer: true) }
         }
     }
 
@@ -199,7 +199,7 @@ struct CallRow: View {
         }
     }
 
-    private var isActive: Bool { audio.nowPlaying?.url == call.fileURL && call.fileURL != nil }
+    private var isActive: Bool { audio.nowPlaying?.url == call.playURL && call.playURL != nil }
     private var icon: String {
         if isActive && audio.isPlaying { return "pause.fill" }
         if isActive && audio.loadFailed { return "exclamationmark" }
@@ -211,7 +211,7 @@ struct CallRow: View {
     }
 
     private func toggle(openPlayer: Bool = false) {
-        guard let url = call.fileURL else { return }
+        guard let url = call.playURL else { return }
         if isActive {
             if openPlayer {
                 NotificationCenter.default.post(name: .openFullPlayer, object: nil)

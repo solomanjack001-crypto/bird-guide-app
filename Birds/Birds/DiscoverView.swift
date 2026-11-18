@@ -90,7 +90,7 @@ struct DiscoverView: View {
         Button {
             guard let sp = db.randomSpeciesWithCall(),
                   let call = db.bestCall(for: sp.id),
-                  let url = call.fileURL else { return }
+                  let url = call.playURL else { return }
             audio.play(NowPlaying(url: url, title: sp.displayName,
                                   subtitle: call.displayType,
                                   speciesId: sp.id, stickerURL: sp.stickerURL,

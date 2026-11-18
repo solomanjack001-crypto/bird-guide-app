@@ -40,6 +40,10 @@ struct BirdCall: Identifiable {
     let quality: String?
     let callType: String?
     var sonoURL: String? = nil
+    /// Self-hosted mirror of this recording (datapack v1.3+, featured
+    /// picks only); playback prefers it over the xeno-canto original.
+    var mirrorURL: String? = nil
+    var isMirror: Bool = false
     let lengthSec: Double?
     let country: String?
     let recordedDate: String?
@@ -48,6 +52,10 @@ struct BirdCall: Identifiable {
     let isFeatured: Bool
 
     var sourceName: String { source == "xeno-canto" ? "xeno-canto" : "iNaturalist" }
+
+    /// The URL playback should actually use: our mirror when present,
+    /// else the source file.
+    var playURL: String? { mirrorURL ?? fileURL }
 
     /// Short reference shown in recording rows: 「XC7499」.
     var shortRef: String {

@@ -1,6 +1,6 @@
 {
   "pack": "birds-datapack",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "built": "2026-11-18",
   "taxonomy": "AviList v2026",
   "upstream": {
@@ -21,12 +21,12 @@
     "stickers": 11011,
     "subspecies": 19835,
     "notes_zh": 1596,
-    "calls": 29132,
+    "calls": 34707,
     "sources": 8
   },
   "calls_by_source": {
     "inaturalist": 16,
-    "xeno-canto": 29116
+    "xeno-canto": 34691
   },
   "species_with_calls": 9972,
   "sticker_delivery": "CDN on demand (jsDelivr), not bundled",
@@ -96,5 +96,7 @@
       "attribution": "Recordings © their recordists, via iNaturalist (per-recording license)",
       "url": "https://www.inaturalist.org"
     }
-  ]
+  ],
+  "mirror_calls": 9800,
+  "mirror_base": "https://tangoai.club/birds"
 }

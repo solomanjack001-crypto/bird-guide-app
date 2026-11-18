@@ -26,6 +26,8 @@ final class BirdDatabase {
     private var hasRecordedDate = false
     /// Datapack v1.3+ adds species.xc_count (total XC recordings per species).
     private var hasXcCount = false
+    /// Datapack v1.3+ adds calls.mirror_url / is_mirror (self-hosted picks).
+    private var hasMirror = false
 
     init?(path: String) {
         guard sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else {
@@ -45,6 +47,8 @@ final class BirdDatabase {
         }
         hasRecordedDate = query("PRAGMA table_info(calls)").contains { str($0, "name") == "recorded_date" }
         hasXcCount = query("PRAGMA table_info(species)").contains { str($0, "name") == "xc_count" }
+        let callCols = query("PRAGMA table_info(calls)")
+        hasMirror = callCols.contains { str($0, "name") == "mirror_url" }
     }
 
     deinit { sqlite3_close(db) }
@@ -201,7 +205,7 @@ final class BirdDatabase {
         switch sort {
         case .qualityFirst:
             order = """
-                is_featured DESC,
+                is_featured DESC, \(hasMirror ? "is_mirror DESC," : "")
                 CASE quality WHEN 'A' THEN 0 WHEN 'B' THEN 1 WHEN 'C' THEN 2
                              WHEN 'D' THEN 3 WHEN 'E' THEN 4 ELSE 5 END,
                 CASE WHEN call_type LIKE '%song%' THEN 0 ELSE 1 END,
@@ -218,7 +222,7 @@ final class BirdDatabase {
 
     /// The single best playable call for quick actions （随机听一鸟 / 列表播放）.
     func bestCall(for speciesId: String) -> BirdCall? {
-        calls(for: speciesId, limit: 50).first { $0.fileURL != nil }
+        calls(for: speciesId, limit: 50).first { $0.playURL != nil }
     }
 
     private func filterClause(_ filter: CallFilter, speciesId: String) -> (String, [String]) {
@@ -242,6 +246,8 @@ final class BirdDatabase {
                  quality: str(row, "quality"),
                  callType: str(row, "call_type"),
                  sonoURL: str(row, "sono_url"),
+                 mirrorURL: str(row, "mirror_url"),
+                 isMirror: (dbl(row, "is_mirror") ?? 0) > 0,
                  lengthSec: dbl(row, "length_sec"),
                  country: str(row, "country"),
                  recordedDate: str(row, "recorded_date"),
