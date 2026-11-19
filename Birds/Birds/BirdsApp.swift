@@ -19,23 +19,14 @@ struct BirdsApp: App {
 
 struct RootView: View {
     @EnvironmentObject var pack: DataPackManager
-    @EnvironmentObject var audio: AudioPlayer
     /// 0 = 跟随系统， 1 = 浅色， 2 = 深色 (set in 我的 → 外观）
     @AppStorage("appearance") private var appearance = 0
     @State private var showPlayer = false
     @State private var selectedTab = 0
 
-    /// Distance from the safe-area bottom to just above the tab bar:
-    /// the iOS 26 floating bar sits higher than the classic bar.
-    private static var miniPlayerBottomPadding: CGFloat {
-        if #available(iOS 26.0, *) { return 64 }
-        return 50
-    }
-
     var body: some View {
         Group {
             if let db = pack.database, pack.phase == .ready {
-                ZStack(alignment: .bottom) {
                 TabView(selection: $selectedTab) {
                     DiscoverView(db: db)
                         .tabItem { Label("发现", systemImage: "safari") }
@@ -66,19 +57,11 @@ struct RootView: View {
                 .onReceive(NotificationCenter.default.publisher(for: .openFullPlayer)) { _ in
                     showPlayer = true
                 }
-                // The mini player is an overlay sibling of the TabView,
-                // never a conditional modifier on it: toggling
-                // `tabViewBottomAccessory` rebuilt the whole TabView and
-                // reset every tab's navigation stack to its root
-                // (reported 2026-11-19: play/close on the detail page
-                // "returned to the home page").
-                if audio.nowPlaying != nil {
-                    MiniPlayerBar()
-                        .padding(.bottom, Self.miniPlayerBottomPadding)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
-                }
-                .animation(.easeInOut(duration: 0.25), value: audio.nowPlaying != nil)
+                // No bottom mini player bar (泉, 2026-11-19): playback
+                // state lives on the recording row itself (highlight,
+                // pause icon, progress line). The bar's conditional
+                // tabViewBottomAccessory also rebuilt the whole TabView
+                // on play/stop and reset navigation to the root.
             } else {
                 DataPackStatusView()
             }
