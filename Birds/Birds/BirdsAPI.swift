@@ -1,9 +1,11 @@
 import Foundation
 
-/// Client for the thin backend (Cloudflare Worker `birds-api`).
-/// Only small dynamic payloads come from here; the catalogue is local.
+/// Client for the thin backend, self-hosted on our own server
+/// (tangoai.club, migrated from the Cloudflare Worker on 2026-11-19 —
+/// 泉： the App talks to our own backend directly). Only small dynamic
+/// payloads come from here; the catalogue is local.
 enum BirdsAPI {
-    static let base = URL(string: "https://birds-api.solomanjack001.workers.dev")!
+    static let base = URL(string: "https://tangoai.club")!
 
     struct Manifest: Decodable {
         struct GzInfo: Decodable {
@@ -82,8 +84,9 @@ enum BirdsAPI {
 
     /// The datapack manifest is a static file on our own server
     /// (tangoai.club/birds/pack/, 泉 2026-11-19: species data and
-    /// images self-hosted). The Worker keeps only the dynamic
-    /// endpoints below (daily bird, quiz, feedback).
+    /// images self-hosted). The dynamic endpoints below (daily bird,
+    /// quiz, feedback) are served by the self-hosted birds-api
+    /// service on the same server.
     static func manifest() async throws -> Manifest {
         let url = URL(string: "https://tangoai.club/birds/pack/manifest.json")!
         let (data, resp) = try await URLSession.shared.data(from: url)

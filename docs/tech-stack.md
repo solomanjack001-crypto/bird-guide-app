@@ -22,12 +22,13 @@
 - **图片**：贴纸已自托管（2026-11-19，数据包 v1.4.1 起 cdn_url 指向 tangoai.club/birds/stickers/），不再走花叔仓库的 jsDelivr；App 按需加载，磁盘缓存待补。
 - **音频**：现阶段 **直连 xeno-canto 流式播放 + 本地缓存**，不全量镜像（精选约 2.9 万条、全量数 GB，R2 未开通）；后端代理仅作兜底选项；将来做离线包/精选镜像时按数据包内记录的来源与许可迁移。已知硬限制：XC 上 163 个物种录音被禁下载（无 file_url），任何架构下都不可播，App 内播放钮置灰处理。
 
-## 后端（已拍板 2026-11-17：静态分发 + Workers 薄 API + D1）
+## 后端（2026-11-17 拍板静态分发 + 薄 API；2026-11-19 泉改定 API 自托管）
 
-- 不租传统服务器：数据包/图片/音频走静态分发（见上），动态需求只有每日一鸟、题库、反馈、远程配置
-- API 层：Cloudflare Workers（TypeScript），骨架已建于仓库 `backend/`，接口 manifest / daily-bird / quiz / feedback，本地实测通过；部署需泉的 Cloudflare 登录（一次性）
-- 动态数据：Cloudflare D1（托管 SQLite），只放排期/反馈/配置小表；物种大数据永远留在数据包里，App 离线可用、后端故障不影响核心功能
-- 仓库 monorepo：`Birds/`（前端，骨架已建）+ `backend/` + `data/`
+- 数据包/图片/音频走静态分发（见上），动态需求只有每日一鸟、题库、反馈、远程配置
+- API 层：**自托管在 tangoai.club 服务器**（2026-11-19 迁移完成）：Python 3 标准库服务 `backend/selfhost/server.py`，systemd 单元 `birds-api` 监听 127.0.0.1:8737，nginx 扩展配置反代 `/v1/` 与 `/health`；接口 daily-bird / quiz / feedback 与原 Worker 逐字兼容（每日一鸟轮转结果已与 Worker 对照一致）
+- 动态数据：服务器本地 SQLite（`/opt/birds-api/birds-api.sqlite`），只放排期/反馈小表；物种大数据永远留在数据包里，App 离线可用、后端故障不影响核心功能
+- Cloudflare Worker + D1 保留为旧版 App 的兼容通道（manifest/pack 代理、daily-bird/quiz/feedback 旧实现），不再是主路径
+- 仓库 monorepo：`Birds/`（前端）+ `backend/`（Worker 旧实现 + `selfhost/` 自托管服务）+ `data/`
 
 ## 待定
 
