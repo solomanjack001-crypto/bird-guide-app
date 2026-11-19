@@ -109,6 +109,22 @@
 				pt,
 				ru,
 				it,
+				nl,
+				sv,
+				nb,
+				da,
+				pl,
+				uk,
+				hr,
+				tr,
+				cs,
+				sk,
+				ca,
+				fi,
+				lt,
+				sr,
+				hu,
+				et,
 			);
 			mainGroup = 1000000000000000000000A2;
 			productRefGroup = 1000000000000000000000A3 /* Products */;

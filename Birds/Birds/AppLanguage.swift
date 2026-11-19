@@ -25,7 +25,11 @@ enum AppLanguage {
             return traditional ? "zh-Hant" : "zh-Hans"
         }
         if code.hasPrefix("pt") { return "pt-x-lusophone" }
-        for prefix in ["en", "ja", "ko", "es", "fr", "de", "ru", "it"] where code.hasPrefix(prefix) {
+        // The names table codes Norwegian as "no"; iOS reports nb/nn.
+        if code.hasPrefix("nb") || code.hasPrefix("nn") || code.hasPrefix("no") { return "no" }
+        for prefix in ["en", "ja", "ko", "es", "fr", "de", "ru", "it",
+                       "nl", "sv", "da", "pl", "uk", "hr", "tr", "cs",
+                       "ca", "fi", "lt", "sr", "hu", "et", "sk"] where code.hasPrefix(prefix) {
             return prefix
         }
         return "en"
