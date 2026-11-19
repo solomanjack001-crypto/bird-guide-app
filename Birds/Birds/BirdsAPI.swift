@@ -80,7 +80,18 @@ enum BirdsAPI {
         let recordings: [Recording]
     }
 
-    static func manifest() async throws -> Manifest { try await get("v1/manifest") }
+    /// The datapack manifest is a static file on our own server
+    /// (tangoai.club/birds/pack/, 泉 2026-11-19: species data and
+    /// images self-hosted). The Worker keeps only the dynamic
+    /// endpoints below (daily bird, quiz, feedback).
+    static func manifest() async throws -> Manifest {
+        let url = URL(string: "https://tangoai.club/birds/pack/manifest.json")!
+        let (data, resp) = try await URLSession.shared.data(from: url)
+        guard (resp as? HTTPURLResponse)?.statusCode == 200 else {
+            throw URLError(.badServerResponse)
+        }
+        return try JSONDecoder().decode(Manifest.self, from: data)
+    }
     static func dailyBird() async throws -> DailyBird { try await get("v1/daily-bird") }
 
     static func calls(speciesId: String, page: Int = 1) async throws -> RemoteCalls {

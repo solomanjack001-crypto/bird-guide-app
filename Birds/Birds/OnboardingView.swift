@@ -14,10 +14,10 @@ struct OnboardingView: View {
     let onDone: () -> Void
     @State private var page = 0
 
-    /// The hero sticker loads straight from the sticker CDN: the
-    /// datapack (and with it the local sticker index) does not exist
-    /// yet on first launch.
-    private let heroURL = "https://cdn.jsdelivr.net/gh/alchaincyf/huashu-bird-sticker@main/stickers/Coraciiformes/Alcedinidae/Alcedo_atthis.webp"
+    /// The hero sticker loads from our own server's sticker tree:
+    /// the datapack (and with it the local sticker index) does not
+    /// exist yet on first launch.
+    private let heroURL = "https://tangoai.club/birds/stickers/Coraciiformes/Alcedinidae/Alcedo_atthis.webp"
 
     private struct Page {
         let symbol: String

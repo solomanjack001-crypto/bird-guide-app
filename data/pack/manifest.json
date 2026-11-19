@@ -1,6 +1,6 @@
 {
   "pack": "birds-datapack",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "built": "2026-11-19",
   "taxonomy": "AviList v2026",
   "upstream": {
@@ -29,7 +29,7 @@
     "xeno-canto": 34792
   },
   "species_with_calls": 9972,
-  "sticker_delivery": "CDN on demand (jsDelivr), not bundled",
+  "sticker_delivery": "Self-hosted on tangoai.club/birds/stickers (migrated from jsDelivr 2026-11-19, Quan decision)",
   "license_policy": "calls: no commercial gate (personal app, 2026-11-17 decision); license recorded per recording with commercial_ok flag",
   "sources": [
     {
