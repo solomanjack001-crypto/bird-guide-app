@@ -206,7 +206,7 @@ struct SpeciesDetailView: View {
                         .foregroundStyle(Color.inkSub)
                 }
                 Spacer()
-                if d.callCount > d.calls.count {
+                if (d.xcCount ?? d.callCount) > d.calls.count {
                     NavigationLink {
                         RecordingsView(db: db, speciesId: speciesId, speciesName: d.summary.displayName,
                                        stickerURL: d.stickerURL)

@@ -51,8 +51,46 @@ enum BirdsAPI {
         return try JSONDecoder().decode(T.self, from: data)
     }
 
+    /// Full recording list for one species from the backend's
+    /// xeno-canto proxy (the datapack only carries the top picks).
+    struct RemoteCalls: Decodable {
+        struct Recording: Decodable {
+            let xc_id: String
+            let quality: String?
+            let type: String?
+            let length_sec: Double?
+            let country: String?
+            let date: String?
+            let recordist: String?
+            let license: String
+            let license_url: String?
+            let file_url: String?
+            let sono_url: String?
+            let page_url: String?
+        }
+        let species_id: String
+        let total: Int
+        let page: Int
+        let pages: Int
+        let recordings: [Recording]
+    }
+
     static func manifest() async throws -> Manifest { try await get("v1/manifest") }
     static func dailyBird() async throws -> DailyBird { try await get("v1/daily-bird") }
+
+    static func calls(speciesId: String, page: Int = 1) async throws -> RemoteCalls {
+        var comps = URLComponents(url: base.appendingPathComponent("v1/calls"),
+                                  resolvingAgainstBaseURL: false)!
+        comps.queryItems = [
+            URLQueryItem(name: "species_id", value: speciesId),
+            URLQueryItem(name: "page", value: String(page)),
+        ]
+        let (data, resp) = try await URLSession.shared.data(from: comps.url!)
+        guard (resp as? HTTPURLResponse)?.statusCode == 200 else {
+            throw URLError(.badServerResponse)
+        }
+        return try JSONDecoder().decode(RemoteCalls.self, from: data)
+    }
 
     static func quiz(count: Int = 5) async throws -> Quiz {
         var comps = URLComponents(url: base.appendingPathComponent("v1/quiz"),

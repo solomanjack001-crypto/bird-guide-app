@@ -53,6 +53,30 @@ struct BirdCall: Identifiable {
 
     var sourceName: String { source == "xeno-canto" ? "xeno-canto" : "iNaturalist" }
 
+    /// A recording that exists only in the full xeno-canto list (via
+    /// the backend proxy), not in the datapack. Negative id keeps it
+    /// distinct from datapack rows in lists.
+    static func remote(_ r: BirdsAPI.RemoteCalls.Recording, speciesId: String) -> BirdCall {
+        BirdCall(
+            id: -(Int(r.xc_id) ?? 0),
+            speciesId: speciesId,
+            source: "xeno-canto",
+            sourceRecordingId: r.xc_id,
+            recordist: r.recordist,
+            license: r.license,
+            licenseURL: r.license_url,
+            quality: r.quality,
+            callType: r.type,
+            sonoURL: r.sono_url,
+            lengthSec: r.length_sec,
+            country: r.country,
+            recordedDate: r.date,
+            fileURL: r.file_url,
+            pageURL: r.page_url,
+            isFeatured: false
+        )
+    }
+
     /// The URL playback should actually use: our mirror when present,
     /// else the source file.
     var playURL: String? { mirrorURL ?? fileURL }
