@@ -68,6 +68,8 @@ struct BirdCall: Identifiable {
             quality: r.quality,
             callType: r.type,
             sonoURL: r.sono_url,
+            mirrorURL: r.mirror_url,
+            isMirror: r.mirror_url != nil,
             lengthSec: r.length_sec,
             country: r.country,
             recordedDate: r.date,

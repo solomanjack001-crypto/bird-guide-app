@@ -16,6 +16,9 @@ file_url, sono_url, page_url}]}.
 Sources (data/incoming-2026-11-18/):
   recordings.csv.gz  - full XC metadata crawl (no recordist column)
   xc_rec.csv.gz      - xc_id -> recordist (from xc_raw JSONs)
+Mirror set (data/incoming-2026-11-19/prototype/records.json): recordings
+the prototype team downloaded to our own server; those rows carry
+mirror_url (and our hosted sonogram) so playback prefers our files.
 
 Output: ~/workspace/birds-calls-static/calls/<species_id>.json
 Species with no recordings get no file (App treats 404 as "picks only").
@@ -29,6 +32,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "incoming-2026-11-18"
+RECORDS_JSON = ROOT / "incoming-2026-11-19" / "prototype" / "records.json"
+MIRROR_BASE = "https://tangoai.club/birds"
 OUT = Path.home() / "workspace" / "birds-calls-static" / "calls"
 
 LIC_RE = re.compile(r"licenses/([a-z-]+)/([\d.]+)", re.I)
@@ -64,6 +69,13 @@ def main() -> int:
                 rec[row[0]] = row[1] if len(row) > 1 else None
     print(f"  {len(rec)} recordists")
 
+    mirror = {}  # xc_id -> has_sono
+    if RECORDS_JSON.exists():
+        for items in json.loads(RECORDS_JSON.read_text(encoding="utf-8")).values():
+            for r in items:
+                mirror[str(r["xc"])] = bool(r.get("sono"))
+    print(f"  mirror set: {len(mirror)} recordings")
+
     OUT.mkdir(parents=True, exist_ok=True)
     by_species: dict[str, list] = {}
     n = 0
@@ -75,18 +87,22 @@ def main() -> int:
                     sono_small = json.loads(row["sono"]).get("small")
                 except (ValueError, AttributeError):
                     sono_small = None
+            xid = row["xc_id"]
+            is_mirror = xid in mirror
             item = {
-                "xc_id": row["xc_id"],
+                "xc_id": xid,
                 "quality": row["quality"] or None,
                 "type": row["sound_type"] or None,
                 "length_sec": parse_length(row["length"]),
                 "country": row["country"] or None,
                 "date": row["date"] or None,
-                "recordist": rec.get(row["xc_id"]),
+                "recordist": rec.get(xid),
                 "license": license_short(row["license"]),
                 "license_url": row["license"] or None,
                 "file_url": row["file_url"] or None,
-                "sono_url": sono_small,
+                "mirror_url": f"{MIRROR_BASE}/xc/{xid}.mp3" if is_mirror else None,
+                "sono_url": (f"{MIRROR_BASE}/sono/{xid}.png" if mirror.get(xid)
+                             else sono_small),
                 "page_url": row["url"] or None,
             }
             by_species.setdefault(row["species_id"], []).append(item)

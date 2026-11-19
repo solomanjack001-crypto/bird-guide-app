@@ -67,6 +67,9 @@ enum BirdsAPI {
             let license: String
             let license_url: String?
             let file_url: String?
+            /// Our own mirror of this recording (top picks per species);
+            /// playback prefers it over the xeno-canto source.
+            let mirror_url: String?
             let sono_url: String?
             let page_url: String?
         }
