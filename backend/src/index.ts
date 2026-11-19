@@ -8,8 +8,6 @@
 //                         Worker fetches Release assets with GH_TOKEN)
 //   GET  /v1/daily-bird   today's featured species (D1 schedule, rotation fallback)
 //   GET  /v1/quiz         call-guessing quiz built from the featured call set
-//   GET  /v1/calls        full recording list for one species, proxied
-//                         from the xeno-canto API (key stays server-side)
 //   POST /v1/feedback     corrections / suggestions -> D1
 // Every endpoint degrades gracefully when the D1 binding is absent.
 
@@ -21,9 +19,6 @@ export interface Env {
   /** Fine-grained GitHub token (Contents: read, bird-guide-app only),
    *  set as a Worker secret. Used only by the /v1/pack proxy. */
   GH_TOKEN?: string;
-  /** xeno-canto API key, set as a Worker secret. Used only by the
-   *  /v1/calls proxy; the App never sees it. */
-  XC_API_KEY?: string;
 }
 
 interface QuizSeedItem {
@@ -114,97 +109,6 @@ function quiz(url: URL): Response {
       };
     });
   return json({ count: questions.length, questions }, 200, 60);
-}
-
-/** "3:24" / "187" / 187 -> seconds. */
-function parseLength(v: unknown): number | null {
-  if (typeof v === "number") return v;
-  if (typeof v !== "string" || !v) return null;
-  if (v.includes(":")) {
-    const [m, s] = v.split(":");
-    const sec = parseInt(m, 10) * 60 + parseFloat(s);
-    return Number.isFinite(sec) ? sec : null;
-  }
-  const n = parseFloat(v);
-  return Number.isFinite(n) ? n : null;
-}
-
-/** "//creativecommons.org/licenses/by-nc-sa/4.0/" -> "CC BY-NC-SA 4.0". */
-function licenseShort(lic: unknown): string {
-  if (typeof lic !== "string") return "";
-  const m = lic.match(/licenses\/([a-z-]+)\/([\d.]+)/i);
-  return m ? `CC ${m[1].toUpperCase()} ${m[2]}` : lic;
-}
-
-/**
- * Full recording list for one species. The datapack deliberately
- * carries only the top picks per species (size), so the complete list
- * comes from the xeno-canto API v3, proxied here: the API key stays
- * in the Worker secret and responses are edge-cacheable for an hour.
- * GET /v1/calls?species_id=Genus_species&page=1  (500 per page)
- */
-async function speciesCalls(env: Env, url: URL): Promise<Response> {
-  const speciesId = url.searchParams.get("species_id") ?? "";
-  if (!/^[A-Za-z]+_[A-Za-z-]+$/.test(speciesId)) {
-    return json({ ok: false, error: "bad_species_id" }, 400);
-  }
-  if (!env.XC_API_KEY) return json({ ok: false, error: "xc_not_configured" }, 503);
-  const [genus, species] = speciesId.split("_");
-  const page = Math.min(
-    Math.max(parseInt(url.searchParams.get("page") ?? "1", 10) || 1, 1),
-    50
-  );
-  const query = encodeURIComponent(`gen:${genus} sp:${species}`);
-  const xc = await fetch(
-    `https://xeno-canto.org/api/3/recordings?query=${query}&key=${env.XC_API_KEY}&per_page=500&page=${page}`
-  );
-  if (!xc.ok) {
-    return json({ ok: false, error: "xc_upstream_failed", upstream_status: xc.status }, 502);
-  }
-  const data = (await xc.json()) as {
-    // v3 quirk (verified 2026-11-19): numRecordings is a string.
-    numRecordings?: number | string;
-    page?: number;
-    numPages?: number;
-    recordings?: Array<Record<string, unknown>>;
-  };
-  const recordings = (data.recordings ?? []).map((r) => ({
-    xc_id: String(r.id),
-    quality: typeof r.q === "string" && r.q ? r.q : null,
-    type: typeof r.type === "string" && r.type ? r.type : null,
-    length_sec: parseLength(r.length),
-    country: typeof r.cnt === "string" && r.cnt ? r.cnt : null,
-    date: typeof r.date === "string" && r.date ? r.date : null,
-    recordist: typeof r.rec === "string" && r.rec ? r.rec : null,
-    license: licenseShort(r.lic),
-    license_url: typeof r.lic === "string" ? r.lic : null,
-    file_url: typeof r.file === "string" && r.file ? r.file : null,
-    sono_url:
-      typeof (r.sono as { small?: unknown } | undefined)?.small === "string"
-        ? ((r.sono as { small: string }).small as string)
-        : null,
-    page_url:
-      typeof r.url === "string" && r.url
-        ? r.url.startsWith("//")
-          ? `https:${r.url}`
-          : r.url
-        : `https://xeno-canto.org/${String(r.id)}`,
-  }));
-  const total =
-    typeof data.numRecordings === "string"
-      ? parseInt(data.numRecordings, 10) || recordings.length
-      : data.numRecordings ?? recordings.length;
-  return json(
-    {
-      species_id: speciesId,
-      total,
-      page: data.page ?? page,
-      pages: data.numPages ?? 1,
-      recordings,
-    },
-    200,
-    3600
-  );
 }
 
 /**
@@ -318,7 +222,6 @@ export default {
 
     if (request.method === "GET" && path === "/v1/daily-bird") return dailyBird(env);
     if (request.method === "GET" && path === "/v1/quiz") return quiz(url);
-    if (request.method === "GET" && path === "/v1/calls") return speciesCalls(env, url);
     if (request.method === "POST" && path === "/v1/feedback") return feedback(request, env);
 
     return json({ ok: false, error: "not_found", path }, 404);

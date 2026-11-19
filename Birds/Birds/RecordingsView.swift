@@ -5,8 +5,9 @@ import SwiftUI
 ///
 /// The datapack carries only the top picks per species, so the local
 /// picks render instantly and the full list is merged in from the
-/// backend's xeno-canto proxy (`/v1/calls`) when the network allows.
-/// Offline (or proxy unconfigured) the page simply shows the picks.
+/// static per-species file on our own server (tangoai.club/birds/
+/// calls/) when the network allows. Offline the page simply shows
+/// the picks.
 struct RecordingsView: View {
     let db: BirdDatabase
     let speciesId: String

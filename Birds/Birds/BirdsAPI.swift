@@ -51,8 +51,10 @@ enum BirdsAPI {
         return try JSONDecoder().decode(T.self, from: data)
     }
 
-    /// Full recording list for one species from the backend's
-    /// xeno-canto proxy (the datapack only carries the top picks).
+    /// Full recording list for one species. The datapack carries only
+    /// the top picks; the complete lists are static files on our own
+    /// server (tangoai.club/birds/calls/<species_id>.json), generated
+    /// from our own crawl — no third-party API at runtime.
     struct RemoteCalls: Decodable {
         struct Recording: Decodable {
             let xc_id: String
@@ -79,13 +81,10 @@ enum BirdsAPI {
     static func dailyBird() async throws -> DailyBird { try await get("v1/daily-bird") }
 
     static func calls(speciesId: String, page: Int = 1) async throws -> RemoteCalls {
-        var comps = URLComponents(url: base.appendingPathComponent("v1/calls"),
-                                  resolvingAgainstBaseURL: false)!
-        comps.queryItems = [
-            URLQueryItem(name: "species_id", value: speciesId),
-            URLQueryItem(name: "page", value: String(page)),
-        ]
-        let (data, resp) = try await URLSession.shared.data(from: comps.url!)
+        // One static file per species carries the complete list, so
+        // `page` is ignored (the payload always has page 1 of 1).
+        let url = URL(string: "https://tangoai.club/birds/calls/\(speciesId).json")!
+        let (data, resp) = try await URLSession.shared.data(from: url)
         guard (resp as? HTTPURLResponse)?.statusCode == 200 else {
             throw URLError(.badServerResponse)
         }
