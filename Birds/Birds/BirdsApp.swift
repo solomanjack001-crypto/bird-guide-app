@@ -43,12 +43,13 @@ struct RootView: View {
                         QuizView(db: db)
                             .tabItem { Label("猜叫声", systemImage: "ear") }
                             .tag(2)
-                        PlayTabView(db: db)
-                            .tabItem { Label("播放", systemImage: "play.circle") }
-                            .tag(3)
+                        // No standalone 播放 tab (泉, 2026-11-19): Discover
+                        // （今日之声/热门鸟鸣） and Guide cover discovery and
+                        // quick listening; the full player opens from any
+                        // recording row. PlayTabView was removed.
                         MineView(db: db)
                             .tabItem { Label("我的", systemImage: "person.crop.circle") }
-                            .tag(4)
+                            .tag(3)
                     }
                     .onReceive(NotificationCenter.default.publisher(for: .switchToGuideSearch)) { _ in
                         selectedTab = 1
