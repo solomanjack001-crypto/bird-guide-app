@@ -25,9 +25,17 @@ struct RootView: View {
     @State private var showPlayer = false
     @State private var selectedTab = 0
 
+    /// Distance from the safe-area bottom to just above the tab bar:
+    /// the iOS 26 floating bar sits higher than the classic bar.
+    private static var miniPlayerBottomPadding: CGFloat {
+        if #available(iOS 26.0, *) { return 64 }
+        return 50
+    }
+
     var body: some View {
         Group {
             if let db = pack.database, pack.phase == .ready {
+                ZStack(alignment: .bottom) {
                 TabView(selection: $selectedTab) {
                     DiscoverView(db: db)
                         .tabItem { Label("发现", systemImage: "safari") }
@@ -52,45 +60,30 @@ struct RootView: View {
                     selectedTab = 1
                 }
                 .tint(Color.moss)
-                .modifier(MiniPlayerPlacement(visible: audio.nowPlaying != nil))
                 .sheet(isPresented: $showPlayer) {
                     PlayerView()
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .openFullPlayer)) { _ in
                     showPlayer = true
                 }
+                // The mini player is an overlay sibling of the TabView,
+                // never a conditional modifier on it: toggling
+                // `tabViewBottomAccessory` rebuilt the whole TabView and
+                // reset every tab's navigation stack to its root
+                // (reported 2026-11-19: play/close on the detail page
+                // "returned to the home page").
+                if audio.nowPlaying != nil {
+                    MiniPlayerBar()
+                        .padding(.bottom, Self.miniPlayerBottomPadding)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+                }
+                .animation(.easeInOut(duration: 0.25), value: audio.nowPlaying != nil)
             } else {
                 DataPackStatusView()
             }
         }
         .preferredColorScheme(appearance == 1 ? .light : appearance == 2 ? .dark : nil)
-    }
-}
-
-/// Places the mini player above the tab bar. On iOS 26 the tab bar is
-/// a floating glass element and `safeAreaInset` content overlaps it
-/// (seen on the simulator 2026-11-18: the mini player covered the tab
-/// labels); the dedicated bottom-accessory slot is the supported
-/// placement there. Earlier systems keep the bottom inset.
-private struct MiniPlayerPlacement: ViewModifier {
-    let visible: Bool
-
-    func body(content: Content) -> some View {
-        if #available(iOS 26.0, *) {
-            if visible {
-                content.tabViewBottomAccessory {
-                    MiniPlayerBar()
-                }
-            } else {
-                content
-            }
-        } else {
-            content.safeAreaInset(edge: .bottom, spacing: 0) {
-                if visible {
-                    MiniPlayerBar()
-                }
-            }
-        }
     }
 }
 
