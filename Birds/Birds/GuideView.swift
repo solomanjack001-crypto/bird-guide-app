@@ -349,7 +349,7 @@ struct GuideView: View {
     private func jumpToFamily(named zhName: String) {
         for order in orders {
             let fams = db.familyGroups(orderEn: order.nameEn)
-            if let fam = fams.first(where: { $0.nameZh == zhName }) {
+            if fams.contains(where: { $0.nameZh == zhName }) {
                 select(order: order)
                 searchActive = false
                 query = ""

@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// Tab 我的 （晨雾青谷， 方案 A): glass profile header, three real

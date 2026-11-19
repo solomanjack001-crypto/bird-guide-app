@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// 猜叫声 quiz tab （晨雾青谷， 方案 A): progress segments, streak
