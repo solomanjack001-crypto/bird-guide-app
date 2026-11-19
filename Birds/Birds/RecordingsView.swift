@@ -67,7 +67,8 @@ struct RecordingsView: View {
                 }
                 LazyVStack(spacing: 8) {
                     ForEach(items) { call in
-                        CallRow(call: call, speciesName: speciesName, stickerURL: stickerURL)
+                        CallRow(call: call, speciesName: speciesName, stickerURL: stickerURL,
+                                showsLicense: true)
                     }
                 }
                 if hasMore {

@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// Tab 2 图鉴 (spec 02 §3.2/§2b): taxonomy browser (order/family sidebar +
-/// 2-column species grid) with a suggestion-style search state.
+/// Tab 2 图鉴 （晨雾青谷， 方案 A): header + glass search pill, order
+/// chips, then family sections with 2-column glass species grids.
+/// Search keeps the suggestion-style flow (direct to detail).
 struct GuideView: View {
     let db: BirdDatabase
     @State private var orders: [TaxonGroup] = []
+    /// nil = 全部 (order overview); otherwise the selected order.
     @State private var selectedOrder: TaxonGroup?
     @State private var families: [TaxonGroup] = []
-    @State private var selectedFamily: TaxonGroup?
-    @State private var species: [SpeciesSummary] = []
+    @State private var previews: [String: [SpeciesSummary]] = [:]
 
     @State private var searchActive = false
     @State private var query = ""
@@ -28,13 +29,13 @@ struct GuideView: View {
                 }
             }
             .paperBackground()
-            .navigationTitle("图鉴")
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: String.self) { id in
                 SpeciesDetailView(db: db, speciesId: id)
             }
         }
         .onAppear {
-            if orders.isEmpty { bootstrap() }
+            if orders.isEmpty { orders = db.orderGroups() }
             recents = UserDefaults.standard.stringArray(forKey: recentsKey) ?? []
         }
         .onReceive(NotificationCenter.default.publisher(for: .switchToGuideSearch)) { _ in
@@ -45,108 +46,149 @@ struct GuideView: View {
     // MARK: - Browser
 
     private var browserView: some View {
-        VStack(spacing: 0) {
-            searchEntryBar
-            HStack(alignment: .top, spacing: 0) {
-                sidebar
-                Divider().background(Color.hairline)
-                grid
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                header
+                orderChips
+                if let order = selectedOrder {
+                    familySections(order)
+                } else {
+                    orderOverview
+                }
             }
+            .padding(.horizontal, 24)
+            .padding(.bottom, 24)
         }
     }
 
-    private var searchEntryBar: some View {
-        Button {
-            searchActive = true
-            searchFocused = true
-        } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass")
-                Text("搜索中文名 / 学名 / 科目")
-                Spacer()
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("45 目 · 249 科 · 11,011 种")
+                .font(.system(size: 12, weight: .semibold))
+                .tracking(1)
+                .foregroundStyle(Color.moss)
+                .padding(.top, 14)
+            Text("图鉴")
+                .font(.system(size: 28, weight: .bold))
+                .foregroundStyle(Color.ink)
+                .padding(.top, 3)
+            Button {
+                searchActive = true
+                searchFocused = true
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 14, weight: .semibold))
+                    Text("全库搜索：中文名 / 学名 / 科目")
+                    Spacer()
+                }
+                .font(.system(size: 14))
+                .foregroundStyle(Color.inkSub)
+                .padding(.horizontal, 16)
+                .frame(height: 44)
+                .glassCard(radius: 22)
             }
-            .font(.subheadline)
-            .foregroundStyle(Color.inkSub)
-            .padding(.horizontal, 12)
-            .frame(height: 40)
-            .background(Color.searchFill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .buttonStyle(.plain)
+            .padding(.top, 16)
+        }
+    }
+
+    private var orderChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                chip(title: "全部", selected: selectedOrder == nil) {
+                    selectedOrder = nil
+                    families = []
+                    previews = [:]
+                }
+                ForEach(orders) { order in
+                    chip(title: order.displayName, selected: selectedOrder?.id == order.id) {
+                        select(order: order)
+                    }
+                }
+            }
+            .padding(.vertical, 4)
+        }
+        .padding(.horizontal, -24)
+        .padding(.leading, 24)
+        .padding(.top, 14)
+    }
+
+    private func chip(title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 12.5, weight: .semibold))
+                .foregroundStyle(selected ? .white : Color.mossDeep)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(selected ? Color.moss : Color.glassFill, in: Capsule())
+                .overlay {
+                    if !selected {
+                        Capsule().strokeBorder(Color.moss.opacity(0.22), lineWidth: 1)
+                    }
+                }
         }
         .buttonStyle(.plain)
-        .padding(12)
     }
 
-    private var sidebar: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0) {
-                ForEach(orders) { order in
-                    Button {
-                        select(order: order)
-                    } label: {
-                        HStack(spacing: 0) {
-                            Rectangle()
-                                .fill(selectedOrder?.id == order.id ? Color.moss : Color.clear)
-                                .frame(width: 3)
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(order.displayName)
-                                    .font(.system(size: 13, weight: selectedOrder?.id == order.id ? .semibold : .regular))
-                                    .foregroundStyle(selectedOrder?.id == order.id ? Color.moss : Color.ink)
-                                    .lineLimit(2)
-                                Text("\(order.count)")
-                                    .font(.caption2)
-                                    .foregroundStyle(Color.inkSub)
-                            }
-                            .padding(.vertical, 8)
-                            .padding(.horizontal, 6)
-                            Spacer(minLength: 0)
+    /// 全部 state: one glass row per order.
+    private var orderOverview: some View {
+        LazyVStack(spacing: 10) {
+            ForEach(orders) { order in
+                Button {
+                    select(order: order)
+                } label: {
+                    HStack(spacing: 12) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(order.displayName)
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundStyle(Color.ink)
+                            Text(order.nameEn)
+                                .font(.caption)
+                                .italic()
+                                .foregroundStyle(Color.inkSub)
                         }
+                        Spacer()
+                        Text("\(order.count) 种")
+                            .font(.caption)
+                            .foregroundStyle(Color.inkSub)
+                        Image(systemName: "chevron.right")
+                            .font(.caption2)
+                            .foregroundStyle(Color.inkSub)
                     }
-                    .buttonStyle(.plain)
-                    if selectedOrder?.id == order.id {
-                        ForEach(families) { family in
-                            Button {
-                                select(family: family)
-                            } label: {
-                                HStack(spacing: 0) {
-                                    Rectangle()
-                                        .fill(selectedFamily?.id == family.id ? Color.ochre : Color.clear)
-                                        .frame(width: 3)
-                                    Text(family.displayName)
-                                        .font(.system(size: 12, weight: selectedFamily?.id == family.id ? .semibold : .regular))
-                                        .foregroundStyle(selectedFamily?.id == family.id ? Color.ink : Color.inkSub)
-                                        .lineLimit(2)
-                                        .padding(.vertical, 6)
-                                        .padding(.horizontal, 6)
-                                    Spacer(minLength: 0)
-                                }
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                    .glassCard(radius: 16)
                 }
+                .buttonStyle(.plain)
             }
         }
-        .frame(width: 96)
+        .padding(.top, 14)
     }
 
-    private var grid: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 10) {
-                if let family = selectedFamily {
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(family.displayName)
-                            .font(.system(size: 17, weight: .semibold))
+    /// Selected order: family sections, each with a 6-species preview
+    /// grid; the section header pushes the full family page.
+    private func familySections(_ order: TaxonGroup) -> some View {
+        LazyVStack(alignment: .leading, spacing: 0) {
+            ForEach(families) { family in
+                NavigationLink {
+                    FamilySpeciesPage(db: db, family: family)
+                } label: {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("\(order.displayName) · \(family.displayName)")
+                            .font(.system(size: 18, weight: .bold))
                             .foregroundStyle(Color.ink)
-                        Text(family.nameEn)
-                            .font(.caption)
-                            .foregroundStyle(Color.inkSub)
                         Spacer()
-                        Text("\(family.count) 种")
-                            .font(.caption)
+                        Text("共 \(family.count) 种 ›")
+                            .font(.system(size: 12))
                             .foregroundStyle(Color.inkSub)
                     }
                 }
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                    ForEach(species) { sp in
+                .buttonStyle(.plain)
+                .padding(.top, 22)
+
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    ForEach(previews[family.nameEn] ?? []) { sp in
                         NavigationLink {
                             SpeciesDetailView(db: db, speciesId: sp.id)
                         } label: {
@@ -155,8 +197,8 @@ struct GuideView: View {
                         .buttonStyle(.plain)
                     }
                 }
+                .padding(.top, 12)
             }
-            .padding(12)
         }
     }
 
@@ -176,17 +218,18 @@ struct GuideView: View {
                         }
                     }
                 }
-                .font(.subheadline)
-                .padding(.horizontal, 12)
-                .frame(height: 40)
-                .background(Color.searchFill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .font(.system(size: 14))
+                .padding(.horizontal, 16)
+                .frame(height: 44)
+                .glassCard(radius: 22)
                 Button("取消") {
                     searchActive = false
                     query = ""
                 }
-                .foregroundStyle(Color.moss)
+                .foregroundStyle(Color.mossDeep)
             }
-            .padding(12)
+            .padding(.horizontal, 24)
+            .padding(.top, 14)
 
             if query.trimmingCharacters(in: .whitespaces).isEmpty {
                 searchHome
@@ -229,7 +272,8 @@ struct GuideView: View {
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 24)
+            .padding(.top, 12)
         }
     }
 
@@ -278,12 +322,13 @@ struct GuideView: View {
                                     }
                                 }
                                 .padding(10)
-                                .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                .glassCard(radius: 16)
                             }
                             .buttonStyle(.plain)
                         }
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 12)
                 }
             }
         }
@@ -291,30 +336,21 @@ struct GuideView: View {
 
     // MARK: - Selection / data
 
-    private func bootstrap() {
-        orders = db.orderGroups()
-        let first = orders.first { $0.nameEn == "Passeriformes" } ?? orders.first
-        if let first { select(order: first) }
-    }
-
     private func select(order: TaxonGroup) {
         selectedOrder = order
         families = db.familyGroups(orderEn: order.nameEn)
-        if let fam = families.first { select(family: fam) }
-    }
-
-    private func select(family: TaxonGroup) {
-        selectedFamily = family
-        species = db.species(inFamily: family.nameEn)
+        var map: [String: [SpeciesSummary]] = [:]
+        for family in families {
+            map[family.nameEn] = db.species(inFamily: family.nameEn, limit: 6)
+        }
+        previews = map
     }
 
     private func jumpToFamily(named zhName: String) {
         for order in orders {
             let fams = db.familyGroups(orderEn: order.nameEn)
             if let fam = fams.first(where: { $0.nameZh == zhName }) {
-                selectedOrder = order
-                families = fams
-                select(family: fam)
+                select(order: order)
                 searchActive = false
                 query = ""
                 return

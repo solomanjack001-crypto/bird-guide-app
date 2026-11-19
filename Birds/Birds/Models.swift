@@ -129,6 +129,27 @@ struct BirdCall: Identifiable {
     }
 }
 
+/// One real photo of a species (datapack v1.5+ photos table), hosted
+/// on our own server; author + license ride along for the credit line.
+struct BirdPhoto: Identifiable {
+    let id: String
+    let url: String
+    let author: String?
+    let license: String?
+    let licenseURL: String?
+    let pageURL: String?
+    let source: String?
+
+    /// 「照片 © 作者 · 来源 · 许可」 (detail gallery credit line).
+    var creditLine: String {
+        var parts: ["照片"] = []
+        if let author, !author.isEmpty { parts.append("© \(author)") }
+        if let source, !source.isEmpty { parts.append(source) }
+        if let license, !license.isEmpty { parts.append(license) }
+        return parts.joined(separator: " · ")
+    }
+}
+
 struct FieldNote {
     let impression: String?
     let marks: [String]
@@ -168,6 +189,8 @@ struct SpeciesDetail {
     let callCount: Int
     /// Total recordings of this species on xeno-canto (datapack v1.3+).
     var xcCount: Int? = nil
+    /// Real photos for the gallery (datapack v1.5+); empty before that.
+    var photos: [BirdPhoto] = []
 }
 
 struct SourceCredit: Identifiable {

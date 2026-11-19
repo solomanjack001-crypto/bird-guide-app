@@ -28,6 +28,8 @@ final class BirdDatabase {
     private var hasXcCount = false
     /// Datapack v1.3+ adds calls.mirror_url / is_mirror (self-hosted picks).
     private var hasMirror = false
+    /// Datapack v1.5+ adds the photos table (real-photo gallery).
+    private var hasPhotos = false
 
     init?(path: String) {
         guard sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else {
@@ -49,6 +51,7 @@ final class BirdDatabase {
         hasXcCount = query("PRAGMA table_info(species)").contains { str($0, "name") == "xc_count" }
         let callCols = query("PRAGMA table_info(calls)")
         hasMirror = callCols.contains { str($0, "name") == "mirror_url" }
+        hasPhotos = !query("PRAGMA table_info(photos)").isEmpty
     }
 
     deinit { sqlite3_close(db) }
@@ -117,6 +120,50 @@ final class BirdDatabase {
     func species(inFamily familyEn: String) -> [SpeciesSummary] {
         query(enrichedSpeciesSQL + " WHERE s.family_en = ? ORDER BY s.seq", [familyEn])
             .map { summary(from: $0) }
+    }
+
+    func species(inFamily familyEn: String, limit: Int) -> [SpeciesSummary] {
+        query(enrichedSpeciesSQL + " WHERE s.family_en = ? ORDER BY s.seq LIMIT \(limit)", [familyEn])
+            .map { summary(from: $0) }
+    }
+
+    /// Most-recorded species first — the 发现「热门鸟鸣」pool.
+    func topSpeciesByCalls(limit: Int) -> [SpeciesSummary] {
+        let order = hasXcCount ? "s.xc_count DESC" : "call_count DESC"
+        return query(enrichedSpeciesSQL + " ORDER BY \(order) LIMIT \(limit)")
+            .map { summary(from: $0) }
+    }
+
+    /// Species in the given AVONET habitats, most-recorded first —
+    /// backs the 发现「按生境探索」chips.
+    func species(habitats: [String], limit: Int) -> [SpeciesSummary] {
+        guard !habitats.isEmpty else { return [] }
+        let marks = habitats.map { _ in "?" }.joined(separator: ",")
+        let order = hasXcCount ? "s.xc_count DESC" : "call_count DESC"
+        return query(enrichedSpeciesSQL + """
+             JOIN traits t ON t.species_id = s.id
+             WHERE t.habitat IN (\(marks)) ORDER BY \(order) LIMIT \(limit)
+            """, habitats).map { summary(from: $0) }
+    }
+
+    /// Real photos for the detail gallery (datapack v1.5+); empty on
+    /// older packs, where the gallery falls back to the sticker.
+    func photos(for speciesId: String) -> [BirdPhoto] {
+        guard hasPhotos else { return [] }
+        return query("""
+            SELECT idx, file, source, author, license, license_url, page_url
+            FROM photos WHERE species_id = ? ORDER BY idx
+            """, [speciesId]).map {
+            let file = str($0, "file") ?? ""
+            return BirdPhoto(
+                id: "\(speciesId)-\(Int(dbl($0, "idx") ?? 0))",
+                url: "https://tangoai.club/birds/photos/\(speciesId)/\(file)",
+                author: str($0, "author"),
+                license: str($0, "license"),
+                licenseURL: str($0, "license_url"),
+                pageURL: str($0, "page_url"),
+                source: str($0, "source"))
+        }
     }
 
     func search(_ text: String, limit: Int = 120) -> [SpeciesSummary] {
@@ -302,6 +349,7 @@ final class BirdDatabase {
         if hasXcCount, let xc = dbl(s, "xc_count") {
             result.xcCount = Int(xc)
         }
+        result.photos = photos(for: speciesId)
         return result
     }
 

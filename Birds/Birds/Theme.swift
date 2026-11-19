@@ -1,8 +1,10 @@
 import SwiftUI
 import UIKit
 
-/// 「田野手账」design tokens (prototype/01-视觉设计方向.md).
-/// All colors are dynamic (light/dark) so views never branch on color scheme.
+/// 「晨雾青谷」design tokens (方案 A, selected 2026-11-19): glassmorphism
+/// cards on a pale mint stage, 青碧 teal primary, 晨光琥珀 amber accent.
+/// All colors are dynamic (light/dark) so views never branch on scheme.
+/// Dark mode is the 夜巡 adaptation of the same system.
 extension Color {
     init(hex: UInt32) {
         self.init(
@@ -14,42 +16,55 @@ extension Color {
 
     /// Dynamic color that resolves per trait collection.
     static func dyn(_ light: UInt32, _ dark: UInt32) -> Color {
+        dynA(light, 1, dark, 1)
+    }
+
+    /// Dynamic color with per-scheme alpha (glass fills / borders).
+    static func dynA(_ light: UInt32, _ lightAlpha: Double, _ dark: UInt32, _ darkAlpha: Double) -> Color {
         Color(UIColor { traits in
-            let hex = traits.userInterfaceStyle == .dark ? dark : light
+            let darkMode = traits.userInterfaceStyle == .dark
+            let hex = darkMode ? dark : light
             return UIColor(
                 red: CGFloat((hex >> 16) & 0xFF) / 255,
                 green: CGFloat((hex >> 8) & 0xFF) / 255,
                 blue: CGFloat(hex & 0xFF) / 255,
-                alpha: 1
+                alpha: CGFloat(darkMode ? darkAlpha : lightAlpha)
             )
         })
     }
 
-    // Brand
-    static let moss = dyn(0x2D6A4F, 0x74C69D)          // 苔林绿 primary
-    static let mossDeep = dyn(0x1B4332, 0x40916C)      // pressed / deep green
-    static let mossTint = dyn(0xD8F3DC, 0x1E3A2F)      // pale green fill (--primary-soft)
-    static let ochre = dyn(0xE76F51, 0xF4A261)         // 赭橙 secondary (sound)
-    // Paper neutrals
-    static let paper = dyn(0xFAF7F2, 0x141614)          // app background
-    static let card = dyn(0xFFFFFF, 0x1E221E)           // card surface
-    static let ink = dyn(0x1C1B18, 0xF2F0EB)            // primary text
-    static let inkSub = dyn(0x6B6862, 0x9A9C97)         // secondary text
-    static let hairline = dyn(0xE8E3DA, 0x2C312C)       // separators / sticker rim
-    static let searchFill = dyn(0xEFEAE1, 0x262B26)     // search field fill
-    static let stickerBack = dyn(0xFFFFFF, 0x2A2F2A)    // sticker container
+    // Brand — 青碧
+    static let moss = dyn(0x0E9F8F, 0x35CDB6)          // primary teal
+    static let mossDeep = dyn(0x0B7E72, 0x0E9F8F)      // pressed / deep teal
+    static let priBright = dyn(0x1CC7A8, 0x1CC7A8)     // gradient bright end
+    static let mossTint = dyn(0xDFF2EE, 0x14332C)      // pale teal fill (pills)
+    static let ochre = dyn(0xF5A524, 0xF7B955)         // 晨光琥珀 accent
+    // Surfaces
+    static let paperTop = dyn(0xEFF8F5, 0x0D1713)      // stage gradient top
+    static let paperBottom = dyn(0xF9FBFA, 0x0A100E)   // stage gradient bottom
+    static let paper = dyn(0xF2FAF7, 0x0C1411)         // flat fallback
+    static let card = dyn(0xFFFFFF, 0x16211C)          // solid card surface
+    static let glassFill = dynA(0xFFFFFF, 0.68, 0xFFFFFF, 0.08)   // glass card fill
+    static let glassBorder = dynA(0xFFFFFF, 0.9, 0xFFFFFF, 0.14)  // glass card rim
+    static let glassShadow = Color(red: 14 / 255, green: 110 / 255, blue: 100 / 255).opacity(0.10)
+    static let ink = dyn(0x16302B, 0xEAF4F0)           // primary text
+    static let inkSub = dyn(0x64837A, 0x8FAFA6)        // secondary text
+    static let hairline = dyn(0xE3EFEA, 0x22332C)      // separators
+    static let searchFill = dynA(0xFFFFFF, 0.68, 0xFFFFFF, 0.08)
+    static let stickerBack = dyn(0xFFFFFF, 0x1E2B26)   // sticker container
     // Semantic
     static let warn = dyn(0xE9A23B, 0xF4C453)
     static let danger = dyn(0xD64545, 0xF07070)
-    /// Player / waveform well: deep ink in both modes (spec: 双模式不变).
-    static let playerWell = Color(hex: 0x141614)
+    static let heart = Color(hex: 0xF07B5C)            // favorite heart (mock)
+    /// Player sonogram well: deep green-black in both modes (mock #16211E).
+    static let playerWell = Color(hex: 0x16211E)
 
     /// IUCN badge color, fixed semantics across color schemes.
     static func iucn(_ code: String?) -> Color {
         switch (code ?? "").uppercased() {
-        case "LC": return Color(hex: 0x8FBC8F)
-        case "NT": return Color(hex: 0xE9C46A)
-        case "VU": return Color(hex: 0xF4A261)
+        case "LC": return Color(hex: 0x2E8B57)
+        case "NT": return Color(hex: 0xD9A62E)
+        case "VU": return Color(hex: 0xF08C2E)
         case "EN": return Color(hex: 0xE76F51)
         case "CR": return Color(hex: 0xD64545)
         case "EW", "EX": return Color(hex: 0x5C5A55)
@@ -57,16 +72,26 @@ extension Color {
         }
     }
 
-    /// Recording quality badge: A green → E gray.
+    /// Recording quality badge: A teal-green → E gray.
     static func quality(_ q: String?) -> Color {
         switch (q ?? "").uppercased() {
-        case "A": return dyn(0x40916C, 0x74C69D)
+        case "A": return dyn(0x0E9F8F, 0x35CDB6)
         case "B": return dyn(0x74A57F, 0x8FBC8F)
         case "C": return dyn(0xE9A23B, 0xF4C453)
         case "D": return dyn(0xE76F51, 0xF4A261)
         default: return dyn(0x9A9C97, 0x6B6862)
         }
     }
+}
+
+/// Brand gradients (mock: 今日之声 card, CTA / play buttons).
+extension LinearGradient {
+    static let todayCard = LinearGradient(
+        colors: [Color(hex: 0x0FA898), Color(hex: 0x1CC7A8)],
+        startPoint: .topLeading, endPoint: .bottomTrailing)
+    static let cta = LinearGradient(
+        colors: [Color(hex: 0x11B3A1), Color(hex: 0x0B8C7D)],
+        startPoint: .leading, endPoint: .trailing)
 }
 
 /// IUCN badge label with Chinese status: 「LC 无危」.
@@ -83,7 +108,35 @@ func iucnLabel(_ code: String?) -> String {
     }
 }
 
-/// Small capsule badge (11pt medium, spec §二/§六.7).
+/// AVONET habitat → Chinese (detail 四宫格 / 发现生境 chips).
+func habitatZh(_ raw: String?) -> String? {
+    switch (raw ?? "") {
+    case "Forest": return "森林"
+    case "Woodland": return "疏林"
+    case "Shrubland": return "灌丛"
+    case "Grassland": return "草原"
+    case "Wetland": return "湿地"
+    case "Riverine": return "河流溪畔"
+    case "Coastal": return "海岸"
+    case "Marine": return "海洋"
+    case "Rock": return "岩壁山地"
+    case "Desert": return "荒漠"
+    case "Human Modified": return "城乡农田"
+    default: return raw
+    }
+}
+
+/// AVONET migration → Chinese.
+func migrationZh(_ raw: String?) -> String? {
+    switch (raw ?? "") {
+    case "sedentary": return "留鸟"
+    case "partially migratory": return "部分迁徙"
+    case "migratory": return "迁徙"
+    default: return raw
+    }
+}
+
+/// Small capsule badge (11pt medium).
 struct Badge: View {
     let text: String
     let fill: Color
@@ -133,8 +186,65 @@ struct StickerView: View {
     }
 }
 
+/// Raw sticker cutout with no container — the mock's cards show the
+/// cut-out bird floating directly on the glass surface.
+struct CutoutView: View {
+    let urlString: String?
+    var height: CGFloat = 64
+
+    var body: some View {
+        Group {
+            if let urlString, let url = URL(string: urlString) {
+                AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .success(let img):
+                        img.resizable().scaledToFit()
+                    default:
+                        placeholder
+                    }
+                }
+            } else {
+                placeholder
+            }
+        }
+        .frame(height: height)
+    }
+
+    private var placeholder: some View {
+        Image(systemName: "bird")
+            .font(.system(size: height * 0.5))
+            .foregroundStyle(Color.inkSub.opacity(0.5))
+    }
+}
+
+/// Animated equalizer bars (mock `.eq`): alternating teal / amber,
+/// driven by a timeline so every surface animates in sync.
+struct EQBars: View {
+    var barCount: Int = 5
+    var height: CGFloat = 20
+    var playing: Bool = true
+    var colors: [Color] = [Color.moss, Color.ochre]
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !playing)) { ctx in
+            let t = ctx.date.timeIntervalSinceReferenceDate
+            HStack(alignment: .bottom, spacing: 3) {
+                ForEach(0..<barCount, id: \.self) { i in
+                    let phase = playing
+                        ? 0.35 + 0.65 * abs(sin(t * 3.1 + Double(i) * 0.9))
+                        : 0.35
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(colors[i % colors.count])
+                        .frame(width: 4, height: height * phase)
+                }
+            }
+            .frame(height: height, alignment: .bottom)
+        }
+    }
+}
+
 /// Deterministic pseudo-waveform (seeded by a string) — a decorative stand-in
-/// until real spectrograms ship; progress tints the played fraction ochre.
+/// until real spectrograms ship; progress tints the played fraction amber.
 struct WaveformView: View {
     let seed: String
     var progress: Double = 0
@@ -170,9 +280,34 @@ struct WaveformView: View {
     }
 }
 
+/// Glass card surface (mock: white 68% + blur + 1.5px white rim +
+/// teal-tinted soft shadow). Blur is approximated by the translucent
+/// fill over the mint stage gradient.
+struct GlassCard: ViewModifier {
+    var radius: CGFloat = 20
+
+    func body(content: Content) -> some View {
+        content
+            .background(Color.glassFill, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .strokeBorder(Color.glassBorder, lineWidth: 1.5)
+            )
+            .shadow(color: Color.glassShadow, radius: 15, x: 0, y: 5)
+    }
+}
+
 extension View {
-    /// Paper background for full screens.
+    func glassCard(radius: CGFloat = 20) -> some View {
+        modifier(GlassCard(radius: radius))
+    }
+
+    /// Mint stage gradient for full screens.
     func paperBackground() -> some View {
-        background(Color.paper.ignoresSafeArea())
+        background(
+            LinearGradient(colors: [Color.paperTop, Color.paperBottom],
+                           startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+        )
     }
 }

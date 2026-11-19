@@ -21,49 +21,62 @@ struct RootView: View {
     @EnvironmentObject var pack: DataPackManager
     /// 0 = 跟随系统， 1 = 浅色， 2 = 深色 (set in 我的 → 外观）
     @AppStorage("appearance") private var appearance = 0
+    @AppStorage("hasSeenWelcome") private var hasSeenWelcome = false
     @State private var showPlayer = false
     @State private var selectedTab = 0
 
     var body: some View {
         Group {
             if let db = pack.database, pack.phase == .ready {
-                TabView(selection: $selectedTab) {
-                    DiscoverView(db: db)
-                        .tabItem { Label("发现", systemImage: "safari") }
-                        .tag(0)
-                    GuideView(db: db)
-                        .tabItem { Label("图鉴", systemImage: "books.vertical") }
-                        .tag(1)
-                    PlayTabView(db: db)
-                        .tabItem { Label("播放", systemImage: "waveform") }
-                        .tag(2)
-                    QuizView()
-                        .tabItem { Label("猜叫声", systemImage: "ear") }
-                        .tag(3)
-                    MineView(db: db)
-                        .tabItem { Label("我的", systemImage: "person.crop.circle") }
-                        .tag(4)
+                if !hasSeenWelcome {
+                    WelcomeView(db: db) {
+                        hasSeenWelcome = true
+                    }
+                } else {
+                    TabView(selection: $selectedTab) {
+                        DiscoverView(db: db)
+                            .tabItem { Label("发现", systemImage: "safari") }
+                            .tag(0)
+                        GuideView(db: db)
+                            .tabItem { Label("图鉴", systemImage: "books.vertical") }
+                            .tag(1)
+                        QuizView(db: db)
+                            .tabItem { Label("猜叫声", systemImage: "ear") }
+                            .tag(2)
+                        PlayTabView(db: db)
+                            .tabItem { Label("播放", systemImage: "play.circle") }
+                            .tag(3)
+                        MineView(db: db)
+                            .tabItem { Label("我的", systemImage: "person.crop.circle") }
+                            .tag(4)
+                    }
+                    .onReceive(NotificationCenter.default.publisher(for: .switchToGuideSearch)) { _ in
+                        selectedTab = 1
+                    }
+                    .onReceive(NotificationCenter.default.publisher(for: .switchToGuideTab)) { _ in
+                        selectedTab = 1
+                    }
+                    .tint(Color.mossDeep)
+                    .sheet(isPresented: $showPlayer) {
+                        PlayerView()
+                    }
+                    .onReceive(NotificationCenter.default.publisher(for: .openFullPlayer)) { _ in
+                        showPlayer = true
+                    }
+                    // No bottom mini player bar (泉, 2026-11-19): playback
+                    // state lives on the recording row itself (highlight,
+                    // pause icon, progress line). The bar's conditional
+                    // tabViewBottomAccessory also rebuilt the whole TabView
+                    // on play/stop and reset navigation to the root.
                 }
-                .onReceive(NotificationCenter.default.publisher(for: .switchToGuideSearch)) { _ in
-                    selectedTab = 1
-                }
-                .onReceive(NotificationCenter.default.publisher(for: .switchToGuideTab)) { _ in
-                    selectedTab = 1
-                }
-                .tint(Color.moss)
-                .sheet(isPresented: $showPlayer) {
-                    PlayerView()
-                }
-                .onReceive(NotificationCenter.default.publisher(for: .openFullPlayer)) { _ in
-                    showPlayer = true
-                }
-                // No bottom mini player bar (泉, 2026-11-19): playback
-                // state lives on the recording row itself (highlight,
-                // pause icon, progress line). The bar's conditional
-                // tabViewBottomAccessory also rebuilt the whole TabView
-                // on play/stop and reset navigation to the root.
             } else {
                 DataPackStatusView()
+            }
+        }
+        .onAppear {
+            // 「我的」观鸟天数 starts counting at first launch.
+            if UserDefaults.standard.double(forKey: "stats.firstDay") == 0 {
+                UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "stats.firstDay")
             }
         }
         .preferredColorScheme(appearance == 1 ? .light : appearance == 2 ? .dark : nil)

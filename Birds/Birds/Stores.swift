@@ -29,6 +29,7 @@ struct NowPlaying: Equatable {
     var subtitle: String     // call type / source line
     var speciesId: String?
     var stickerURL: String?
+    var sonoURL: String? = nil // sonogram for the player's dark panel
     var licenseLine: String? // 「录音 #XC123 · CC BY-NC 4.0 · 记录者 …」
 }
 
@@ -68,6 +69,9 @@ final class AudioPlayer: ObservableObject {
         let p = AVPlayer(playerItem: asset)
         player = p
         nowPlaying = item
+        // 「我的」stats: count each newly started recording.
+        let heard = UserDefaults.standard.integer(forKey: "stats.heardCount")
+        UserDefaults.standard.set(heard + 1, forKey: "stats.heardCount")
         currentTime = 0
         duration = 0
         statusObservation = asset.observe(\.status, options: [.new]) { [weak self] it, _ in

@@ -1,60 +1,258 @@
 import SwiftUI
 
-/// Tab 4 我的 (spec 02 §3.6): favorites, licenses, appearance, about.
+/// Tab 我的 （晨雾青谷， 方案 A): glass profile header, three real
+/// stats （收藏 / 听过 / 猜叫声正确率）, favorites mini-grid, and
+/// settings rows. All numbers come from local state — no fake data.
 struct MineView: View {
     let db: BirdDatabase
     @EnvironmentObject var favorites: FavoritesStore
     @EnvironmentObject var pack: DataPackManager
     @AppStorage("appearance") private var appearance = 0
+    @AppStorage("stats.heardCount") private var heardCount = 0
+    @AppStorage("stats.quizAttempts") private var quizAttempts = 0
+    @AppStorage("stats.quizCorrect") private var quizCorrect = 0
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    header
+                    profileCard
+                        .padding(.top, 16)
+                    statsRow
+                        .padding(.top, 14)
+                    favoritesSection
+                    rowsCard
+                        .padding(.top, 18)
+                    appearanceCard
+                        .padding(.top, 14)
+                    aboutCard
+                        .padding(.top, 14)
+                }
+                .padding(.horizontal, 24)
+                .padding(.bottom, 24)
+            }
+            .paperBackground()
+            .toolbar(.hidden, for: .navigationBar)
+        }
+    }
+
+    // MARK: - Header
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("观鸟第 \(birdingDays) 天")
+                .font(.system(size: 12, weight: .semibold))
+                .tracking(1)
+                .foregroundStyle(Color.moss)
+                .padding(.top, 14)
+            Text("我的")
+                .font(.system(size: 28, weight: .bold))
+                .foregroundStyle(Color.ink)
+                .padding(.top, 3)
+        }
+    }
+
+    private var birdingDays: Int {
+        let first = UserDefaults.standard.double(forKey: "stats.firstDay")
+        guard first > 0 else { return 1 }
+        let days = Calendar.current.dateComponents(
+            [.day],
+            from: Calendar.current.startOfDay(for: Date(timeIntervalSince1970: first)),
+            to: Calendar.current.startOfDay(for: Date())).day ?? 0
+        return days + 1
+    }
+
+    private var profileCard: some View {
+        HStack(spacing: 14) {
+            ZStack {
+                Circle().fill(Color.card)
+                    .shadow(color: Color.glassShadow, radius: 6, y: 2)
+                CutoutView(urlString: db.summary(for: "Zosterops_japonicus")?.stickerURL, height: 44)
+            }
+            .frame(width: 58, height: 58)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("观鸟人")
+                    .font(.system(size: 19, weight: .bold))
+                    .foregroundStyle(Color.ink)
+                Text("已收藏 \(favorites.ids.count) 种 · 听过 \(heardCount) 条录音")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.inkSub)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(20)
+        .glassCard(radius: 26)
+    }
+
+    private var statsRow: some View {
+        HStack(spacing: 8) {
+            statCell("\(favorites.ids.count)", "收藏鸟种")
+            statCell("\(heardCount)", "听过录音")
+            statCell(quizAttempts > 0 ? "\(Int((Double(quizCorrect) / Double(quizAttempts) * 100).rounded()))%" : "—",
+                     "猜叫声正确率")
+        }
+    }
+
+    private func statCell(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 2) {
+            Text(value)
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(Color.mossDeep)
+            Text(label)
+                .font(.system(size: 10.5))
+                .foregroundStyle(Color.inkSub)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .glassCard(radius: 16)
+    }
+
+    // MARK: - Favorites
+
+    private var favoritesSection: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline) {
+                SectionTitle(text: "我的收藏")
+                Spacer()
+                if !favorites.ids.isEmpty {
                     NavigationLink {
                         FavoritesPage(db: db)
                     } label: {
-                        HStack {
-                            Label("我的收藏", systemImage: "heart")
-                            Spacer()
-                            Text("\(favorites.ids.count)")
-                                .foregroundStyle(Color.inkSub)
-                        }
+                        Text("全部 \(favorites.ids.count) ›")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Color.inkSub)
                     }
-                    NavigationLink {
-                        AttributionView(db: db)
-                    } label: {
-                        Label("数据来源与许可", systemImage: "doc.text")
-                    }
-                    NavigationLink {
-                        FeedbackView()
-                    } label: {
-                        Label("反馈与纠错", systemImage: "envelope")
-                    }
-                }
-                Section("外观") {
-                    Picker("主题", selection: $appearance) {
-                        Text("跟随系统").tag(0)
-                        Text("浅色").tag(1)
-                        Text("深色").tag(2)
-                    }
-                    .pickerStyle(.segmented)
-                }
-                Section("关于") {
-                    LabeledContent("数据包版本", value: pack.packVersion ?? "-")
-                    LabeledContent("物种总数", value: "11,011（AviList v2026）")
-                    LabeledContent("音频数据", value: "xeno-canto")
-                    LabeledContent("形态数据", value: "AVONET 2022")
-                    LabeledContent("应用版本", value: "0.1.0")
-                    Text("Birds 是一本随身的世界鸟类图鉴：11,011 个物种的分类、分布、形态与叫声，全部离线可用。")
-                        .font(.footnote)
-                        .foregroundStyle(Color.inkSub)
                 }
             }
-            .scrollContentBackground(.hidden)
-            .paperBackground()
-            .navigationTitle("我的")
+            .padding(.top, 22)
+            if favorites.ids.isEmpty {
+                Text("在物种详情页点右上角的心形，就会收进这里。")
+                    .font(.system(size: 12.5))
+                    .foregroundStyle(Color.inkSub)
+                    .padding(.top, 10)
+            } else {
+                HStack(spacing: 10) {
+                    ForEach(favorites.ids.prefix(4), id: \.self) { id in
+                        if let sp = db.summary(for: id) {
+                            NavigationLink {
+                                SpeciesDetailView(db: db, speciesId: id)
+                            } label: {
+                                VStack(spacing: 0) {
+                                    CutoutView(urlString: sp.stickerURL, height: 48)
+                                        .padding(.top, 10)
+                                    Text(sp.displayName)
+                                        .font(.system(size: 10, weight: .bold))
+                                        .foregroundStyle(Color.inkSub)
+                                        .lineLimit(1)
+                                        .padding(.top, 3)
+                                        .padding(.bottom, 8)
+                                        .padding(.horizontal, 4)
+                                }
+                                .frame(maxWidth: .infinity)
+                                .glassCard(radius: 16)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+                .padding(.top, 14)
+            }
         }
+    }
+
+    // MARK: - Rows
+
+    private var rowsCard: some View {
+        VStack(spacing: 0) {
+            Button {
+                Task { await pack.bootstrap() }
+            } label: {
+                row(icon: "arrow.down.circle", title: "离线数据包",
+                    trailing: pack.packVersion.map { "v\($0)" } ?? "")
+            }
+            .buttonStyle(.plain)
+            Divider().background(Color.hairline).padding(.leading, 58)
+            NavigationLink {
+                AttributionView(db: db)
+            } label: {
+                row(icon: "doc.text", title: "图片与录音许可说明", trailing: "")
+            }
+            .buttonStyle(.plain)
+            Divider().background(Color.hairline).padding(.leading, 58)
+            NavigationLink {
+                FeedbackView()
+            } label: {
+                row(icon: "envelope", title: "反馈与纠错", trailing: "")
+            }
+            .buttonStyle(.plain)
+        }
+        .glassCard(radius: 20)
+    }
+
+    private func row(icon: String, title: String, trailing: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 14))
+                .foregroundStyle(Color.mossDeep)
+                .frame(width: 30, height: 30)
+                .background(Color.mossTint, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            Text(title)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Color.ink)
+            Spacer()
+            if !trailing.isEmpty {
+                Text(trailing)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.inkSub)
+            }
+            Image(systemName: "chevron.right")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(Color.inkSub.opacity(0.6))
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .contentShape(Rectangle())
+    }
+
+    private var appearanceCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 12) {
+                Image(systemName: "moon")
+                    .font(.system(size: 14))
+                    .foregroundStyle(Color.mossDeep)
+                    .frame(width: 30, height: 30)
+                    .background(Color.mossTint, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                Text("外观")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Color.ink)
+            }
+            Picker("主题", selection: $appearance) {
+                Text("跟随系统").tag(0)
+                Text("浅色").tag(1)
+                Text("深色「夜巡」").tag(2)
+            }
+            .pickerStyle(.segmented)
+        }
+        .padding(16)
+        .glassCard(radius: 20)
+    }
+
+    private var aboutCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            LabeledContent("数据包版本", value: pack.packVersion ?? "-")
+            LabeledContent("物种总数", value: "11,011（AviList v2026）")
+            LabeledContent("音频数据", value: "xeno-canto")
+            LabeledContent("形态数据", value: "AVONET 2022")
+            LabeledContent("应用版本", value: "0.1.0")
+            Text("Birds 是一本随身的世界鸟类图鉴：11,011 个物种的分类、分布、形态与叫声，全部离线可用。")
+                .font(.footnote)
+                .foregroundStyle(Color.inkSub)
+        }
+        .font(.subheadline)
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCard(radius: 20)
     }
 }
 

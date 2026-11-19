@@ -1,171 +1,98 @@
 import SwiftUI
 
-/// Tab 1 发现 (spec 02 §3.1): greeting header, 今日精选 cards,
-/// 随机听一鸟， 分类速览.
+/// Tab 1 发现 （晨雾青谷， 方案 A): eyebrow + greeting header, glass
+/// search pill, 今日之声 gradient card, 热门鸟鸣 horizontal cards,
+/// 按生境探索 chips with a species grid.
 struct DiscoverView: View {
     let db: BirdDatabase
     @EnvironmentObject var audio: AudioPlayer
     @State private var daily: SpeciesSummary?
-    @State private var featured: [SpeciesSummary] = []
-    /// Per-order thumbnail + family summary for 分类速览 rows.
-    @State private var orderMeta: [String: (thumb: String?, famLine: String)] = [:]
+    @State private var hot: [SpeciesSummary] = []
+    @State private var habitat: HabitatBucket = .waterside
+    @State private var habitatSpecies: [SpeciesSummary] = []
+
+    /// 生境 chips (mock) mapped to AVONET habitat values.
+    enum HabitatBucket: String, CaseIterable {
+        case waterside = "水边"
+        case forest = "林间"
+        case urban = "城市公园"
+        case mountain = "山地"
+        case wetland = "湿地"
+
+        var avonetHabitats: [String] {
+            switch self {
+            case .waterside: return ["Riverine", "Coastal"]
+            case .forest: return ["Forest", "Woodland", "Shrubland"]
+            case .urban: return ["Human Modified"]
+            case .mountain: return ["Rock"]
+            case .wetland: return ["Wetland", "Marine"]
+            }
+        }
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: 0) {
                     header
-                    featuredSection
-                    randomButton
-                    ordersSection
+                    if let daily {
+                        todayCard(daily)
+                            .padding(.top, 16)
+                    }
+                    sectionHeader("热门鸟鸣")
+                    hotRow
+                    sectionHeader("按生境探索")
+                    habitatChips
+                    habitatGrid
+                        .padding(.top, 14)
                 }
-                .padding(16)
+                .padding(.horizontal, 24)
+                .padding(.bottom, 24)
             }
             .paperBackground()
-            .navigationTitle("发现")
+            .toolbar(.hidden, for: .navigationBar)
             .task { await load() }
         }
     }
 
-    // MARK: - Sections
+    // MARK: - Header
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(eyebrow)
+                .font(.system(size: 12, weight: .semibold))
+                .tracking(1)
+                .foregroundStyle(Color.moss)
+                .padding(.top, 14)
             Text(greeting)
                 .font(.system(size: 28, weight: .bold))
                 .foregroundStyle(Color.ink)
-            Text(subline)
-                .font(.subheadline)
-                .foregroundStyle(Color.inkSub)
-            // Search entry: jumps to the 图鉴 tab's search (spec keeps search there).
+                .padding(.top, 3)
             Button {
                 NotificationCenter.default.post(name: .switchToGuideSearch, object: nil)
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass")
-                    Text("搜索中文名 / 学名 / 科目")
+                        .font(.system(size: 14, weight: .semibold))
+                    Text("搜索鸟名 / 学名 / 科目")
                     Spacer()
                 }
-                .font(.subheadline)
+                .font(.system(size: 14))
                 .foregroundStyle(Color.inkSub)
-                .padding(.horizontal, 12)
-                .frame(height: 40)
-                .background(Color.searchFill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .padding(.horizontal, 16)
+                .frame(height: 44)
+                .glassCard(radius: 22)
             }
             .buttonStyle(.plain)
-            .padding(.top, 8)
+            .padding(.top, 16)
         }
     }
 
-    private var featuredSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                SectionTitle(text: "今日精选")
-                Spacer()
-                Button {
-                    NotificationCenter.default.post(name: .switchToGuideTab, object: nil)
-                } label: {
-                    Text("去图鉴 ›")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.moss)
-                }
-                .buttonStyle(.plain)
-            }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    ForEach(featuredCards) { sp in
-                        NavigationLink {
-                            SpeciesDetailView(db: db, speciesId: sp.id)
-                        } label: {
-                            FeaturedCard(species: sp, isDaily: sp.id == daily?.id)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-            }
-        }
-    }
-
-    private var randomButton: some View {
-        Button {
-            guard let sp = db.randomSpeciesWithCall(),
-                  let call = db.bestCall(for: sp.id),
-                  let url = call.playURL else { return }
-            audio.play(NowPlaying(url: url, title: sp.displayName,
-                                  subtitle: call.displayType,
-                                  speciesId: sp.id, stickerURL: sp.stickerURL,
-                                  licenseLine: call.licenseLine))
-            NotificationCenter.default.post(name: .openFullPlayer, object: nil)
-        } label: {
-            HStack {
-                Image(systemName: "dice")
-                Text("随机听一鸟")
-                    .font(.system(size: 17, weight: .semibold))
-            }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50)
-            .background(Color.ochre, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        }
-        .buttonStyle(.plain)
-    }
-
-    private var ordersSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(text: "分类速览")
-            LazyVStack(spacing: 8) {
-                ForEach(db.orderGroups()) { order in
-                    NavigationLink {
-                        OrderFamiliesPage(db: db, order: order)
-                    } label: {
-                        HStack(spacing: 12) {
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                    .fill(Color.mossTint)
-                                if let thumb = orderMeta[order.nameEn]?.thumb, let url = URL(string: thumb) {
-                                    AsyncImage(url: url) { img in
-                                        img.resizable().scaledToFit()
-                                    } placeholder: {
-                                        Image(systemName: "bird").foregroundStyle(Color.moss)
-                                    }
-                                    .padding(5)
-                                } else {
-                                    Image(systemName: "bird").foregroundStyle(Color.moss)
-                                }
-                            }
-                            .frame(width: 44, height: 44)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(order.displayName)
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundStyle(Color.ink)
-                                Text(orderMeta[order.nameEn]?.famLine ?? order.nameEn)
-                                    .font(.caption)
-                                    .foregroundStyle(Color.inkSub)
-                                    .lineLimit(1)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .font(.caption2)
-                                .foregroundStyle(Color.inkSub)
-                        }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
-    }
-
-    // MARK: - Data
-
-    private var featuredCards: [SpeciesSummary] {
-        var cards: [SpeciesSummary] = []
-        if let daily { cards.append(daily) }
-        for sp in featured where sp.id != daily?.id {
-            cards.append(sp)
-        }
-        return Array(cards.prefix(6))
+    private var eyebrow: String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "zh_CN")
+        f.dateFormat = "M月d日 · EEEE"
+        return f.string(from: Date())
     }
 
     private var greeting: String {
@@ -177,70 +104,192 @@ struct DiscoverView: View {
         }
     }
 
-    private var subline: String {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "zh_CN")
-        f.dateFormat = "M月d日 · EEEE"
-        var s = f.string(from: Date())
-        if !featuredCards.isEmpty {
-            s += " · 今日推荐 \(featuredCards.count) 位「鸣唱主角」"
+    // MARK: - 今日之声 gradient card
+
+    private func todayCard(_ sp: SpeciesSummary) -> some View {
+        ZStack {
+            // Base layer: the whole card navigates to the species.
+            NavigationLink {
+                SpeciesDetailView(db: db, speciesId: sp.id)
+            } label: {
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(LinearGradient.todayCard)
+            }
+            .buttonStyle(.plain)
+            // Passive content (taps fall through to the link).
+            HStack(spacing: 14) {
+                CutoutView(urlString: sp.stickerURL, height: 70)
+                    .frame(width: 70)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("今日之声")
+                        .font(.system(size: 11, weight: .semibold))
+                        .tracking(1)
+                        .foregroundStyle(.white.opacity(0.85))
+                    Text(sp.displayName)
+                        .font(.system(size: 19, weight: .bold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .padding(.top, 2)
+                    Text(sp.scientificName)
+                        .font(.system(size: 11.5))
+                        .italic()
+                        .foregroundStyle(.white.opacity(0.8))
+                        .lineLimit(1)
+                        .padding(.top, 1)
+                }
+                Spacer(minLength: 0)
+                EQBars(barCount: 4, height: 18,
+                       playing: isDailyPlaying,
+                       colors: [.white])
+                    .opacity(0.9)
+                // In-flow spacer for the play button overlayed below.
+                Color.clear.frame(width: 46, height: 46)
+            }
+            .padding(20)
+            .allowsHitTesting(false)
+            // Play button layer (captures its own taps).
+            HStack {
+                Spacer()
+                Button {
+                    playDaily(sp)
+                } label: {
+                    Image(systemName: isDailyPlaying ? "pause.fill" : "play.fill")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(Color.mossDeep)
+                        .frame(width: 46, height: 46)
+                        .background(.white, in: Circle())
+                        .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(20)
         }
-        return s
+        .shadow(color: Color(hex: 0x0FA898).opacity(0.32), radius: 14, y: 6)
     }
 
+    private var isDailyPlaying: Bool {
+        guard let daily, let np = audio.nowPlaying else { return false }
+        return np.speciesId == daily.id && audio.isPlaying
+    }
+
+    private func playDaily(_ sp: SpeciesSummary) {
+        if let np = audio.nowPlaying, np.speciesId == sp.id {
+            audio.togglePlayPause()
+            return
+        }
+        guard let call = db.bestCall(for: sp.id), let url = call.playURL else { return }
+        audio.play(NowPlaying(url: url, title: sp.displayName,
+                              subtitle: call.displayType,
+                              speciesId: sp.id, stickerURL: sp.stickerURL,
+                              sonoURL: call.sonoURL,
+                              licenseLine: call.licenseLine))
+    }
+
+    // MARK: - 热门鸟鸣
+
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.system(size: 18, weight: .bold))
+            .foregroundStyle(Color.ink)
+            .padding(.top, 22)
+    }
+
+    private var hotRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 12) {
+                ForEach(hot) { sp in
+                    NavigationLink {
+                        SpeciesDetailView(db: db, speciesId: sp.id)
+                    } label: {
+                        VStack(spacing: 0) {
+                            CutoutView(urlString: sp.stickerURL, height: 64)
+                                .padding(.top, 14)
+                            Text(sp.displayName)
+                                .font(.system(size: 13, weight: .bold))
+                                .foregroundStyle(Color.ink)
+                                .lineLimit(1)
+                                .padding(.top, 6)
+                            Text(hotBadge(sp))
+                                .font(.system(size: 10, weight: .bold))
+                                .foregroundStyle(Color.mossDeep)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 2)
+                                .background(Color.mossTint, in: Capsule())
+                                .padding(.top, 6)
+                        }
+                        .frame(width: 108, height: 138)
+                        .glassCard(radius: 20)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.vertical, 4)
+        }
+        .padding(.horizontal, -24)
+        .padding(.leading, 24)
+        .padding(.top, 10)
+    }
+
+    private func hotBadge(_ sp: SpeciesSummary) -> String {
+        // Truthful pill: A-grade availability is not in the summary
+        // query, so show the recording count instead of claiming A 级.
+        sp.displayCallCount > 0 ? "\(sp.displayCallCount.formatted()) 条录音" : "暂无录音"
+    }
+
+    // MARK: - 按生境探索
+
+    private var habitatChips: some View {
+        HStack(spacing: 8) {
+            ForEach(HabitatBucket.allCases, id: \.self) { bucket in
+                Button {
+                    habitat = bucket
+                    habitatSpecies = db.species(habitats: bucket.avonetHabitats, limit: 6)
+                } label: {
+                    Text(bucket.rawValue)
+                        .font(.system(size: 12.5, weight: .semibold))
+                        .foregroundStyle(habitat == bucket ? .white : Color.mossDeep)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .background(habitat == bucket ? Color.moss : Color.glassFill, in: Capsule())
+                        .overlay {
+                            if habitat != bucket {
+                                Capsule().strokeBorder(Color.moss.opacity(0.22), lineWidth: 1)
+                            }
+                        }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.top, 14)
+    }
+
+    private var habitatGrid: some View {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+            ForEach(habitatSpecies) { sp in
+                NavigationLink {
+                    SpeciesDetailView(db: db, speciesId: sp.id)
+                } label: {
+                    SpeciesGridCard(species: sp)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    // MARK: - Data
+
     private func load() async {
-        featured = db.featuredSpecies()
+        hot = db.topSpeciesByCalls(limit: 12)
+        if habitatSpecies.isEmpty {
+            habitatSpecies = db.species(habitats: habitat.avonetHabitats, limit: 6)
+        }
         if let d = try? await BirdsAPI.dailyBird(), let sp = db.summary(for: d.species_id) {
             daily = sp
         } else {
-            // Offline fallback: rotate the featured pool by day of year.
+            // Offline fallback: rotate the hot pool by day of year.
             let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
-            if !featured.isEmpty { daily = featured[day % featured.count] }
+            if !hot.isEmpty { daily = hot[day % hot.count] }
         }
-        if orderMeta.isEmpty {
-            var meta: [String: (thumb: String?, famLine: String)] = [:]
-            for order in db.orderGroups() {
-                let fams = db.familyGroups(orderEn: order.nameEn)
-                let names = fams.prefix(3).map { $0.displayName }.joined(separator: " · ")
-                meta[order.nameEn] = (db.firstSticker(inOrder: order.nameEn),
-                                      "\(names) · \(fams.count) 科 · \(order.count) 种")
-            }
-            orderMeta = meta
-        }
-    }
-}
-
-/// Horizontal featured card (180pt tall, spec 02 §3.1).
-struct FeaturedCard: View {
-    let species: SpeciesSummary
-    var isDaily = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                if isDaily {
-                    Badge(text: "今日之声", fill: Color.ochre)
-                }
-                Spacer()
-                if let iucn = species.iucn {
-                    Badge(text: iucnLabel(iucn), fill: Color.iucn(iucn))
-                }
-            }
-            StickerView(urlString: species.stickerURL, size: 84)
-                .frame(maxWidth: .infinity)
-            Text(species.displayName)
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(Color.ink)
-                .lineLimit(1)
-            Text(species.scientificName)
-                .font(.caption)
-                .italic()
-                .foregroundStyle(Color.inkSub)
-                .lineLimit(1)
-        }
-        .padding(12)
-        .frame(width: 168, height: 196, alignment: .top)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
 

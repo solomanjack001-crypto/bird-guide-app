@@ -1,146 +1,242 @@
 import SwiftUI
 
-/// Bird species detail (spec 02 §3.3): paper header with sticker, Avonet
-/// data chips, collapsible range, ID notes, top recordings with inline
-/// playback, and an always-visible license footer.
+/// Bird species detail （晨雾青谷， 方案 A): floating back / favorite
+/// buttons, glass gallery card (real-photo carousel when the pack has
+/// photos, sticker slide otherwise) with name + tags + per-photo
+/// credit inside, AVONET 4-grid, ID notes, range, recordings with
+/// in-row playback, and always-visible license info.
 struct SpeciesDetailView: View {
     let db: BirdDatabase
     let speciesId: String
     @EnvironmentObject var favorites: FavoritesStore
+    @Environment(\.dismiss) private var dismiss
     @State private var detail: SpeciesDetail?
     @State private var rangeExpanded = false
+    @State private var photoIndex = 0
+    @State private var galleryTouched = false
 
     var body: some View {
-        Group {
-            if let d = detail {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        header(d)
-                        dataChips(d)
-                        if let note = d.note { noteSection(note) }
-                        rangeSection(d)
-                        callsSection(d)
-                        if !d.calls.isEmpty { licenseInfoSection(d) }
-                        licenseFooter(d)
+        VStack(spacing: 0) {
+            topBar
+            Group {
+                if let d = detail {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 20) {
+                            galleryCard(d)
+                            avonetGrid(d)
+                            if let note = d.note { noteSection(note) }
+                            rangeSection(d)
+                            callsSection(d)
+                            if !d.calls.isEmpty { licenseInfoSection(d) }
+                            licenseFooter(d)
+                        }
+                        .padding(.horizontal, 24)
+                        .padding(.bottom, 24)
                     }
-                    .padding(16)
+                } else {
+                    ProgressView()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-            } else {
-                ProgressView()
             }
         }
         .paperBackground()
-        .navigationTitle(detail?.summary.displayName ?? "")
-        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .navigationBar)
         .onAppear { if detail == nil { detail = db.detail(for: speciesId) } }
     }
 
-    // MARK: - Header
+    // MARK: - Floating top bar (mock `.a-nav`)
 
-    private func header(_ d: SpeciesDetail) -> some View {
-        ZStack(alignment: .topTrailing) {
-            VStack(alignment: .leading, spacing: 8) {
-                StickerView(urlString: d.stickerURL, size: 128)
-                    .frame(maxWidth: .infinity)
-                Text(d.summary.displayName)
-                    .font(.system(size: 34, weight: .bold))
+    private var topBar: some View {
+        HStack {
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(Color.ink)
-                Text("\(d.summary.scientificName) · \(d.summary.nameEn)")
-                    .font(.body)
-                    .italic()
-                    .foregroundStyle(Color.inkSub)
-                HStack(spacing: 6) {
-                    Badge(text: "\(d.orderZh ?? d.orderEn) · \(d.familyZh ?? d.familyEn)",
-                          fill: Color.searchFill, foreground: Color.ink)
-                    if let iucn = d.iucn {
-                        Badge(text: iucnLabel(iucn), fill: Color.iucn(iucn))
-                    }
-                    if let cp = d.chinaProtection {
-                        Badge(text: "国家\(cp)级保护", fill: Color.mossTint, foreground: Color.mossDeep)
-                    }
-                    if let cites = d.cites {
-                        Badge(text: "CITES \(cites)", fill: Color.mossTint, foreground: Color.mossDeep)
-                    }
-                }
-                Text("插图 © huashu-bird-sticker（花叔），CC BY 4.0")
-                    .font(.caption2)
-                    .foregroundStyle(Color.inkSub)
+                    .frame(width: 40, height: 40)
+                    .background(Color.glassFill, in: Circle())
+                    .overlay(Circle().strokeBorder(Color.glassBorder, lineWidth: 1.5))
+                    .shadow(color: Color.glassShadow, radius: 8, y: 3)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, 8)
-
+            .buttonStyle(.plain)
+            Spacer()
             Button {
                 favorites.toggle(speciesId)
             } label: {
                 Image(systemName: favorites.contains(speciesId) ? "heart.fill" : "heart")
-                    .font(.system(size: 19))
-                    .foregroundStyle(Color.ochre)
-                    .frame(width: 44, height: 44)
-                    .background(Color.dyn(0x3A3F3A, 0x2A2F2A),
-                                in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .font(.system(size: 17))
+                    .foregroundStyle(Color.heart)
+                    .frame(width: 40, height: 40)
+                    .background(Color.glassFill, in: Circle())
+                    .overlay(Circle().strokeBorder(Color.glassBorder, lineWidth: 1.5))
+                    .shadow(color: Color.glassShadow, radius: 8, y: 3)
             }
             .buttonStyle(.plain)
         }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 8)
     }
 
-    // MARK: - Avonet chips
+    // MARK: - Gallery card
 
-    private func dataChips(_ d: SpeciesDetail) -> some View {
-        let chips: [(icon: String, value: String, label: String)] = [
-            d.massG.map { ("scalemass", $0 >= 1000 ? String(format: "%.1f kg", $0 / 1000) : String(format: "%.0f g", $0), "体重") },
-            d.wingMM.map { ("ruler", String(format: "%.0f mm", $0), "翅长") },
-            d.tailMM.map { ("ruler", String(format: "%.0f mm", $0), "尾长") },
-            d.tarsusMM.map { ("ruler", String(format: "%.0f mm", $0), "跗跖") },
-        ].compactMap { $0 }
-        return Group {
-            if !chips.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 10) {
-                        ForEach(Array(chips.enumerated()), id: \.offset) { _, chip in
-                            VStack(spacing: 3) {
-                                Image(systemName: chip.icon)
-                                    .font(.system(size: 15))
-                                    .foregroundStyle(Color.moss)
-                                Text(chip.value)
-                                    .font(.system(size: 15, weight: .semibold).monospacedDigit())
-                                    .foregroundStyle(Color.ink)
-                                Text(chip.label)
-                                    .font(.caption2)
-                                    .foregroundStyle(Color.inkSub)
-                            }
-                            .frame(width: 80)
-                            .padding(.vertical, 10)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        }
-                        if let habitat = d.habitat {
-                            chipText(title: habitat, label: "栖息地")
-                        }
-                        if let migration = d.migration {
-                            chipText(title: migration, label: "迁徙")
-                        }
-                        if let niche = d.trophicNiche {
-                            chipText(title: niche, label: "食性")
-                        }
+    private func galleryCard(_ d: SpeciesDetail) -> some View {
+        VStack(spacing: 0) {
+            galleryMedia(d)
+            VStack(spacing: 0) {
+                Text(d.summary.displayName)
+                    .font(.system(size: 26, weight: .bold))
+                    .foregroundStyle(Color.ink)
+                Text(d.summary.scientificName)
+                    .font(.system(size: 12.5))
+                    .italic()
+                    .foregroundStyle(Color.inkSub)
+                    .padding(.top, 2)
+                HStack(spacing: 8) {
+                    if let iucn = d.iucn {
+                        Text(iucnLabel(iucn))
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(Color.iucn(iucn))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 4)
+                            .background(Color.iucn(iucn).opacity(0.14), in: Capsule())
+                    }
+                    Text("\(d.orderZh ?? d.orderEn) · \(d.familyZh ?? d.familyEn)")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(Color.mossDeep)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 4)
+                        .background(Color.mossTint, in: Capsule())
+                    if let cp = d.chinaProtection {
+                        Text("国家\(cp)级保护")
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(Color.mossDeep)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 4)
+                            .background(Color.mossTint, in: Capsule())
                     }
                 }
+                .padding(.top, 10)
+                Text(creditLine(d))
+                    .font(.system(size: 10))
+                    .foregroundStyle(Color.inkSub.opacity(0.75))
+                    .lineLimit(1)
+                    .padding(.top, 10)
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
+            .padding(.bottom, 20)
+        }
+        .glassCard(radius: 30)
+    }
+
+    @ViewBuilder
+    private func galleryMedia(_ d: SpeciesDetail) -> some View {
+        if !d.photos.isEmpty {
+            ZStack {
+                TabView(selection: $photoIndex) {
+                    ForEach(Array(d.photos.enumerated()), id: \.element.id) { i, photo in
+                        Group {
+                            if let url = URL(string: photo.url) {
+                                AsyncImage(url: url) { phase in
+                                    switch phase {
+                                    case .success(let img):
+                                        img.resizable().scaledToFill()
+                                    default:
+                                        Color.playerWell
+                                    }
+                                }
+                            }
+                        }
+                        .tag(i)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .frame(height: 236)
+                .onChange(of: photoIndex) { _, _ in galleryTouched = true }
+
+                VStack {
+                    HStack {
+                        Spacer()
+                        Text("\(photoIndex + 1) / \(d.photos.count)")
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(Color.ink)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 4)
+                            .background(Color.white.opacity(0.82), in: Capsule())
+                            .padding(14)
+                    }
+                    Spacer()
+                    ZStack {
+                        HStack {
+                            if !galleryTouched {
+                                Text("滑动看更多")
+                                    .font(.system(size: 10, weight: .semibold))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 9)
+                                    .padding(.vertical, 4)
+                                    .background(Color.black.opacity(0.42), in: Capsule())
+                                    .padding(.leading, 12)
+                            }
+                            Spacer()
+                        }
+                        HStack(spacing: 6) {
+                            ForEach(d.photos.indices, id: \.self) { i in
+                                Capsule()
+                                    .fill(i == photoIndex ? Color.white : Color.white.opacity(0.55))
+                                    .frame(width: i == photoIndex ? 18 : 6, height: 6)
+                            }
+                        }
+                    }
+                    .padding(.bottom, 12)
+                }
+                .frame(height: 236)
+            }
+            .frame(height: 236)
+            .clipped()
+        } else {
+            // No photos in the pack yet: the sticker is the single slide.
+            CutoutView(urlString: d.stickerURL, height: 190)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 18)
         }
     }
 
-    private func chipText(title: String, label: String) -> some View {
-        VStack(spacing: 3) {
-            Text(title)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(Color.ink)
-                .lineLimit(1)
-            Text(label)
-                .font(.caption2)
-                .foregroundStyle(Color.inkSub)
+    private func creditLine(_ d: SpeciesDetail) -> String {
+        if !d.photos.isEmpty, d.photos.indices.contains(photoIndex) {
+            return d.photos[photoIndex].creditLine
         }
-        .frame(minWidth: 80)
-        .padding(.vertical, 10)
-        .padding(.horizontal, 8)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        return "贴纸 © huashu-bird-sticker（花叔） · CC BY 4.0"
+    }
+
+    // MARK: - AVONET 4-grid (mock `.a-ava`)
+
+    private func avonetGrid(_ d: SpeciesDetail) -> some View {
+        let cells: [(value: String, label: String)] = [
+            (d.massG.map { $0 >= 1000 ? String(format: "%.1f kg", $0 / 1000) : String(format: "%.0f g", $0) } ?? "—", "体重"),
+            (d.wingMM.map { String(format: "%.0f mm", $0) } ?? "—", "翼长"),
+            (habitatZh(d.habitat) ?? "—", "栖息地"),
+            (migrationZh(d.migration) ?? "—", "迁徙习性"),
+        ]
+        return HStack(spacing: 8) {
+            ForEach(Array(cells.enumerated()), id: \.offset) { _, cell in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(cell.value)
+                        .font(.system(size: 15, weight: .bold).monospacedDigit())
+                        .foregroundStyle(Color.ink)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                    Text(cell.label)
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(Color.inkSub)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 11)
+                .frame(minHeight: 74, alignment: .leading)
+                .glassCard(radius: 18)
+            }
+        }
     }
 
     // MARK: - Notes & range
@@ -198,23 +294,22 @@ struct SpeciesDetailView: View {
 
     private func callsSection(_ d: SpeciesDetail) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
+            HStack(alignment: .firstTextBaseline) {
                 SectionTitle(text: "叫声录音")
-                if d.callCount > 0, (d.xcCount ?? 0) <= d.callCount {
-                    Text("\(d.callCount) 条")
-                        .font(.caption)
-                        .foregroundStyle(Color.inkSub)
-                }
                 Spacer()
                 if (d.xcCount ?? d.callCount) > d.calls.count {
                     NavigationLink {
                         RecordingsView(db: db, speciesId: speciesId, speciesName: d.summary.displayName,
                                        stickerURL: d.stickerURL)
                     } label: {
-                        Text("查看全部")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.moss)
+                        Text("共 \((d.xcCount ?? d.callCount).formatted()) 条 ›")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Color.inkSub)
                     }
+                } else if d.callCount > 0 {
+                    Text("共 \(d.callCount) 条")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Color.inkSub)
                 }
             }
             if let xc = d.xcCount, xc > d.callCount {
@@ -249,12 +344,12 @@ struct SpeciesDetailView: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(12)
+        .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .glassCard(radius: 20)
     }
 
-    // MARK: - Per-recording license card (prototype v2 许可信息）
+    // MARK: - Per-recording license card
 
     private func licenseInfoSection(_ d: SpeciesDetail) -> some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -277,8 +372,8 @@ struct SpeciesDetailView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(12)
-            .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .padding(14)
+            .glassCard(radius: 20)
         }
     }
 
@@ -294,7 +389,7 @@ struct SpeciesDetailView: View {
         return line
     }
 
-    // MARK: - License footer (always visible, spec §5.3)
+    // MARK: - License footer (always visible)
 
     private func licenseFooter(_ d: SpeciesDetail) -> some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -302,7 +397,7 @@ struct SpeciesDetailView: View {
             Text("数据与许可")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Color.inkSub)
-            Text("分类与分布：AviList v2026（CC BY 4.0）；形态生态：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；贴纸插图：huashu-bird-sticker ©花叔（CC BY 4.0）；录音：xeno-canto / iNaturalist 录音者，许可见每条录音标注。")
+            Text("分类与分布：AviList v2026（CC BY 4.0）；形态生态：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；贴纸插图：huashu-bird-sticker ©花叔（CC BY 4.0）；照片：见画廊标注；录音：xeno-canto / iNaturalist 录音者，许可见每条录音标注。")
                 .font(.caption2)
                 .foregroundStyle(Color.inkSub)
         }

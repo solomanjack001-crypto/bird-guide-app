@@ -11,13 +11,25 @@ struct PlayTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("随时听")
+                            .font(.system(size: 12, weight: .semibold))
+                            .tracking(1)
+                            .foregroundStyle(Color.moss)
+                            .padding(.top, 14)
+                        Text("播放")
+                            .font(.system(size: 28, weight: .bold))
+                            .foregroundStyle(Color.ink)
+                            .padding(.top, 3)
+                    }
                     nowSection
                     quickPlay
                 }
-                .padding(16)
+                .padding(.horizontal, 24)
+                .padding(.bottom, 24)
             }
             .paperBackground()
-            .navigationTitle("播放")
+            .toolbar(.hidden, for: .navigationBar)
             .onAppear { featured = db.featuredSpecies() }
         }
     }
@@ -50,7 +62,7 @@ struct PlayTabView: View {
                             .frame(width: 52, height: 24)
                     }
                     .padding(12)
-                    .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .glassCard(radius: 20)
                 }
                 .buttonStyle(.plain)
             } else {
@@ -70,7 +82,7 @@ struct PlayTabView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 24)
-                .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .glassCard(radius: 20)
             }
         }
     }
@@ -138,7 +150,7 @@ struct QuickPlayRow: View {
             .disabled(call?.playURL == nil)
         }
         .padding(10)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .glassCard(radius: 16)
         .onAppear { if call == nil { call = db.bestCall(for: species.id) } }
     }
 
@@ -159,6 +171,7 @@ struct QuickPlayRow: View {
         audio.play(NowPlaying(url: url, title: species.displayName,
                               subtitle: call.displayType,
                               speciesId: species.id, stickerURL: species.stickerURL,
+                              sonoURL: call.sonoURL,
                               licenseLine: call.licenseLine))
     }
 }
