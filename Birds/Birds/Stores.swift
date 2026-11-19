@@ -72,6 +72,17 @@ final class AudioPlayer: ObservableObject {
         // 「我的」stats: count each newly started recording.
         let heard = UserDefaults.standard.integer(forKey: "stats.heardCount")
         UserDefaults.standard.set(heard + 1, forKey: "stats.heardCount")
+        // Rating trigger B: distinct species listened. The prompt
+        // itself is claimed later at a calm moment (see RatingPrompt).
+        if let sid = item.speciesId {
+            var heardSpecies = Set(UserDefaults.standard.stringArray(forKey: "listenedSpecies.v1") ?? [])
+            if heardSpecies.insert(sid).inserted {
+                UserDefaults.standard.set(Array(heardSpecies), forKey: "listenedSpecies.v1")
+                if heardSpecies.count >= 10 {
+                    UserDefaults.standard.set(true, forKey: RatingPrompt.milestoneKey)
+                }
+            }
+        }
         currentTime = 0
         duration = 0
         statusObservation = asset.observe(\.status, options: [.new]) { [weak self] it, _ in

@@ -6,6 +6,7 @@ import SwiftUI
 struct QuizView: View {
     let db: BirdDatabase
     @EnvironmentObject var audio: AudioPlayer
+    @Environment(\.requestReview) private var requestReview
     @State private var quiz: BirdsAPI.Quiz?
     @State private var index = 0
     @State private var picked: String?
@@ -266,6 +267,18 @@ struct QuizView: View {
         }
         .padding(.horizontal, 24)
         .padding(.bottom, 24)
+        .onAppear {
+            // Rating triggers (docs/onboarding-and-rating.md): a
+            // perfect round claims a prompt here; the 10-distinct-
+            // species milestone, if reached earlier, is also claimed
+            // at this calm moment. RatingPrompt applies the session,
+            // 30-day and not-playing gates.
+            if score == total || RatingPrompt.speciesMilestonePending {
+                if RatingPrompt.claim(isPlaying: audio.isPlaying) {
+                    requestReview()
+                }
+            }
+        }
     }
 
     private func load() async {

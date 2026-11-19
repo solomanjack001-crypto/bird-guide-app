@@ -7,6 +7,8 @@ struct MineView: View {
     let db: BirdDatabase
     @EnvironmentObject var favorites: FavoritesStore
     @EnvironmentObject var pack: DataPackManager
+    @EnvironmentObject var audio: AudioPlayer
+    @Environment(\.requestReview) private var requestReview
     @AppStorage("appearance") private var appearance = 0
     @AppStorage("stats.heardCount") private var heardCount = 0
     @AppStorage("stats.quizAttempts") private var quizAttempts = 0
@@ -34,6 +36,15 @@ struct MineView: View {
             }
             .paperBackground()
             .toolbar(.hidden, for: .navigationBar)
+            .onAppear {
+                // Rating trigger B calm moment: claim the pending
+                // 10-species milestone prompt when the user lands on
+                // 我的 (gates in RatingPrompt still apply).
+                if RatingPrompt.speciesMilestonePending,
+                   RatingPrompt.claim(isPlaying: audio.isPlaying) {
+                    requestReview()
+                }
+            }
         }
     }
 

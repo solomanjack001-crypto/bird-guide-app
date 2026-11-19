@@ -22,12 +22,19 @@ struct RootView: View {
     /// 0 = 跟随系统， 1 = 浅色， 2 = 深色 (set in 我的 → 外观）
     @AppStorage("appearance") private var appearance = 0
     @AppStorage("hasSeenWelcome") private var hasSeenWelcome = false
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var showPlayer = false
     @State private var selectedTab = 0
 
     var body: some View {
         Group {
-            if let db = pack.database, pack.phase == .ready {
+            if !hasSeenOnboarding {
+                // First launch only: three-page guide over the live
+                // download progress (docs/onboarding-and-rating.md).
+                // Later launches go straight to the status view while
+                // a pack update downloads.
+                OnboardingView { hasSeenOnboarding = true }
+            } else if let db = pack.database, pack.phase == .ready {
                 if !hasSeenWelcome {
                     WelcomeView(db: db) {
                         hasSeenWelcome = true
@@ -75,6 +82,8 @@ struct RootView: View {
             }
         }
         .onAppear {
+            // Rating gate: prompts never fire in the first session.
+            RatingPrompt.noteSessionStart()
             // 「我的」观鸟天数 starts counting at first launch.
             if UserDefaults.standard.double(forKey: "stats.firstDay") == 0 {
                 UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "stats.firstDay")
