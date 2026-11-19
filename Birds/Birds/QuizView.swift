@@ -104,9 +104,9 @@ struct QuizView: View {
     private func streakText(total: Int) -> String {
         let remaining = total - index - (picked != nil ? 0 : 1)
         if remaining > 0, streak + remaining == total {
-            return "连对 \(streak) 题 · 再对 \(remaining) 题满贯"
+            return String(localized: "连对 \(streak) 题 · 再对 \(remaining) 题满贯")
         }
-        return "连对 \(streak) 题"
+        return String(localized: "连对 \(streak) 题")
     }
 
     // MARK: - Question
@@ -120,7 +120,7 @@ struct QuizView: View {
                 optionsGrid(q)
                     .padding(.top, 16)
                 if picked != nil {
-                    Button(index + 1 < total ? "下一题" : "看成绩") {
+                    Button(LocalizedStringKey(index + 1 < total ? "下一题" : "看成绩")) {
                         picked = nil
                         index += 1
                     }
@@ -144,7 +144,7 @@ struct QuizView: View {
             Text("听声音，猜猜是谁？")
                 .font(.system(size: 15, weight: .bold))
                 .foregroundStyle(Color.ink)
-            Text("录音：\(q.recordist ?? "佚名") · \(q.license)")
+            Text("录音：\(q.recordist ?? String(localized: "佚名")) · \(q.license)")
                 .font(.system(size: 11.5))
                 .foregroundStyle(Color.inkSub)
                 .padding(.top, 3)
@@ -198,7 +198,8 @@ struct QuizView: View {
             VStack(spacing: 0) {
                 CutoutView(urlString: summary?.stickerURL, height: 56)
                     .padding(.top, 14)
-                Text(summary?.displayName ?? opt.name_zh ?? opt.name_en)
+                Text(summary?.displayName
+                     ?? (AppLanguage.isChinese ? (opt.name_zh ?? opt.name_en) : opt.name_en))
                     .font(.system(size: 12.5, weight: .bold))
                     .foregroundStyle(Color.ink)
                     .lineLimit(1)

@@ -94,46 +94,30 @@ extension LinearGradient {
         startPoint: .leading, endPoint: .trailing)
 }
 
-/// IUCN badge label with Chinese status: 「LC 无危」.
+/// IUCN badge label, localized: 「LC 无危」 / "LC Least Concern".
+/// Values live in the string catalog under iucn.* keys.
 func iucnLabel(_ code: String?) -> String {
-    switch (code ?? "").uppercased() {
-    case "LC": return "LC 无危"
-    case "NT": return "NT 近危"
-    case "VU": return "VU 易危"
-    case "EN": return "EN 濒危"
-    case "CR": return "CR 极危"
-    case "EW": return "EW 野外灭绝"
-    case "EX": return "EX 灭绝"
-    default: return code ?? ""
-    }
+    let c = (code ?? "").uppercased()
+    guard ["LC", "NT", "VU", "EN", "CR", "EW", "EX"].contains(c) else { return code ?? "" }
+    return NSLocalizedString("iucn.\(c)", comment: "")
 }
 
-/// AVONET habitat → Chinese (detail 四宫格 / 发现生境 chips).
-func habitatZh(_ raw: String?) -> String? {
-    switch (raw ?? "") {
-    case "Forest": return "森林"
-    case "Woodland": return "疏林"
-    case "Shrubland": return "灌丛"
-    case "Grassland": return "草原"
-    case "Wetland": return "湿地"
-    case "Riverine": return "河流溪畔"
-    case "Coastal": return "海岸"
-    case "Marine": return "海洋"
-    case "Rock": return "岩壁山地"
-    case "Desert": return "荒漠"
-    case "Human Modified": return "城乡农田"
-    default: return raw
-    }
+/// AVONET habitat → localized label (detail 四宫格）.
+/// Values live in the string catalog under habitat.* keys.
+func habitatLabel(_ raw: String?) -> String? {
+    guard let raw, !raw.isEmpty else { return raw }
+    let key = "habitat.\(raw)"
+    let value = NSLocalizedString(key, comment: "")
+    return value == key ? raw : value
 }
 
-/// AVONET migration → Chinese.
-func migrationZh(_ raw: String?) -> String? {
-    switch (raw ?? "") {
-    case "sedentary": return "留鸟"
-    case "partially migratory": return "部分迁徙"
-    case "migratory": return "迁徙"
-    default: return raw
-    }
+/// AVONET migration → localized label.
+/// Values live in the string catalog under migration.* keys.
+func migrationLabel(_ raw: String?) -> String? {
+    guard let raw, !raw.isEmpty else { return raw }
+    let key = "migration.\(raw)"
+    let value = NSLocalizedString(key, comment: "")
+    return value == key ? raw : value
 }
 
 /// Small capsule badge (11pt medium).

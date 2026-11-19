@@ -57,7 +57,7 @@ struct SpeciesListRow: View {
                     .italic()
                     .foregroundStyle(Color.inkSub)
                     .lineLimit(1)
-                if let fam = species.familyZh ?? species.familyEn {
+                if let fam = species.familyDisplay {
                     Text(fam)
                         .font(.caption)
                         .foregroundStyle(Color.inkSub)
@@ -129,7 +129,7 @@ struct CallRow: View {
                         .foregroundStyle(Color.ink)
                         .lineLimit(1)
                     if call.isFeatured {
-                        Badge(text: "精选", fill: Color.ochre)
+                        Badge(text: String(localized: "精选"), fill: Color.ochre)
                     }
                 }
                 Text(metaLine)
@@ -221,7 +221,7 @@ struct CallRow: View {
 
     private var metaLine: String {
         var parts: [String] = []
-        if let q = call.quality, !q.isEmpty { parts.append("\(q) 级") }
+        if let q = call.quality, !q.isEmpty { parts.append(String(localized: "\(q) 级")) }
         if let len = call.lengthText { parts.append(len) }
         if let country = call.country, !country.isEmpty { parts.append(country) }
         if showsLicense, let date = call.recordedDate, !date.isEmpty { parts.append(date) }
@@ -267,7 +267,7 @@ extension Notification.Name {
 
 /// Section header (mock `.a-sec-h`): 18/800 ink.
 struct SectionTitle: View {
-    let text: String
+    let text: LocalizedStringKey
     var body: some View {
         Text(text)
             .font(.system(size: 18, weight: .bold))

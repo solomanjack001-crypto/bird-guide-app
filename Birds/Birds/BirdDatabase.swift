@@ -30,6 +30,11 @@ final class BirdDatabase {
     private var hasMirror = false
     /// Datapack v1.5+ adds the photos table (real-photo gallery).
     private var hasPhotos = false
+    /// Species common names in the UI language, from the `names`
+    /// table (46 languages). Loaded only when the UI language is
+    /// neither zh-Hans nor en — those two read the species columns.
+    private let nameLang = AppLanguage.packNameLang
+    private var localizedNames: [String: String]? = nil
 
     init?(path: String) {
         guard sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else {
@@ -52,6 +57,15 @@ final class BirdDatabase {
         let callCols = query("PRAGMA table_info(calls)")
         hasMirror = callCols.contains { str($0, "name") == "mirror_url" }
         hasPhotos = !query("PRAGMA table_info(photos)").isEmpty
+        if nameLang != "zh-Hans", nameLang != "en" {
+            var map: [String: String] = [:]
+            for row in query("SELECT species_id, name FROM names WHERE lang = ?", [nameLang]) {
+                if let id = str(row, "species_id"), let name = str(row, "name") {
+                    map[id] = name
+                }
+            }
+            localizedNames = map
+        }
     }
 
     deinit { sqlite3_close(db) }
@@ -168,10 +182,17 @@ final class BirdDatabase {
 
     func search(_ text: String, limit: Int = 120) -> [SpeciesSummary] {
         let like = "%\(text)%"
-        return query(enrichedSpeciesSQL + """
+        var sql = enrichedSpeciesSQL + """
              WHERE s.name_zh LIKE ? OR s.name_en LIKE ? OR s.scientific_name LIKE ? OR s.pinyin LIKE ?
-             ORDER BY s.seq LIMIT \(limit)
-            """, [like, like, like, like]).map { summary(from: $0) }
+            """
+        var params = [like, like, like, like]
+        if localizedNames != nil {
+            // Also match common names in the UI language.
+            sql += " OR s.id IN (SELECT species_id FROM names WHERE lang = ? AND name LIKE ?)"
+            params += [nameLang, like]
+        }
+        sql += " ORDER BY s.seq LIMIT \(limit)"
+        return query(sql, params).map { summary(from: $0) }
     }
 
     func summary(for speciesId: String) -> SpeciesSummary? {
@@ -216,9 +237,11 @@ final class BirdDatabase {
     }
 
     private func summary(from row: [String: Any]) -> SpeciesSummary {
-        SpeciesSummary(id: str(row, "id") ?? "",
+        let id = str(row, "id") ?? ""
+        return SpeciesSummary(id: id,
                        nameZh: str(row, "name_zh"),
                        nameEn: str(row, "name_en") ?? "",
+                       nameLocal: localizedNames?[id],
                        scientificName: str(row, "scientific_name") ?? "",
                        iucn: str(row, "iucn"),
                        stickerURL: str(row, "sticker_url"),

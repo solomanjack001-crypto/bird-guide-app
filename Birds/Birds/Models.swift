@@ -6,13 +6,19 @@ struct TaxonGroup: Identifiable, Hashable {
     let nameZh: String?
     let count: Int
     var id: String { nameEn }
-    var displayName: String { nameZh ?? nameEn }
+    /// Chinese UI shows the Chinese taxon name; every other language
+    /// shows the scientific (Latin) name, the international standard
+    /// for orders and families.
+    var displayName: String { AppLanguage.isChinese ? (nameZh ?? nameEn) : nameEn }
 }
 
 struct SpeciesSummary: Identifiable, Hashable {
     let id: String
     let nameZh: String?
     let nameEn: String
+    /// Common name in the UI language, from the datapack `names`
+    /// table (nil for zh-Hans / en, which read the species columns).
+    var nameLocal: String? = nil
     let scientificName: String
     // Enrichment (present when loaded via the joined queries)
     var iucn: String? = nil
@@ -25,7 +31,15 @@ struct SpeciesSummary: Identifiable, Hashable {
     var familyZh: String? = nil
     var familyEn: String? = nil
 
-    var displayName: String { nameZh ?? nameEn }
+    /// Name in the UI language: localized name first, then Chinese
+    /// (for Chinese UI) or English as the universal fallback.
+    var displayName: String {
+        if AppLanguage.isChinese { return nameLocal ?? nameZh ?? nameEn }
+        return nameLocal ?? nameEn
+    }
+    var familyDisplay: String? {
+        AppLanguage.isChinese ? (familyZh ?? familyEn) : (familyEn ?? familyZh)
+    }
     var hasCalls: Bool { callCount > 0 }
 }
 
@@ -88,37 +102,41 @@ struct BirdCall: Identifiable {
         source == "xeno-canto" ? "XC\(sourceRecordingId)" : "iNaturalist \(sourceRecordingId)"
     }
 
-    /// Chinese call-type label (prototype v2 TYPE_ZH mapping): ordered
-    /// substring rules over the raw xeno-canto type string.
+    /// Localized call-type label (prototype v2 TYPE_ZH mapping):
+    /// ordered substring rules over the raw xeno-canto type string,
+    /// labels resolved from the string catalog (calltype.* keys).
     var displayType: String {
         let s = (callType ?? "").lowercased()
-        if s.isEmpty { return "录音" }
-        let rules: [(needle: String, label: String)] = [
-            ("dawn song", "晨鸣"),
-            ("begging", "乞食鸣叫"),
-            ("alarm", "警报鸣叫"),
-            ("flight", "飞行鸣叫"),
-            ("song", "鸣唱"),
-            ("call", "鸣叫"),
-            ("drumming", "啄击"),
-            ("wing", "振翅声"),
-            ("mechanical", "机械声"),
+        if s.isEmpty { return NSLocalizedString("calltype.recording", comment: "") }
+        let rules: [(needle: String, key: String)] = [
+            ("dawn song", "calltype.dawn"),
+            ("begging", "calltype.begging"),
+            ("alarm", "calltype.alarm"),
+            ("flight", "calltype.flight"),
+            ("song", "calltype.song"),
+            ("call", "calltype.call"),
+            ("drumming", "calltype.drumming"),
+            ("wing", "calltype.wing"),
+            ("mechanical", "calltype.mechanical"),
         ]
-        for rule in rules where s.contains(rule.needle) { return rule.label }
+        for rule in rules where s.contains(rule.needle) {
+            return NSLocalizedString(rule.key, comment: "")
+        }
         let first = s.split(separator: ",").first.map { String($0).trimmingCharacters(in: .whitespaces) } ?? ""
-        return first.isEmpty ? "录音" : first
+        return first.isEmpty ? NSLocalizedString("calltype.recording", comment: "") : first
     }
 
-    /// 「录音 #XC123456 · CC BY-NC 4.0 · 记录者 ©name」 (spec 02 §5.3)
+    /// 「录音 #XC123456 · CC BY-NC 4.0 · 记录者 ©name」 (spec 02 §5.3),
+    /// with the framing words localized.
     var licenseLine: String {
         var parts: [String] = []
         if source == "xeno-canto" {
-            parts.append("录音 #XC\(sourceRecordingId)")
+            parts.append(String(localized: "录音 #XC\(sourceRecordingId)"))
         } else {
-            parts.append("录音 \(sourceName) #\(sourceRecordingId)")
+            parts.append(String(localized: "录音 \(sourceName) #\(sourceRecordingId)"))
         }
         if !license.isEmpty { parts.append(license) }
-        if let recordist, !recordist.isEmpty { parts.append("记录者 ©\(recordist)") }
+        if let recordist, !recordist.isEmpty { parts.append(String(localized: "记录者 ©\(recordist)")) }
         return parts.joined(separator: " · ")
     }
 
@@ -142,7 +160,7 @@ struct BirdPhoto: Identifiable {
 
     /// 「照片 © 作者 · 来源 · 许可」 (detail gallery credit line).
     var creditLine: String {
-        var parts: [String] = ["照片"]
+        var parts: [String] = [String(localized: "照片")]
         if let author, !author.isEmpty { parts.append("© \(author)") }
         if let source, !source.isEmpty { parts.append(source) }
         if let license, !license.isEmpty { parts.append(license) }
@@ -191,6 +209,14 @@ struct SpeciesDetail {
     var xcCount: Int? = nil
     /// Real photos for the gallery (datapack v1.5+); empty before that.
     var photos: [BirdPhoto] = []
+
+    // Language-aware display fields: Chinese UI prefers the Chinese
+    // values; every other language prefers the English ones.
+    var orderDisplay: String { AppLanguage.isChinese ? (orderZh ?? orderEn) : orderEn }
+    var familyDisplay: String { AppLanguage.isChinese ? (familyZh ?? familyEn) : familyEn }
+    var rangeDisplay: String? {
+        AppLanguage.isChinese ? (rangeZh ?? rangeText) : (rangeText ?? rangeZh)
+    }
 }
 
 struct SourceCredit: Identifiable {

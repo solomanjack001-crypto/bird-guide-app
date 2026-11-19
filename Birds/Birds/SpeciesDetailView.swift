@@ -25,7 +25,10 @@ struct SpeciesDetailView: View {
                         VStack(alignment: .leading, spacing: 20) {
                             galleryCard(d)
                             avonetGrid(d)
-                            if let note = d.note { noteSection(note) }
+                            // The ID notes exist only in Chinese
+                            // (notes_zh); other languages skip the
+                            // section instead of showing Chinese text.
+                            if let note = d.note, AppLanguage.isChinese { noteSection(note) }
                             rangeSection(d)
                             callsSection(d)
                             if !d.calls.isEmpty { licenseInfoSection(d) }
@@ -102,14 +105,14 @@ struct SpeciesDetailView: View {
                             .padding(.vertical, 4)
                             .background(Color.iucn(iucn).opacity(0.14), in: Capsule())
                     }
-                    Text("\(d.orderZh ?? d.orderEn) · \(d.familyZh ?? d.familyEn)")
+                    Text("\(d.orderDisplay) · \(d.familyDisplay)")
                         .font(.system(size: 11, weight: .bold))
                         .foregroundStyle(Color.mossDeep)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 4)
                         .background(Color.mossTint, in: Capsule())
                     if let cp = d.chinaProtection {
-                        Text("国家\(cp)级保护")
+                        Text(protectionLabel(cp))
                             .font(.system(size: 11, weight: .bold))
                             .foregroundStyle(Color.mossDeep)
                             .padding(.horizontal, 12)
@@ -214,17 +217,28 @@ struct SpeciesDetailView: View {
         if !d.photos.isEmpty, d.photos.indices.contains(photoIndex) {
             return d.photos[photoIndex].creditLine
         }
-        return "贴纸 © huashu-bird-sticker（花叔） · CC BY 4.0"
+        return String(localized: "贴纸 © huashu-bird-sticker（花叔） · CC BY 4.0")
+    }
+
+    /// The datapack stores China's protection class in English
+    /// ("Class I" / "Class II"); render it as a proper localized
+    /// badge instead of splicing it into a Chinese sentence.
+    private func protectionLabel(_ cp: String) -> String {
+        switch cp {
+        case "Class I": return String(localized: "国家一级保护")
+        case "Class II": return String(localized: "国家二级保护")
+        default: return cp
+        }
     }
 
     // MARK: - AVONET 4-grid (mock `.a-ava`)
 
     private func avonetGrid(_ d: SpeciesDetail) -> some View {
-        let cells: [(value: String, label: String)] = [
+        let cells: [(value: String, label: LocalizedStringKey)] = [
             (d.massG.map { $0 >= 1000 ? String(format: "%.1f kg", $0 / 1000) : String(format: "%.0f g", $0) } ?? "—", "体重"),
             (d.wingMM.map { String(format: "%.0f mm", $0) } ?? "—", "翼长"),
-            (habitatZh(d.habitat) ?? "—", "栖息地"),
-            (migrationZh(d.migration) ?? "—", "迁徙习性"),
+            (habitatLabel(d.habitat) ?? "—", "栖息地"),
+            (migrationLabel(d.migration) ?? "—", "迁徙习性"),
         ]
         return HStack(spacing: 8) {
             ForEach(Array(cells.enumerated()), id: \.offset) { _, cell in
@@ -271,7 +285,7 @@ struct SpeciesDetailView: View {
 
     private func rangeSection(_ d: SpeciesDetail) -> some View {
         Group {
-            if let range = d.rangeZh ?? d.rangeText {
+            if let range = d.rangeDisplay {
                 VStack(alignment: .leading, spacing: 6) {
                     Button {
                         withAnimation { rangeExpanded.toggle() }
@@ -392,7 +406,11 @@ struct SpeciesDetailView: View {
         if let country = call.country, !country.isEmpty { extras.append(country) }
         if let date = call.recordedDate, !date.isEmpty { extras.append(date) }
         if !extras.isEmpty {
-            line += "（\(extras.joined(separator: "，"))）"
+            if AppLanguage.isChinese {
+                line += "（\(extras.joined(separator: "，"))）"
+            } else {
+                line += " (\(extras.joined(separator: ", ")))"
+            }
         }
         return line
     }

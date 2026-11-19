@@ -96,7 +96,7 @@ struct GuideView: View {
     private var orderChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                chip(title: "全部", selected: selectedOrder == nil) {
+                chip(title: String(localized: "全部"), selected: selectedOrder == nil) {
                     selectedOrder = nil
                     families = []
                     previews = [:]
@@ -266,8 +266,10 @@ struct GuideView: View {
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     Text("热门科").font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
-                    FlowChips(items: ["雀科", "鹟科", "柳莺科", "鸦科", "鸭科", "鸽科", "杜鹃科", "啄木鸟科"]) { name in
-                        jumpToFamily(named: name)
+                    FlowChips(items: Self.hotFamilies.map { AppLanguage.isChinese ? $0.zh : $0.en }) { label in
+                        if let fam = Self.hotFamilies.first(where: { $0.zh == label || $0.en == label }) {
+                            jumpToFamily(enName: fam.en)
+                        }
                     }
                 }
                 Spacer(minLength: 0)
@@ -346,10 +348,25 @@ struct GuideView: View {
         previews = map
     }
 
-    private func jumpToFamily(named zhName: String) {
+    /// Popular families for the search home. Labels follow the UI
+    /// language (Chinese name / Latin family name); the jump matches
+    /// on family_en. Note: Columbidae is 鸠鸽科 in the datapack —
+    /// the old hardcoded 鸽科 chip never matched anything.
+    private static let hotFamilies: [(en: String, zh: String)] = [
+        ("Passeridae", "雀科"),
+        ("Muscicapidae", "鹟科"),
+        ("Phylloscopidae", "柳莺科"),
+        ("Corvidae", "鸦科"),
+        ("Anatidae", "鸭科"),
+        ("Columbidae", "鸠鸽科"),
+        ("Cuculidae", "杜鹃科"),
+        ("Picidae", "啄木鸟科"),
+    ]
+
+    private func jumpToFamily(enName: String) {
         for order in orders {
             let fams = db.familyGroups(orderEn: order.nameEn)
-            if fams.contains(where: { $0.nameZh == zhName }) {
+            if fams.contains(where: { $0.nameEn == enName }) {
                 select(order: order)
                 searchActive = false
                 query = ""

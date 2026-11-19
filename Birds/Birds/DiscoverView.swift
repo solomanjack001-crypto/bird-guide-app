@@ -89,18 +89,20 @@ struct DiscoverView: View {
     }
 
     private var eyebrow: String {
+        // Locale-aware date line (e.g. 「11月19日 · 星期三」 /
+        // "Wednesday, November 19") — the template adapts per locale.
         let f = DateFormatter()
-        f.locale = Locale(identifier: "zh_CN")
-        f.dateFormat = "M月d日 · EEEE"
+        f.locale = Locale.current
+        f.setLocalizedDateFormatFromTemplate("MMMMdEEEE")
         return f.string(from: Date())
     }
 
     private var greeting: String {
         switch Calendar.current.component(.hour, from: Date()) {
-        case 5..<11: return "早上好，观鸟人"
-        case 11..<14: return "中午好，观鸟人"
-        case 14..<19: return "下午好，观鸟人"
-        default: return "晚上好，观鸟人"
+        case 5..<11: return String(localized: "早上好，观鸟人")
+        case 11..<14: return String(localized: "中午好，观鸟人")
+        case 14..<19: return String(localized: "下午好，观鸟人")
+        default: return String(localized: "晚上好，观鸟人")
         }
     }
 
@@ -187,7 +189,7 @@ struct DiscoverView: View {
 
     // MARK: - 热门鸟鸣
 
-    private func sectionHeader(_ title: String) -> some View {
+    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
         Text(title)
             .font(.system(size: 18, weight: .bold))
             .foregroundStyle(Color.ink)
@@ -233,7 +235,9 @@ struct DiscoverView: View {
     private func hotBadge(_ sp: SpeciesSummary) -> String {
         // Truthful pill: A-grade availability is not in the summary
         // query, so show the recording count instead of claiming A 级.
-        sp.displayCallCount > 0 ? "\(sp.displayCallCount.formatted()) 条录音" : "暂无录音"
+        sp.displayCallCount > 0
+            ? String(localized: "\(sp.displayCallCount.formatted()) 条录音")
+            : String(localized: "暂无录音")
     }
 
     // MARK: - 按生境探索
@@ -245,7 +249,7 @@ struct DiscoverView: View {
                     habitat = bucket
                     habitatSpecies = db.species(habitats: bucket.avonetHabitats, limit: 6)
                 } label: {
-                    Text(bucket.rawValue)
+                    Text(LocalizedStringKey(bucket.rawValue))
                         .font(.system(size: 12.5, weight: .semibold))
                         .foregroundStyle(habitat == bucket ? .white : Color.mossDeep)
                         .padding(.horizontal, 16)

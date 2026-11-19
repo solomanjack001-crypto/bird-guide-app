@@ -21,8 +21,8 @@ struct OnboardingView: View {
 
     private struct Page {
         let symbol: String
-        let title: String
-        let sub: String
+        let title: LocalizedStringKey
+        let sub: LocalizedStringKey
     }
 
     private let pages: [Page] = [

@@ -160,7 +160,7 @@ struct PlayerView: View {
         .foregroundStyle(Color.inkSub)
         .padding(.horizontal, 4)
         .padding(.top, 10)
-        .accessibilityLabel("第 \(Int(audio.currentTime)) 秒，共 \(Int(audio.duration)) 秒")
+        .accessibilityLabel(String(localized: "第 \(Int(audio.currentTime)) 秒，共 \(Int(audio.duration)) 秒"))
     }
 
     // MARK: - Controls
@@ -241,7 +241,7 @@ struct PlayerView: View {
                     Button {
                         favorites.toggle(sid)
                     } label: {
-                        Label(favorites.contains(sid) ? "已收藏" : "收藏这个物种",
+                        Label(LocalizedStringKey(favorites.contains(sid) ? "已收藏" : "收藏这个物种"),
                               systemImage: favorites.contains(sid) ? "heart.fill" : "heart")
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(favorites.contains(sid) ? Color.heart : Color.inkSub)

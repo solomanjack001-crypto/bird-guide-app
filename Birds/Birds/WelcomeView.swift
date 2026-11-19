@@ -94,7 +94,7 @@ struct WelcomeView: View {
         }
     }
 
-    private func statChip(_ value: String, _ label: String, color: Color) -> some View {
+    private func statChip(_ value: LocalizedStringKey, _ label: LocalizedStringKey, color: Color) -> some View {
         VStack(spacing: 2) {
             Text(value)
                 .font(.system(size: 17, weight: .bold))

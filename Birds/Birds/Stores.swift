@@ -125,7 +125,7 @@ final class AudioPlayer: ObservableObject {
         if nowPlaying?.url == urlString {
             stop()
         } else {
-            play(NowPlaying(url: urlString, title: "叫声", subtitle: ""))
+            play(NowPlaying(url: urlString, title: String(localized: "叫声"), subtitle: ""))
         }
     }
 

@@ -47,7 +47,8 @@ struct RecordingsView: View {
                         Button("质量优先") { sortNewest = false; resetAndRebuild() }
                         Button("最新优先") { sortNewest = true; resetAndRebuild() }
                     } label: {
-                        Label(sortNewest ? "最新优先" : "质量优先", systemImage: "arrow.up.arrow.down")
+                        Label(sortNewest ? String(localized: "最新优先") : String(localized: "质量优先"),
+                              systemImage: "arrow.up.arrow.down")
                             .font(.subheadline)
                             .foregroundStyle(Color.moss)
                     }
@@ -75,7 +76,7 @@ struct RecordingsView: View {
                     Button {
                         loadMore()
                     } label: {
-                        Text(remoteLoading ? "载入中…" : "加载更多")
+                        Text(LocalizedStringKey(remoteLoading ? "载入中…" : "加载更多"))
                             .font(.subheadline)
                             .foregroundStyle(Color.moss)
                             .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44)
@@ -105,7 +106,7 @@ struct RecordingsView: View {
                         filter = f
                         resetAndRebuild()
                     } label: {
-                        Text(f.rawValue)
+                        Text(LocalizedStringKey(f.rawValue))
                             .font(.subheadline)
                             .foregroundStyle(filter == f ? .white : Color.mossDeep)
                             .padding(.horizontal, 14)

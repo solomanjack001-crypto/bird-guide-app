@@ -106,7 +106,7 @@ struct MineView: View {
         }
     }
 
-    private func statCell(_ value: String, _ label: String) -> some View {
+    private func statCell(_ value: String, _ label: LocalizedStringKey) -> some View {
         VStack(spacing: 2) {
             Text(value)
                 .font(.system(size: 17, weight: .bold))
@@ -202,7 +202,7 @@ struct MineView: View {
         .glassCard(radius: 20)
     }
 
-    private func row(icon: String, title: String, trailing: String) -> some View {
+    private func row(icon: String, title: LocalizedStringKey, trailing: String) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.system(size: 14))
@@ -350,7 +350,7 @@ struct FeedbackView: View {
     var body: some View {
         Form {
             Picker("类型", selection: $type) {
-                ForEach(types, id: \.0) { Text($0.1).tag($0.0) }
+                ForEach(types, id: \.0) { Text(LocalizedStringKey($0.1)).tag($0.0) }
             }
             TextField("相关物种 id（可选，如 Parus_major）", text: $speciesId)
                 .autocorrectionDisabled()
@@ -376,10 +376,10 @@ struct FeedbackView: View {
         defer { sending = false }
         do {
             try await BirdsAPI.sendFeedback(type: type, speciesId: speciesId, message: message)
-            result = "已收到，谢谢你帮图鉴变得更准。"
+            result = String(localized: "已收到，谢谢你帮图鉴变得更准。")
             message = ""
         } catch {
-            result = "发送失败，检查一下网络再试试。"
+            result = String(localized: "发送失败，检查一下网络再试试。")
         }
     }
 }
