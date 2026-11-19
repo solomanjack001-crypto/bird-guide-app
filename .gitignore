@@ -48,3 +48,4 @@ backend/.dev.vars
 data/pack/*.sqlite.gz
 backend/dist/
 data/xc_rec.csv.gz
+__pycache__/
