@@ -78,10 +78,10 @@ struct PlayerView: View {
             CutoutView(urlString: np.stickerURL, height: 132)
             HStack(spacing: 8) {
                 if !np.subtitle.isEmpty {
-                    tagPill(np.subtitle, fill: Color.mossTint, text: Color.mossDeep)
+                    tagPill(np.subtitle, fill: Color.mossTint, fg: Color.mossDeep)
                 }
                 if audio.duration > 0 {
-                    tagPill(formatTime(audio.duration), fill: Color.mossTint, text: Color.mossDeep)
+                    tagPill(formatTime(audio.duration), fill: Color.mossTint, fg: Color.mossDeep)
                 }
             }
             .padding(.top, 8)
@@ -94,10 +94,10 @@ struct PlayerView: View {
         .glassCard(radius: 30)
     }
 
-    private func tagPill(_ text: String, fill: Color, text: Color) -> some View {
+    private func tagPill(_ text: String, fill: Color, fg: Color) -> some View {
         Text(text)
             .font(.system(size: 11, weight: .bold))
-            .foregroundStyle(text)
+            .foregroundStyle(fg)
             .padding(.horizontal, 12)
             .padding(.vertical, 4)
             .background(fill, in: Capsule())
