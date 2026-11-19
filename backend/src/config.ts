@@ -6,22 +6,22 @@
 // GET /v1/pack/<file> in index.ts).
 export const DATAPACK = {
   pack: "birds-datapack",
-  version: "1.3.1",
-  built: "2026-11-18",
+  version: "1.4.0",
+  built: "2026-11-19",
   taxonomy: "AviList v2026",
   sqlite: {
     file: "birds.sqlite",
-    size_bytes: 72331264,
-    sha256: "ac3f2efadf681cf950c3ab89489ebe0210ba6e03dc48801d87fb2230de1206d2",
+    size_bytes: 73580544,
+    sha256: "f1d7b5584eb8423c679adf042a07d8474686cf721ab1b4b71c032663aaa2652d",
   },
   sqlite_gz: {
     file: "birds.sqlite.gz",
-    size_bytes: 21768286,
-    sha256: "06dba26848b793bb25be534c0c958fe4c2faa8e10ece0e110ad484ae27b62f5b",
+    size_bytes: 21847941,
+    sha256: "8c4d4f5c97b9ab49dea68ba1e65464f28f3835c423e6a083c38b03c6fba22e55",
   },
   github_assets: {
-    sqlite_gz: 763161641,
-    manifest: 763162127,
+    sqlite_gz: 765594295,
+    manifest: 765594543,
   },
   counts: {
     species: 11011,
@@ -31,7 +31,7 @@ export const DATAPACK = {
     stickers: 11011,
     subspecies: 19835,
     notes_zh: 1596,
-    calls: 34707,
+    calls: 34808,
     sources: 8,
   },
 } as const;
