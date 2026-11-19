@@ -1,9 +1,10 @@
 import SwiftUI
 
 /// Bird species detail （晨雾青谷， 方案 A): floating back / favorite
-/// buttons, glass gallery card (real-photo carousel when the pack has
-/// photos, sticker slide otherwise) with name + tags + per-photo
-/// credit inside, AVONET 4-grid, ID notes, range, recordings with
+/// buttons, glass gallery card (carousel of real photos with the
+/// sticker as the final slide when the pack has photos, sticker-only
+/// otherwise) with name + tags + per-photo credit inside, AVONET
+/// 4-grid, ID notes, range, recordings with
 /// in-row playback, and always-visible license info.
 struct SpeciesDetailView: View {
     let db: BirdDatabase
@@ -133,6 +134,10 @@ struct SpeciesDetailView: View {
     @ViewBuilder
     private func galleryMedia(_ d: SpeciesDetail) -> some View {
         if !d.photos.isEmpty {
+            // Slides: the real photos first, the sticker as the final
+            // slide (泉 2026-11-19: the sticker stays in the carousel
+            // once photos land, it is not replaced by them).
+            let slideCount = d.photos.count + 1
             ZStack {
                 TabView(selection: $photoIndex) {
                     ForEach(Array(d.photos.enumerated()), id: \.element.id) { i, photo in
@@ -150,6 +155,9 @@ struct SpeciesDetailView: View {
                         }
                         .tag(i)
                     }
+                    CutoutView(urlString: d.stickerURL, height: 236)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .tag(d.photos.count)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .frame(height: 236)
@@ -158,7 +166,7 @@ struct SpeciesDetailView: View {
                 VStack {
                     HStack {
                         Spacer()
-                        Text("\(photoIndex + 1) / \(d.photos.count)")
+                        Text("\(photoIndex + 1) / \(slideCount)")
                             .font(.system(size: 11, weight: .bold))
                             .foregroundStyle(Color.ink)
                             .padding(.horizontal, 10)
@@ -181,7 +189,7 @@ struct SpeciesDetailView: View {
                             Spacer()
                         }
                         HStack(spacing: 6) {
-                            ForEach(d.photos.indices, id: \.self) { i in
+                            ForEach(0..<slideCount, id: \.self) { i in
                                 Capsule()
                                     .fill(i == photoIndex ? Color.white : Color.white.opacity(0.55))
                                     .frame(width: i == photoIndex ? 18 : 6, height: 6)
