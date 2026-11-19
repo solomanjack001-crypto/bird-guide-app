@@ -142,7 +142,7 @@ struct BirdPhoto: Identifiable {
 
     /// 「照片 © 作者 · 来源 · 许可」 (detail gallery credit line).
     var creditLine: String {
-        var parts: ["照片"] = []
+        var parts: [String] = ["照片"]
         if let author, !author.isEmpty { parts.append("© \(author)") }
         if let source, !source.isEmpty { parts.append(source) }
         if let license, !license.isEmpty { parts.append(license) }
