@@ -1,3 +1,4 @@
+import Kingfisher
 import SwiftUI
 import UIKit
 
@@ -161,15 +162,21 @@ struct StickerView: View {
                 .fill(Color.stickerBack)
             RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
                 .strokeBorder(Color.hairline, lineWidth: 1)
-            if let urlString, let url = URL(string: urlString) {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .success(let img):
-                        img.resizable().scaledToFit().padding(size * 0.08)
-                    default:
-                        placeholder
-                    }
-                }
+            if let urlString,
+               let full = URL(string: urlString),
+               let url = URL(string: urlString.replacingOccurrences(
+                   of: "/birds/stickers/", with: "/birds/stickers-thumb/")) {
+                // List-size views load the 360px server thumbnail;
+                // Kingfisher memory+disk cache, downsampled decode.
+                KFImage(url)
+                    .alternativeSources([.network(full)])
+                    .placeholder { placeholder }
+                    .setProcessor(DownsamplingImageProcessor(
+                        size: CGSize(width: size, height: size)))
+                    .fade(duration: 0.15)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(size * 0.08)
             } else {
                 placeholder
             }
@@ -193,14 +200,13 @@ struct CutoutView: View {
     var body: some View {
         Group {
             if let urlString, let url = URL(string: urlString) {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .success(let img):
-                        img.resizable().scaledToFit()
-                    default:
-                        placeholder
-                    }
-                }
+                KFImage(url)
+                    .placeholder { placeholder }
+                    .setProcessor(DownsamplingImageProcessor(
+                        size: CGSize(width: height * 2, height: height)))
+                    .fade(duration: 0.15)
+                    .resizable()
+                    .scaledToFit()
             } else {
                 placeholder
             }

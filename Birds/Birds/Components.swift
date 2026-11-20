@@ -1,3 +1,4 @@
+import Kingfisher
 import SwiftUI
 
 /// Grid card for the taxonomy browser （晨雾青谷 glass card, 方案 A).
@@ -188,15 +189,15 @@ struct CallRow: View {
             RoundedRectangle(cornerRadius: 6, style: .continuous)
                 .fill(Color.playerWell)
             if let sono = call.sonoURL, let sonoURL = URL(string: sono) {
-                AsyncImage(url: sonoURL) { phase in
-                    switch phase {
-                    case .success(let img):
-                        img.resizable().scaledToFill()
-                    default:
-                        WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
-                                     tinted: Color(hex: 0x74C69D), base: Color(hex: 0x3E4A3E))
-                            .padding(.horizontal, 6)
-                    }
+                ZStack {
+                    WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
+                                 tinted: Color(hex: 0x74C69D), base: Color(hex: 0x3E4A3E))
+                        .padding(.horizontal, 6)
+                    KFImage(sonoURL)
+                        .setProcessor(DownsamplingImageProcessor(
+                            size: CGSize(width: 96, height: 30)))
+                        .resizable()
+                        .scaledToFill()
                 }
             } else {
                 WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,

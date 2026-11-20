@@ -1,3 +1,4 @@
+import Kingfisher
 import SwiftUI
 
 func formatTime(_ seconds: Double) -> String {
@@ -110,23 +111,17 @@ struct PlayerView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(Color.playerWell)
+                WaveformView(seed: np.url, progress: progress, barCount: 56)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 18)
                 if let sono = np.sonoURL, let url = URL(string: sono) {
-                    AsyncImage(url: url) { phase in
-                        switch phase {
-                        case .success(let img):
-                            img.resizable().scaledToFill()
-                                .colorInvert()
-                                .opacity(0.88)
-                        default:
-                            WaveformView(seed: np.url, progress: progress, barCount: 56)
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 18)
-                        }
-                    }
-                } else {
-                    WaveformView(seed: np.url, progress: progress, barCount: 56)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 18)
+                    KFImage(url)
+                        .setProcessor(DownsamplingImageProcessor(
+                            size: CGSize(width: 800, height: 300)))
+                        .resizable()
+                        .scaledToFill()
+                        .colorInvert()
+                        .opacity(0.88)
                 }
                 // Played fraction wash + amber scan line (mock `.p-prog`).
                 HStack(spacing: 0) {

@@ -42,7 +42,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
+import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
+import com.bumptech.glide.integration.compose.GlideImage
 import com.solomanjack.birds.R
 import com.solomanjack.birds.audio.AudioPlayer
 import com.solomanjack.birds.data.AppLanguage
@@ -117,6 +118,7 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 
 /** Sticker in its white "pressed sticker" container (iOS StickerView):
  *  corner radius = size x 0.28, hairline rim, image inset 8%. */
+@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun StickerView(url: String?, size: Int = 56) {
     val dark = isSystemInDarkTheme()
@@ -130,8 +132,9 @@ fun StickerView(url: String?, size: Int = 56) {
         contentAlignment = Alignment.Center,
     ) {
         if (url != null) {
-            AsyncImage(
-                model = url,
+            GlideImage(
+                model = url.replace("/birds/stickers/", "/birds/stickers-thumb/"),
+                requestBuilderTransform = { error(clone().load(url)) },
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -144,10 +147,11 @@ fun StickerView(url: String?, size: Int = 56) {
 }
 
 /** Raw sticker cutout, no container (iOS CutoutView). */
+@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun CutoutImage(url: String?, height: Int, modifier: Modifier = Modifier) {
     if (url != null) {
-        AsyncImage(
+        GlideImage(
             model = url,
             contentDescription = null,
             modifier = modifier.height(height.dp),
@@ -319,6 +323,7 @@ fun iucnLabelText(code: String?): String {
  * row: active row is tinted, its button fills moss, and an amber
  * progress line runs under the sonogram. No bottom player bar.
  */
+@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun CallRow(
     call: BirdCall,
@@ -369,7 +374,7 @@ fun CallRow(
                     .background(BirdsColors.PlayerWell),
             ) {
                 call.displaySonoUrl?.let {
-                    AsyncImage(
+                    GlideImage(
                         model = it,
                         contentDescription = null,
                         modifier = Modifier.fillMaxWidth().height(30.dp),

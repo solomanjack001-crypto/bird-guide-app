@@ -1,3 +1,4 @@
+import Kingfisher
 import SwiftUI
 
 @main
@@ -5,6 +6,15 @@ struct BirdsApp: App {
     @StateObject private var pack = DataPackManager()
     @StateObject private var favorites = FavoritesStore()
     @StateObject private var audio = AudioPlayer()
+
+    init() {
+        // Image cache (Kingfisher): memory + disk tiers, sized for the
+        // sticker/photo library; entries expire after 30 days.
+        let cache = KingfisherManager.shared.cache
+        cache.memoryStorage.config.totalCostLimit = 60 * 1024 * 1024
+        cache.diskStorage.config.sizeLimit = 600 * 1024 * 1024
+        cache.diskStorage.config.expiration = .days(30)
+    }
 
     var body: some Scene {
         WindowGroup {

@@ -79,9 +79,9 @@ dependencies {
     // Audio: Media3 ExoPlayer (streaming from our own server mirrors)
     implementation("androidx.media3:media3-exoplayer:1.5.1")
 
-    // Images: Coil 3
-    implementation("io.coil-kt.coil3:coil-compose:3.0.4")
-    implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.4")
+    // Images: Glide (memory + disk cache, downsampling)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation("com.github.bumptech.glide:compose:4.16.0")
 
     // HTTP for manifest / API / call lists
     implementation("com.squareup.okhttp3:okhttp:4.12.0")

@@ -1,3 +1,4 @@
+import Kingfisher
 import SwiftUI
 
 /// Bird species detail （晨雾青谷， 方案 A): floating back / favorite
@@ -146,14 +147,13 @@ struct SpeciesDetailView: View {
                     ForEach(Array(d.photos.enumerated()), id: \.element.id) { i, photo in
                         Group {
                             if let url = URL(string: photo.url) {
-                                AsyncImage(url: url) { phase in
-                                    switch phase {
-                                    case .success(let img):
-                                        img.resizable().scaledToFill()
-                                    default:
-                                        Color.playerWell
-                                    }
-                                }
+                                KFImage(url)
+                                    .placeholder { Color.playerWell }
+                                    .setProcessor(DownsamplingImageProcessor(
+                                        size: CGSize(width: 420, height: 236)))
+                                    .fade(duration: 0.2)
+                                    .resizable()
+                                    .scaledToFill()
                             }
                         }
                         .tag(i)
