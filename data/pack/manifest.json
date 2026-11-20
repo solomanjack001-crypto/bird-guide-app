@@ -1,113 +1,28 @@
 {
-  "pack": "birds-datapack",
-  "version": "1.5.0",
-  "built": "2026-11-20",
-  "taxonomy": "AviList v2026",
-  "upstream": {
-    "huashu-bird-sticker": "2.3.6",
-    "xeno-canto": "API v3",
-    "inaturalist": "public API (EP01 picks)"
+  "pack_version": "1.5.1",
+  "schema_version": 1,
+  "built_at": "2026-11-20T08:43:42Z",
+  "min_app_version": "0.1.0",
+  "files": {
+    "sqlite_gz": {
+      "url": "https://tangoai.club/birds/pack/birds.sqlite.gz",
+      "sha256": "2cfba629c357d87d52f95750b69fc82cd8d0bd10484df7f718c85ab902950edc",
+      "bytes": 24296627
+    },
+    "sqlite": {
+      "sha256": "0d7659df13d18ee0ece63269896ee1d0a6c992d274b80dd67a1546d4593fa4c6",
+      "bytes": 87576576
+    }
   },
-  "files": [
-    "birds.sqlite",
-    "manifest.json",
-    "licenses.csv"
-  ],
-  "counts": {
+  "stats": {
     "species": 11011,
     "names": 310074,
-    "traits": 10423,
-    "conservation": 10158,
-    "stickers": 11011,
+    "calls": 35016,
+    "calls_mirrored": 34531,
+    "zero_playable_species": 76,
+    "photos": 52058,
+    "photos_species": 10735,
     "subspecies": 19835,
-    "notes_zh": 1596,
-    "calls": 35015,
-    "sources": 8,
-    "photos": 52058
-  },
-  "calls_by_source": {
-    "inaturalist": 223,
-    "xeno-canto": 34792
-  },
-  "species_with_calls": 9972,
-  "sticker_delivery": "Self-hosted on tangoai.club/birds/stickers (migrated from jsDelivr 2026-11-19, Quan decision)",
-  "license_policy": "calls: no commercial gate (personal app, 2026-11-17 decision); license recorded per recording with commercial_ok flag",
-  "sources": [
-    {
-      "id": "avilist",
-      "name": "AviList v2026 (AviList Core Team)",
-      "kind": "taxonomy/names-en/range/ids",
-      "license": "CC BY 4.0",
-      "attribution": "AviList: The Global Avian Checklist, v2026. https://doi.org/10.2173/avilist.v2026",
-      "url": "https://www.avilist.org"
-    },
-    {
-      "id": "ioc",
-      "name": "IOC World Bird List v15.2 multilingual names",
-      "kind": "names",
-      "license": "CC BY 3.0",
-      "attribution": "IOC World Bird List v15.2, Gill, Donsker & Rasmussen (Eds)",
-      "url": "https://www.worldbirdnames.org"
-    },
-    {
-      "id": "avonet",
-      "name": "AVONET (Tobias et al. 2022, Ecology Letters)",
-      "kind": "traits",
-      "license": "CC BY 4.0",
-      "attribution": "AVONET database, Tobias et al. 2022, Ecology Letters",
-      "url": "https://doi.org/10.1111/ele.13898"
-    },
-    {
-      "id": "wikidata",
-      "name": "Wikidata",
-      "kind": "ids",
-      "license": "CC0",
-      "attribution": "Wikidata (CC0)",
-      "url": "https://www.wikidata.org"
-    },
-    {
-      "id": "huashu-sticker",
-      "name": "huashu-bird-sticker（花叔）",
-      "kind": "illustration",
-      "license": "CC BY 4.0",
-      "attribution": "Illustration: Bird Album / huashu-bird-sticker, CC BY 4.0",
-      "url": "https://github.com/alchaincyf/huashu-bird-sticker"
-    },
-    {
-      "id": "huashu-fieldguide",
-      "name": "huashu-bird-sticker 中文辨识笔记",
-      "kind": "notes-zh",
-      "license": "CC BY-SA 4.0",
-      "attribution": "中文辨识笔记 © huashu-bird-sticker, CC BY-SA 4.0（依据维基百科等改写）",
-      "url": "https://github.com/alchaincyf/huashu-bird-sticker"
-    },
-    {
-      "id": "xeno-canto",
-      "name": "xeno-canto",
-      "kind": "audio",
-      "license": "per-recording CC",
-      "attribution": "Recordings © their recordists, via xeno-canto.org (per-recording license)",
-      "url": "https://xeno-canto.org"
-    },
-    {
-      "id": "inaturalist",
-      "name": "iNaturalist",
-      "kind": "audio",
-      "license": "per-recording CC",
-      "attribution": "Recordings © their recordists, via iNaturalist (per-recording license)",
-      "url": "https://www.inaturalist.org"
-    }
-  ],
-  "mirror_calls": 34530,
-  "mirror_base": "https://tangoai.club/birds",
-  "sqlite": {
-    "file": "birds.sqlite",
-    "size_bytes": 87576576,
-    "sha256": "afb386b8304b519ccf1eb9c857e64d7782ec3b49dae6ff195ee9ceafab4384e4"
-  },
-  "sqlite_gz": {
-    "file": "birds.sqlite.gz",
-    "size_bytes": 24296346,
-    "sha256": "88a415d837be74599de50a4c91293377bb4b71a571594e4517c1d9bb345612e7"
+    "notes_zh": 1596
   }
 }
