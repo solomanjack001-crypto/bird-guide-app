@@ -61,6 +61,7 @@
     <string name="stat_recordings">Ekte opptak</string>
     <string name="stat_recordings_value">980K+</string>
     <string name="stat_stickers">Håndtegnede klistremerker</string>
+    <string name="load_more">Last flere</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d opptak</item>
     </plurals>

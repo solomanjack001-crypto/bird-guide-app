@@ -45,6 +45,7 @@ ZH_HANS = {
 }
 
 EN = {
+    "加载更多": "Load more",
     "重试": "Retry",
     "每一种鸟鸣，": "Every birdsong",
     "都值得被听见": "deserves to be heard",
@@ -248,6 +249,7 @@ EN = {
 }
 
 ZH_HANT = {
+    "加载更多": "載入更多",
     "重试": "重試",
     "每一种鸟鸣，": "每一種鳥鳴，",
     "都值得被听见": "都值得被聽見",
@@ -451,6 +453,7 @@ ZH_HANT = {
 }
 
 JA = {
+    "加载更多": "もっと見る",
     "重试": "再試行",
     "每一种鸟鸣，": "すべての鳥の歌は、",
     "都值得被听见": "聞かれる価値がある",
@@ -654,6 +657,7 @@ JA = {
 }
 
 KO = {
+    "加载更多": "더 보기",
     "重试": "다시 시도",
     "每一种鸟鸣，": "모든 새의 노랫소리는",
     "都值得被听见": "들릴 가치가 있어요",
@@ -857,6 +861,7 @@ KO = {
 }
 
 ES = {
+    "加载更多": "Cargar más",
     "重试": "Reintentar",
     "每一种鸟鸣，": "Cada canto de ave",
     "都值得被听见": "merece ser escuchado",
@@ -1060,6 +1065,7 @@ ES = {
 }
 
 FR = {
+    "加载更多": "Charger plus",
     "重试": "Réessayer",
     "每一种鸟鸣，": "Chaque chant d'oiseau",
     "都值得被听见": "mérite d'être entendu",
@@ -1263,6 +1269,7 @@ FR = {
 }
 
 DE = {
+    "加载更多": "Mehr laden",
     "重试": "Wiederholen",
     "每一种鸟鸣，": "Jeder Vogelgesang",
     "都值得被听见": "verdient es, gehört zu werden",
@@ -1466,6 +1473,7 @@ DE = {
 }
 
 PT = {
+    "加载更多": "Carregar mais",
     "重试": "Tentar de novo",
     "每一种鸟鸣，": "Cada canto de ave",
     "都值得被听见": "merece ser ouvido",
@@ -1669,6 +1677,7 @@ PT = {
 }
 
 RU = {
+    "加载更多": "Загрузить ещё",
     "重试": "Повторить",
     "每一种鸟鸣，": "Каждая птичья песня",
     "都值得被听见": "заслуживает быть услышанной",
@@ -1872,6 +1881,7 @@ RU = {
 }
 
 IT = {
+    "加载更多": "Carica altro",
     "重试": "Riprova",
     "每一种鸟鸣，": "Ogni canto d'uccello",
     "都值得被听见": "merita di essere ascoltato",
@@ -2088,6 +2098,7 @@ LANGS = {
 }
 
 NL = {
+    "加载更多": "Meer laden",
     "重试": "Opnieuw proberen",
     "每一种鸟鸣，": "Elke vogelzang",
     "都值得被听见": "verdient het om gehoord te worden",
@@ -2291,6 +2302,7 @@ NL = {
 }
 
 SV = {
+    "加载更多": "Ladda mer",
     "重试": "Försök igen",
     "每一种鸟鸣，": "Varje fågelsång",
     "都值得被听见": "förtjänar att höras",
@@ -2494,6 +2506,7 @@ SV = {
 }
 
 NB = {
+    "加载更多": "Last mer",
     "重试": "Prøv på nytt",
     "每一种鸟鸣，": "Hver fuglesang",
     "都值得被听见": "fortjener å bli hørt",
@@ -2697,6 +2710,7 @@ NB = {
 }
 
 DA = {
+    "加载更多": "Indlæs mere",
     "重试": "Prøv igen",
     "每一种鸟鸣，": "Enhver fuglesang",
     "都值得被听见": "fortjener at blive hørt",
@@ -2900,6 +2914,7 @@ DA = {
 }
 
 PL = {
+    "加载更多": "Załaduj więcej",
     "重试": "Spróbuj ponownie",
     "每一种鸟鸣，": "Każdy ptasi śpiew",
     "都值得被听见": "zasługuje, by go usłyszeć",
@@ -3103,6 +3118,7 @@ PL = {
 }
 
 UK = {
+    "加载更多": "Завантажити ще",
     "重试": "Повторити",
     "每一种鸟鸣，": "Кожна пташина пісня",
     "都值得被听见": "заслуговує бути почутою",
@@ -3306,6 +3322,7 @@ UK = {
 }
 
 HR = {
+    "加载更多": "Učitaj više",
     "重试": "Pokušaj ponovo",
     "每一种鸟鸣，": "Svaki ptičji pjev",
     "都值得被听见": "zaslužuje da se čuje",
@@ -3509,6 +3526,7 @@ HR = {
 }
 
 TR = {
+    "加载更多": "Daha fazla yükle",
     "重试": "Tekrar dene",
     "每一种鸟鸣，": "Her kuş şarkısı",
     "都值得被听见": "duyulmayı hak eder",
@@ -3712,6 +3730,7 @@ TR = {
 }
 
 CS = {
+    "加载更多": "Načíst další",
     "重试": "Zkusit znovu",
     "每一种鸟鸣，": "Každý ptačí zpěv",
     "都值得被听见": "si zaslouží být slyšen",
@@ -3915,6 +3934,7 @@ CS = {
 }
 
 SK = {
+    "加载更多": "Načítať ďalšie",
     "重试": "Skúsiť znova",
     "每一种鸟鸣，": "Každý vtáčí spev",
     "都值得被听见": "si zaslúži byť vypočutý",
@@ -4118,6 +4138,7 @@ SK = {
 }
 
 CA = {
+    "加载更多": "Carrega'n més",
     "重试": "Torna-ho a provar",
     "每一种鸟鸣，": "Cada cant d'ocell",
     "都值得被听见": "mereix ser escoltat",
@@ -4321,6 +4342,7 @@ CA = {
 }
 
 FI = {
+    "加载更多": "Lataa lisää",
     "重试": "Yritä uudelleen",
     "每一种鸟鸣，": "Jokainen linnunlaulu",
     "都值得被听见": "ansaitsee tulla kuulluksi",
@@ -4524,6 +4546,7 @@ FI = {
 }
 
 LT = {
+    "加载更多": "Įkelti daugiau",
     "重试": "Bandyti dar kartą",
     "每一种鸟鸣，": "Kiekviena paukščio giesmė",
     "都值得被听见": "verta būti išgirsta",
@@ -4727,6 +4750,7 @@ LT = {
 }
 
 SR = {
+    "加载更多": "Учитај више",
     "重试": "Покушај поново",
     "每一种鸟鸣，": "Svaka ptičja pesma",
     "都值得被听见": "zaslužuje da se čuje",
@@ -4930,6 +4954,7 @@ SR = {
 }
 
 HU = {
+    "加载更多": "Továbbiak betöltése",
     "重试": "Próbálja újra",
     "每一种鸟鸣，": "Minden madárének",
     "都值得被听见": "megérdemli, hogy meghallgassák",
@@ -5133,6 +5158,7 @@ HU = {
 }
 
 ET = {
+    "加载更多": "Laadi rohkem",
     "重试": "Proovi uuesti",
     "每一种鸟鸣，": "Iga linnulaul",
     "都值得被听见": "väärib kuulamist",

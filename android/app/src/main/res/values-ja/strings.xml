@@ -61,6 +61,7 @@
     <string name="stat_recordings">実録音</string>
     <string name="stat_recordings_value">98万+</string>
     <string name="stat_stickers">手描きステッカー</string>
+    <string name="load_more">もっと読み込む</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d件の録音</item>
     </plurals>

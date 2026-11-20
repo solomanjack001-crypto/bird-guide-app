@@ -61,6 +61,7 @@
     <string name="stat_recordings">Echte Aufnahmen</string>
     <string name="stat_recordings_value">980 Tsd.+</string>
     <string name="stat_stickers">Handgezeichnete Sticker</string>
+    <string name="load_more">Mehr laden</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d Aufnahmen</item>
     </plurals>

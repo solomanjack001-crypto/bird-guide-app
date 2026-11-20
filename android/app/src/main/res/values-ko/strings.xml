@@ -61,6 +61,7 @@
     <string name="stat_recordings">실제 녹음</string>
     <string name="stat_recordings_value">98만+</string>
     <string name="stat_stickers">손그림 스티커</string>
+    <string name="load_more">더 보기</string>
     <plurals name="recordings_count">
         <item quantity="other">녹음 %1$d개</item>
     </plurals>

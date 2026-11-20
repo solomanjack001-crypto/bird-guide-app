@@ -61,6 +61,7 @@
     <string name="stat_recordings">Skutočné nahrávky</string>
     <string name="stat_recordings_value">980 tis.+</string>
     <string name="stat_stickers">Ručne kreslené nálepky</string>
+    <string name="load_more">Načítať ďalšie</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d nahrávok</item>
     </plurals>

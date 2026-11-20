@@ -27,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,6 +73,10 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
     var allCalls by remember { mutableStateOf<List<BirdCall>?>(null) }
     var loadingAll by remember { mutableStateOf(false) }
     var isFav by remember { mutableStateOf(false) }
+    // Display pagination (泉 2026-11-20): show the picks first,
+    // then reveal 50 more per "load more" tap — species with
+    // thousands of recordings never dump the whole list.
+    var displayCount by remember(speciesId) { mutableIntStateOf(10) }
 
     suspend fun loadAllCalls() {
         loadingAll = true
@@ -88,7 +93,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
                 val xc = rc.pageUrl?.trimEnd('/')?.substringAfterLast('/')
                 xc == null || xc !in packXc
             }
-            (picks + extra).take(200)
+            (picks + extra).take(500)
         }
         allCalls = merged
         loadingAll = false
@@ -321,18 +326,25 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
             }
         }
 
-        val shown = allCalls ?: picks
+        val fullList = allCalls ?: picks
+        val shown = fullList.take(displayCount)
         items(shown, key = { it.id }) { call ->
             CallRow(call, player, sp.displayName) { player.playCall(it, sp.displayName) }
         }
 
-        if (allCalls == null && sp.xcCount > picks.size) {
+        val hasMoreToShow = displayCount < fullList.size ||
+            (allCalls == null && sp.xcCount > picks.size)
+        if (hasMoreToShow) {
             item {
                 GlassCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(enabled = !loadingAll) {
-                            scope.launch { loadAllCalls() }
+                            if (allCalls == null) {
+                                scope.launch { loadAllCalls() }
+                            } else {
+                                displayCount += 50
+                            }
                         },
                     radius = 22,
                 ) {
@@ -343,7 +355,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            if (loadingAll) "…" else stringResource(R.string.all_recordings),
+                            if (loadingAll) "…" else stringResource(R.string.load_more),
                             fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                             color = BirdsColors.mossDeep(dark),
                         )

@@ -61,6 +61,7 @@
     <string name="stat_recordings">Gerçek kayıtlar</string>
     <string name="stat_recordings_value">980B+</string>
     <string name="stat_stickers">El çizimi çıkartmalar</string>
+    <string name="load_more">Daha fazla yükle</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d kayıt</item>
     </plurals>

@@ -61,6 +61,7 @@
     <string name="stat_recordings">Rigtige optagelser</string>
     <string name="stat_recordings_value">980K+</string>
     <string name="stat_stickers">Håndtegnede klistermærker</string>
+    <string name="load_more">Indlæs flere</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d optagelser</item>
     </plurals>

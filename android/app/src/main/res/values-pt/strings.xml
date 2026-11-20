@@ -61,6 +61,7 @@
     <string name="stat_recordings">Gravações reais</string>
     <string name="stat_recordings_value">980 mil+</string>
     <string name="stat_stickers">Adesivos desenhados</string>
+    <string name="load_more">Carregar mais</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d gravações</item>
     </plurals>

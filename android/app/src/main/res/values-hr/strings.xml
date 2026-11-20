@@ -61,6 +61,7 @@
     <string name="stat_recordings">Prave snimke</string>
     <string name="stat_recordings_value">980 tis.+</string>
     <string name="stat_stickers">Ručno crtane naljepnice</string>
+    <string name="load_more">Učitaj više</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d snimaka</item>
     </plurals>

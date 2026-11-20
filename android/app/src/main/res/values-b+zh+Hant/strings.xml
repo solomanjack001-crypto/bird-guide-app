@@ -61,6 +61,7 @@
     <string name="stat_recordings">真實錄音</string>
     <string name="stat_recordings_value">98 萬+</string>
     <string name="stat_stickers">手繪貼紙</string>
+    <string name="load_more">載入更多</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d 條錄音</item>
     </plurals>

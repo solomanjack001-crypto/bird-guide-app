@@ -61,6 +61,7 @@
     <string name="stat_recordings">Настоящие записи</string>
     <string name="stat_recordings_value">980 тыс.+</string>
     <string name="stat_stickers">Рисованные наклейки</string>
+    <string name="load_more">Загрузить ещё</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d записей</item>
     </plurals>

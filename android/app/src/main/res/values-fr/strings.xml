@@ -61,6 +61,7 @@
     <string name="stat_recordings">Enregistrements réels</string>
     <string name="stat_recordings_value">980 k+</string>
     <string name="stat_stickers">Autocollants dessinés</string>
+    <string name="load_more">Charger plus</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d enregistrements</item>
     </plurals>
