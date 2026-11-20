@@ -1,6 +1,6 @@
 # App Store / Google Play 上架清单
 
-状态：2026-11-20 启动上架准备（泉定：并行推进，商店名待定——「鸣川观鸟」vs「Birds · 世界鸟类图鉴」，名字定了当天先建 App Store Connect 记录抢注）。
+状态：2026-11-20 启动上架准备。**名字已定（泉 2026-11-20 晚）：Alcedo，中文「翠语」，副标题 Bird Sound ID & Field Guide**——已全量落地（启动页字标、双端桌面名：中文翠语/繁体翠語/其他 Alcedo、App 内文案、隐私页）。开发者账号生效当天先建 App Store Connect 记录抢注「Alcedo」（备选组合名「翠语 Alcedo」）。
 
 ## 已就绪
 

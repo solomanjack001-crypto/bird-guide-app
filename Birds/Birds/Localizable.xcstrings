@@ -2030,340 +2030,6 @@
         }
       }
     },
-    "Birds · 世界鸟类图鉴": {
-      "extractionState": "manual",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · 世界鸟类图鉴"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · World Bird Guide"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · 世界鳥類圖鑑"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · 世界の鳥図鑑"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · 세계 새 도감"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Guía mundial de aves"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Guide mondial des oiseaux"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Weltvogel-Führer"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Guia mundial de aves"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Птицы мира"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Guida mondiale agli uccelli"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Wereldvogelgids"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Världens fågelguide"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Verdens fugleguide"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Verdens fugleguide"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Przewodnik po ptakach świata"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Птахи світу"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Svjetski vodič za ptice"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Dünya kuşları rehberi"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Světový průvodce ptáky"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Svetový sprievodca vtákmi"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Guia mundial d'ocells"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Maailman lintuopas"
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Pasaulio paukščių vadovas"
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Svetski vodič za ptice"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · A világ madarainak határozója"
-          }
-        },
-        "et": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds · Maailma lindude juhend"
-          }
-        }
-      }
-    },
-    "Birds 是一本随身的世界鸟类图鉴：11,011 个物种的分类、分布、形态与叫声，全部离线可用。": {
-      "extractionState": "manual",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds 是一本随身的世界鸟类图鉴：11,011 个物种的分类、分布、形态与叫声，全部离线可用。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds is a pocket field guide to the world's birds: taxonomy, range, morphology and calls for 11,011 species — all available offline."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds 是一本隨身的世界鳥類圖鑑：11,011 個物種的分類、分布、形態與叫聲，全部離線可用。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds はポケットに入る世界の鳥図鑑：11,011種の分類、分布、形態、鳴き声をすべてオフラインで。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds는 주머니 속 세계 새 도감입니다: 11,011종의 분류, 분포, 형태와 울음소리를 모두 오프라인으로."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds es una guía de bolsillo de las aves del mundo: taxonomía, distribución, morfología y cantos de 11.011 especies, todo sin conexión."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds est un guide de poche des oiseaux du monde : taxonomie, répartition, morphologie et chants de 11 011 espèces, le tout hors ligne."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds ist ein Weltvogel-Führer für die Tasche: Taxonomie, Verbreitung, Morphologie und Stimmen von 11.011 Arten — alles offline verfügbar."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds é um guia de bolso das aves do mundo: taxonomia, distribuição, morfologia e cantos de 11.011 espécies — tudo offline."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds — карманный справочник птиц мира: таксономия, ареал, морфология и голоса 11 011 видов — всё доступно офлайн."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds è una guida tascabile agli uccelli del mondo: tassonomia, distribuzione, morfologia e versi di 11.011 specie — tutto offline."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds is een zakgids voor de vogels van de wereld: taxonomie, verspreiding, morfologie en geluiden van 11.011 soorten — allemaal offline."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds är en fickguide till världens fåglar: taxonomi, utbredning, morfologi och läten för 11 011 arter — allt offline."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds er en lommeguide til verdens fugler: taksonomi, utbredelse, morfologi og lyder for 11 011 arter — alt frakoblet."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds er en lommeguide til verdens fugle: taksonomi, udbredelse, morfologi og kald for 11.011 arter — alt offline."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds to kieszonkowy przewodnik po ptakach świata: taksonomia, zasięg, morfologia i głosy 11 011 gatunków — wszystko offline."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds — кишеньковий довідник птахів світу: таксономія, ареал, морфологія та голоси 11 011 видів — усе доступно офлайн."
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds je džepni vodič za ptice svijeta: taksonomija, rasprostranjenost, morfologija i glasanje 11.011 vrsta — sve dostupno izvan mreže."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds, dünya kuşları için bir cep rehberidir: 11.011 türün taksonomisi, dağılımı, morfolojisi ve sesleri — hepsi çevrimdışı."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds je kapesní průvodce ptáky světa: taxonomie, rozšíření, morfologie a hlasy 11 011 druhů — vše offline."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds je vreckový sprievodca vtákmi sveta: taxonómia, rozšírenie, morfológia a hlasy 11 011 druhov — všetko offline."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds és una guia de butxaca dels ocells del món: taxonomia, distribució, morfologia i cants d'11.011 espècies — tot sense connexió."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds on taskuopas maailman lintuihin: 11 011 lajin taksonomia, levinneisyys, morfologia ja äänet — kaikki offline."
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds — kišeninis pasaulio paukščių vadovas: 11 011 rūšių taksonomija, paplitimas, morfologija ir balsai — viskas neprisijungus."
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds je džepni vodič za ptice sveta: taksonomija, rasprostranjenost, morfologija i oglašavanje 11.011 vrsta — sve dostupno ofline."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Birds egy zsebhatározó a világ madaraihoz: 11 011 faj taxonómiája, elterjedése, morfológiája és hangja — minden offline."
-          }
-        },
-        "et": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds on taskujuhend maailma lindude juurde: 11 011 liigi taksonoomia, levik, morfoloogia ja hääled — kõik võrguühenduseta."
-          }
-        }
-      }
-    },
     "calltype.alarm": {
       "extractionState": "manual",
       "localizations": {
@@ -31254,6 +30920,340 @@
           "stringUnit": {
             "state": "translated",
             "value": "Võrk pole saadaval — kuvatakse %lld kohalikku esiletõstetud salvestist"
+          }
+        }
+      }
+    },
+    "翠语 · 世界鸟类图鉴": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翠语 · 世界鸟类图鉴"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · World Bird Guide"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翠語 · 世界鳥類圖鑑"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · 世界の鳥図鑑"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · 세계 새 도감"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Guía mundial de aves"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Guide mondial des oiseaux"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Weltvogel-Führer"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Guia mundial de aves"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Птицы мира"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Guida mondiale agli uccelli"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Wereldvogelgids"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Världens fågelguide"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Verdens fugleguide"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Verdens fugleguide"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Przewodnik po ptakach świata"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Птахи світу"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Svjetski vodič za ptice"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Dünya kuşları rehberi"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Světový průvodce ptáky"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Svetový sprievodca vtákmi"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Guia mundial d'ocells"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Maailman lintuopas"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Pasaulio paukščių vadovas"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Svetski vodič za ptice"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · A világ madarainak határozója"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo · Maailma lindude juhend"
+          }
+        }
+      }
+    },
+    "翠语是一本随身的世界鸟类图鉴：11,011 个物种的分类、分布、形态与叫声，全部离线可用。": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翠语是一本随身的世界鸟类图鉴：11,011 个物种的分类、分布、形态与叫声，全部离线可用。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo is a pocket field guide to the world's birds: taxonomy, range, morphology and calls for 11,011 species — all available offline."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翠語是一本隨身的世界鳥類圖鑑：11,011 個物種的分類、分布、形態與叫聲，全部離線可用。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo はポケットに入る世界の鳥図鑑：11,011種の分類、分布、形態、鳴き声をすべてオフラインで。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo는 주머니 속 세계 새 도감입니다: 11,011종의 분류, 분포, 형태와 울음소리를 모두 오프라인으로."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo es una guía de bolsillo de las aves del mundo: taxonomía, distribución, morfología y cantos de 11.011 especies, todo sin conexión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo est un guide de poche des oiseaux du monde : taxonomie, répartition, morphologie et chants de 11 011 espèces, le tout hors ligne."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo ist ein Weltvogel-Führer für die Tasche: Taxonomie, Verbreitung, Morphologie und Stimmen von 11.011 Arten — alles offline verfügbar."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo é um guia de bolso das aves do mundo: taxonomia, distribuição, morfologia e cantos de 11.011 espécies — tudo offline."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo — карманный справочник птиц мира: таксономия, ареал, морфология и голоса 11 011 видов — всё доступно офлайн."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo è una guida tascabile agli uccelli del mondo: tassonomia, distribuzione, morfologia e versi di 11.011 specie — tutto offline."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo is een zakgids voor de vogels van de wereld: taxonomie, verspreiding, morfologie en geluiden van 11.011 soorten — allemaal offline."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo är en fickguide till världens fåglar: taxonomi, utbredning, morfologi och läten för 11 011 arter — allt offline."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo er en lommeguide til verdens fugler: taksonomi, utbredelse, morfologi og lyder for 11 011 arter — alt frakoblet."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo er en lommeguide til verdens fugle: taksonomi, udbredelse, morfologi og kald for 11.011 arter — alt offline."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo to kieszonkowy przewodnik po ptakach świata: taksonomia, zasięg, morfologia i głosy 11 011 gatunków — wszystko offline."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo — кишеньковий довідник птахів світу: таксономія, ареал, морфологія та голоси 11 011 видів — усе доступно офлайн."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo je džepni vodič za ptice svijeta: taksonomija, rasprostranjenost, morfologija i glasanje 11.011 vrsta — sve dostupno izvan mreže."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo, dünya kuşları için bir cep rehberidir: 11.011 türün taksonomisi, dağılımı, morfolojisi ve sesleri — hepsi çevrimdışı."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo je kapesní průvodce ptáky světa: taxonomie, rozšíření, morfologie a hlasy 11 011 druhů — vše offline."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo je vreckový sprievodca vtákmi sveta: taxonómia, rozšírenie, morfológia a hlasy 11 011 druhov — všetko offline."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo és una guia de butxaca dels ocells del món: taxonomia, distribució, morfologia i cants d'11.011 espècies — tot sense connexió."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo on taskuopas maailman lintuihin: 11 011 lajin taksonomia, levinneisyys, morfologia ja äänet — kaikki offline."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo — kišeninis pasaulio paukščių vadovas: 11 011 rūšių taksonomija, paplitimas, morfologija ir balsai — viskas neprisijungus."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo je džepni vodič za ptice sveta: taksonomija, rasprostranjenost, morfologija i oglašavanje 11.011 vrsta — sve dostupno ofline."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Birds egy zsebhatározó a világ madaraihoz: 11 011 faj taxonómiája, elterjedése, morfológiája és hangja — minden offline."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcedo on taskujuhend maailma lindude juurde: 11 011 liigi taksonoomia, levik, morfoloogia ja hääled — kõik võrguühenduseta."
           }
         }
       }

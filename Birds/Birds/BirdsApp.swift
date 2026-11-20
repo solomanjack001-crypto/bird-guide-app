@@ -106,7 +106,7 @@ struct DataPackStatusView: View {
             Image(systemName: "bird")
                 .font(.system(size: 56))
                 .foregroundStyle(Color.moss)
-            Text("Birds · 世界鸟类图鉴")
+            Text("翠语 · 世界鸟类图鉴")
                 .font(.title3.bold())
                 .foregroundStyle(Color.ink)
             switch pack.phase {

@@ -2,7 +2,7 @@
 <!-- Source language: Simplified Chinese (mirrors the iOS String Catalog).
      The other 25 languages are generated from the same data by scripts/gen_android_strings.py. -->
 <resources>
-    <string name="app_name">Birds</string>
+    <string name="app_name">翠语</string>
     <string name="tab_discover">发现</string>
     <string name="tab_guide">图鉴</string>
     <string name="tab_quiz">猜叫声</string>

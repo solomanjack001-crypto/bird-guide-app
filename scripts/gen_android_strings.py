@@ -94,7 +94,7 @@ def main():
             if name in PLURALS:
                 continue
             if name == 'app_name':
-                val = 'Birds'
+                val = '翠語' if code == 'zh-Hant' else 'Alcedo'
             elif name in HAND:
                 val = HAND[name][code]
             else:
