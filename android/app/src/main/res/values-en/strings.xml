@@ -78,7 +78,7 @@
     <string name="quiz_perfect">Perfect — what an ear!</string>
     <string name="quiz_encourage">Keep listening — you will get it next time.</string>
     <string name="quiz_again">Play again</string>
-    <string name="quiz_load_error">Couldn't load the quiz</string>
+    <string name="quiz_load_error">Couldn\'t load the quiz</string>
     <string name="profile_stat_favorites">Favorites</string>
     <string name="profile_stat_listened">Species heard</string>
     <string name="profile_favorites">My favorites</string>
@@ -91,7 +91,7 @@
     <string name="profile_feedback_hint">Tell us what you think or what went wrong</string>
     <string name="profile_send">Send</string>
     <string name="profile_sent">Sent — thank you!</string>
-    <string name="profile_send_failed">Couldn't send — please try again later</string>
+    <string name="profile_send_failed">Couldn\'t send — please try again later</string>
     <string name="cancel">Cancel</string>
     <string name="meta_type">Type</string>
     <string name="meta_recordist">Recordist</string>
