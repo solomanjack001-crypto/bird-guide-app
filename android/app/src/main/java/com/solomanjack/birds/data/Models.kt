@@ -37,10 +37,17 @@ data class SpeciesSummary(
     val familyEn: String,
     val familyZh: String?,
     val xcCount: Int,
+    /** Number of picks carried in the datapack for this species. */
+    val callCount: Int = 0,
+    val iucn: String? = null,
     val stickerUrl: String?,
     /** Name in the UI language from the pack names table, if any. */
     val nameLocal: String? = null,
 ) {
+    /** iOS displayCallCount: the XC total when known, else pack picks. */
+    val displayCallCount: Int get() = if (xcCount > 0) xcCount else callCount
+
+    val hasCalls: Boolean get() = callCount > 0
     /** Display name with the same fallback rules as iOS. */
     val displayName: String
         get() = when {
@@ -86,6 +93,7 @@ data class BirdCall(
     val mirrorUrl: String?,
     val sonoUrl: String?,
     val pageUrl: String?,
+    val isFeatured: Boolean = false,
 ) {
     /**
      * The single place playback URLs are resolved (mirrors iOS
@@ -112,6 +120,14 @@ object PlayUrls {
     fun resolve(mirrorUrl: String?, fileUrl: String?): String? =
         mirrorUrl?.takeIf { it.isNotBlank() } ?: fileUrl?.takeIf { it.isNotBlank() }
 }
+
+/** Chinese field-ID notes (shown only in Chinese UI, as on iOS). */
+data class NotesZh(
+    val impression: String?,
+    val marks: List<String>,
+    val sexAge: String?,
+    val funFact: String?,
+)
 
 data class OrderInfo(val en: String, val zh: String?, val speciesCount: Int) {
     val display: String get() = if (AppLanguage.isChinese) (zh ?: en) else en

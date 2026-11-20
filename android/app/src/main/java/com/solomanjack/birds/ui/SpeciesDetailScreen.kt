@@ -1,6 +1,9 @@
 package com.solomanjack.birds.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,14 +15,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,21 +32,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import com.solomanjack.birds.BirdsApp
 import com.solomanjack.birds.R
 import com.solomanjack.birds.data.AppLanguage
 import com.solomanjack.birds.data.BirdCall
 import com.solomanjack.birds.data.BirdsApi
+import com.solomanjack.birds.data.FavoritesStore
+import com.solomanjack.birds.data.NotesZh
 import com.solomanjack.birds.data.SpeciesDetail
 import com.solomanjack.birds.theme.BirdsColors
 import kotlinx.coroutines.Dispatchers
@@ -53,114 +59,228 @@ import kotlinx.coroutines.withContext
 fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
     val repo = remember { app.repository() }
     val player = app.audioPlayer
-
+    val context = LocalContext.current
+    val favorites = remember { FavoritesStore(context) }
     val scope = rememberCoroutineScope()
+    val dark = isSystemInDarkTheme()
+
     var detail by remember { mutableStateOf<SpeciesDetail?>(null) }
+    var notes by remember { mutableStateOf<NotesZh?>(null) }
     var picks by remember { mutableStateOf<List<BirdCall>>(emptyList()) }
     var allCalls by remember { mutableStateOf<List<BirdCall>?>(null) }
     var loadingAll by remember { mutableStateOf(false) }
+    var isFav by remember { mutableStateOf(false) }
 
     LaunchedEffect(speciesId) {
+        isFav = favorites.contains(speciesId)
         withContext(Dispatchers.IO) {
             detail = repo.detail(speciesId)
             picks = repo.calls(speciesId)
+            notes = if (AppLanguage.isChinese) repo.notesZh(speciesId) else null
         }
     }
 
-    val d = detail
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        // Top bar: 40dp glass circles (iOS: back 16pt semibold, heart 17pt).
         item {
-            Row {
-                IconButton(
-                    onClick = onBack,
-                    modifier = Modifier
-                        .size(38.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFFF4F8F5)),
-                ) {
-                    Icon(Icons.Filled.ArrowBack, contentDescription = null, tint = BirdsColors.Ink)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                GlassCircleButton(onClick = onBack) {
+                    Icon(
+                        Icons.Filled.ArrowBack, contentDescription = null,
+                        tint = BirdsColors.ink(dark), modifier = Modifier.size(20.dp),
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                GlassCircleButton(onClick = { isFav = favorites.toggle(speciesId) }) {
+                    Icon(
+                        if (isFav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                        contentDescription = null,
+                        tint = if (isFav) BirdsColors.Heart else BirdsColors.inkSub(dark),
+                        modifier = Modifier.size(20.dp),
+                    )
                 }
             }
         }
 
+        val d = detail
         if (d == null) {
-            item { Text("…", color = BirdsColors.Sub) }
+            item { Text("…", color = BirdsColors.inkSub(dark)) }
             return@LazyColumn
         }
-
         val sp = d.summary
+
+        // Hero card (radius 30): gallery + centered header block.
         item {
-            GlassCard(corner = 26) {
-                Column(Modifier.padding(bottom = 16.dp)) {
-                    AsyncImage(
-                        model = sp.stickerUrl,
-                        contentDescription = null,
+            GlassCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp),
+                radius = 30,
+            ) {
+                Column(Modifier.fillMaxWidth()) {
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(225.dp)
-                            .background(Color(0xFFF4F8F5)),
-                        contentScale = ContentScale.Fit,
-                    )
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 18.dp),
-                        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                            .padding(vertical = 18.dp),
+                        contentAlignment = Alignment.Center,
                     ) {
-                        Text(sp.displayName, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = BirdsColors.Ink)
-                        Text(sp.scientificName, fontSize = 15.sp, fontStyle = FontStyle.Italic, color = BirdsColors.Sub)
-                        Spacer(Modifier.height(6.dp))
+                        CutoutImage(sp.stickerUrl, height = 190)
+                    }
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
                         Text(
-                            "${sp.orderDisplay} · ${sp.familyDisplay}",
-                            fontSize = 12.5.sp, color = BirdsColors.PrimaryDeep, fontWeight = FontWeight.SemiBold,
+                            sp.displayName,
+                            fontSize = 26.sp, fontWeight = FontWeight.Bold,
+                            color = BirdsColors.ink(dark),
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
-                        Spacer(Modifier.height(4.dp))
-                        Text(stringResource(R.string.sticker_credit), fontSize = 10.5.sp, color = BirdsColors.Sub)
+                        Text(
+                            sp.scientificName,
+                            fontSize = 12.5.sp, fontStyle = FontStyle.Italic,
+                            color = BirdsColors.inkSub(dark),
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+                        Row(
+                            modifier = Modifier.padding(top = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            d.iucn?.let { TintPill(iucnLabelText(it), BirdsColors.iucn(it)) }
+                            TintPill("${sp.orderDisplay} · ${sp.familyDisplay}", BirdsColors.mossDeep(dark))
+                            d.chinaProtection?.let {
+                                TintPill(protectionLabel(it), BirdsColors.mossDeep(dark))
+                            }
+                        }
+                        Text(
+                            stringResource(R.string.sticker_credit),
+                            fontSize = 10.sp,
+                            color = BirdsColors.inkSub(dark).copy(alpha = 0.75f),
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(top = 10.dp),
+                        )
                     }
                 }
             }
         }
 
-        // AVONET 4-grid, same as iOS.
+        // AVONET trait row: one glass card, four cells (iOS avonetGrid).
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TraitCard(Modifier.weight(1f), formatMass(d.massG), stringResource(R.string.weight))
-                    TraitCard(Modifier.weight(1f), d.wingMm?.let { "${it.toInt()} mm" } ?: "—", stringResource(R.string.wing_length))
+            GlassCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp),
+                radius = 20,
+            ) {
+                val cells = listOf(
+                    formatMass(d.massG) to stringResource(R.string.weight),
+                    (d.wingMm?.let { "%.0f mm".format(it) } ?: "—") to stringResource(R.string.wing_length),
+                    habitatLabel(d.habitat) to stringResource(R.string.habitat),
+                    migrationLabel(d.migration) to stringResource(R.string.migration),
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    cells.forEachIndexed { i, (value, label) ->
+                        if (i > 0) {
+                            Box(
+                                Modifier
+                                    .width(1.dp)
+                                    .height(26.dp)
+                                    .background(BirdsColors.hairline(dark))
+                            )
+                        }
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(horizontal = 10.dp, vertical = 11.dp),
+                        ) {
+                            Text(
+                                value,
+                                fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                                color = BirdsColors.ink(dark),
+                                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                label,
+                                fontSize = 10.5.sp, color = BirdsColors.inkSub(dark),
+                                modifier = Modifier.padding(top = 2.dp),
+                            )
+                        }
+                    }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TraitCard(Modifier.weight(1f), d.habitat ?: "—", stringResource(R.string.habitat))
-                    TraitCard(Modifier.weight(1f), migrationLabel(d.migration), stringResource(R.string.migration))
+            }
+        }
+
+        // Field-ID notes, Chinese UI only (as on iOS).
+        val n = notes
+        if (AppLanguage.isChinese && d.hasNotesZh && n != null) {
+            item {
+                SectionTitle(stringResource(R.string.notes_title), Modifier.padding(top = 12.dp))
+            }
+            item {
+                GlassCard(Modifier.fillMaxWidth(), radius = 20) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        n.impression?.takeIf { it.isNotBlank() }?.let {
+                            Text(it, fontSize = 13.5.sp, color = BirdsColors.ink(dark), lineHeight = 20.sp)
+                        }
+                        n.marks.forEach { mark ->
+                            Text("· $mark", fontSize = 12.5.sp, color = BirdsColors.inkSub(dark), lineHeight = 18.sp)
+                        }
+                        n.sexAge?.takeIf { it.isNotBlank() }?.let {
+                            Text(it, fontSize = 12.5.sp, color = BirdsColors.inkSub(dark), lineHeight = 18.sp)
+                        }
+                        n.funFact?.takeIf { it.isNotBlank() }?.let {
+                            Text(it, fontSize = 12.5.sp, color = BirdsColors.inkSub(dark), lineHeight = 18.sp)
+                        }
+                    }
                 }
             }
         }
 
         d.rangeDisplay?.takeIf { it.isNotBlank() }?.let { range ->
             item {
-                GlassCard {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(stringResource(R.string.range_title), fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = BirdsColors.Ink)
-                        Spacer(Modifier.height(6.dp))
-                        Text(range, fontSize = 13.5.sp, color = BirdsColors.Sub, lineHeight = 20.sp)
-                    }
+                SectionTitle(stringResource(R.string.range_title), Modifier.padding(top = 12.dp))
+            }
+            item {
+                GlassCard(Modifier.fillMaxWidth(), radius = 20) {
+                    Text(
+                        range,
+                        fontSize = 13.5.sp, color = BirdsColors.inkSub(dark), lineHeight = 20.sp,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                    )
                 }
             }
         }
 
         item {
-            Row {
+            Row(
+                modifier = Modifier.padding(top = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SectionTitle(stringResource(R.string.recordings), Modifier.weight(1f))
                 Text(
-                    stringResource(R.string.recordings),
-                    fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = BirdsColors.Ink,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    stringResource(R.string.recordings_count, sp.xcCount),
-                    fontSize = 12.5.sp, color = BirdsColors.Sub,
+                    stringResource(R.string.recordings_count, sp.displayCallCount),
+                    fontSize = 12.sp, color = BirdsColors.inkSub(dark),
                 )
             }
         }
@@ -172,49 +292,115 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
 
         if (allCalls == null && sp.xcCount > picks.size) {
             item {
-                Button(
-                    onClick = {
-                        loadingAll = true
-                        // fire and forget; state updates when loaded
-                        scope.launch {
-                            val merged = withContext(Dispatchers.IO) {
-                                val remote = try { BirdsApi.remoteCalls(speciesId) } catch (e: Exception) { emptyList() }
-                                val packXc = picks.mapNotNull { it.pageUrl?.trimEnd('/')?.substringAfterLast('/') }.toSet()
-                                val extra = remote.filter { rc ->
-                                    val xc = rc.pageUrl?.trimEnd('/')?.substringAfterLast('/')
-                                    xc == null || xc !in packXc
+                GlassCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(enabled = !loadingAll) {
+                            loadingAll = true
+                            scope.launch {
+                                val merged = withContext(Dispatchers.IO) {
+                                    val remote = try {
+                                        BirdsApi.remoteCalls(speciesId)
+                                    } catch (e: Exception) {
+                                        emptyList()
+                                    }
+                                    val packXc = picks.mapNotNull {
+                                        it.pageUrl?.trimEnd('/')?.substringAfterLast('/')
+                                    }.toSet()
+                                    val extra = remote.filter { rc ->
+                                        val xc = rc.pageUrl?.trimEnd('/')?.substringAfterLast('/')
+                                        xc == null || xc !in packXc
+                                    }
+                                    (picks + extra).take(200)
                                 }
-                                (picks + extra).take(200)
+                                allCalls = merged
+                                loadingAll = false
                             }
-                            allCalls = merged
-                            loadingAll = false
-                        }
-                    },
-                    enabled = !loadingAll,
-                    modifier = Modifier.fillMaxWidth(),
+                        },
+                    radius = 22,
                 ) {
-                    Text(if (loadingAll) "…" else stringResource(R.string.all_recordings))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(44.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            if (loadingAll) "…" else stringResource(R.string.all_recordings),
+                            fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                            color = BirdsColors.mossDeep(dark),
+                        )
+                    }
+                }
+            }
+        }
+
+        // License card (iOS detail page has a dedicated one).
+        item {
+            SectionTitle(stringResource(R.string.license_title), Modifier.padding(top = 12.dp))
+        }
+        item {
+            GlassCard(Modifier.fillMaxWidth(), radius = 20) {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    Text(
+                        stringResource(R.string.sticker_credit),
+                        fontSize = 12.sp, color = BirdsColors.inkSub(dark), lineHeight = 17.sp,
+                    )
+                    Text(
+                        stringResource(R.string.license_calls),
+                        fontSize = 12.sp, color = BirdsColors.inkSub(dark), lineHeight = 17.sp,
+                    )
                 }
             }
         }
     }
 }
 
+/** 40dp glass circle button (detail top bar). */
 @Composable
-private fun TraitCard(modifier: Modifier, value: String, label: String) {
-    GlassCard(modifier = modifier, corner = 16) {
-        Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
-            Text(value, fontSize = 16.5.sp, fontWeight = FontWeight.ExtraBold, color = BirdsColors.Ink, maxLines = 1)
-            Text(label, fontSize = 12.sp, color = BirdsColors.Sub)
-        }
-    }
+private fun GlassCircleButton(onClick: () -> Unit, content: @Composable () -> Unit) {
+    val dark = isSystemInDarkTheme()
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .background(BirdsColors.glassFill(dark), CircleShape)
+            .border(1.5.dp, BirdsColors.glassBorder(dark), CircleShape)
+            .clip(CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { content() }
 }
 
 private fun formatMass(massG: Double?): String = when {
     massG == null -> "—"
     massG >= 1000 -> "%.1f kg".format(massG / 1000)
-    massG >= 100 -> "${massG.toInt()} g"
-    else -> "%.1f g".format(massG)
+    else -> "%.0f g".format(massG)
+}
+
+/** AVONET habitat -> localized label (subset; full table with i18n M3). */
+private fun habitatLabel(raw: String?): String {
+    if (raw.isNullOrBlank()) return "—"
+    if (!AppLanguage.isChinese) return raw
+    return when (raw) {
+        "Forest" -> "森林"
+        "Woodland" -> "林地"
+        "Wetland" -> "湿地"
+        "Grassland" -> "草原"
+        "Shrubland" -> "灌丛"
+        "Marine" -> "海洋"
+        "Coastal" -> "海岸"
+        "Riverine" -> "河流"
+        "Rock" -> "岩石"
+        "Human Modified" -> "人类活动区"
+        "Desert" -> "荒漠"
+        "Tundra" -> "苔原"
+        else -> raw
+    }
 }
 
 private fun migrationLabel(raw: String?): String {
@@ -225,5 +411,15 @@ private fun migrationLabel(raw: String?): String {
         "migratory" -> if (zh) "迁徙" else "Migratory"
         "partial" -> if (zh) "部分迁徙" else "Partial migrant"
         else -> raw
+    }
+}
+
+/** China protection class, rendered as a proper label (iOS protectionLabel). */
+private fun protectionLabel(cp: String): String {
+    val zh = AppLanguage.isChinese
+    return when (cp) {
+        "Class I" -> if (zh) "国家一级保护" else "China Class I Protected"
+        "Class II" -> if (zh) "国家二级保护" else "China Class II Protected"
+        else -> cp
     }
 }

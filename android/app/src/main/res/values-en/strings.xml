@@ -12,11 +12,23 @@
     <string name="retry">Retry</string>
 
     <string name="greet_morning">Good morning, birder</string>
+    <string name="greet_noon">Good day, birder</string>
     <string name="greet_afternoon">Good afternoon, birder</string>
     <string name="greet_evening">Good evening, birder</string>
     <string name="sound_of_the_day">Sound of the Day</string>
     <string name="popular_sounds">Popular Bird Sounds</string>
     <string name="recordings_count">%1$d recordings</string>
+    <string name="no_recordings">No recordings</string>
+    <string name="search_pill">Search names / scientific names</string>
+    <string name="explore_by_habitat">Explore by Habitat</string>
+    <string name="habitat_waterside">Waterside</string>
+    <string name="habitat_forest">Woodland</string>
+    <string name="habitat_urban">City Parks</string>
+    <string name="habitat_mountain">Mountains</string>
+    <string name="habitat_wetland">Wetlands</string>
+    <string name="notes_title">Field Notes</string>
+    <string name="license_title">Licenses</string>
+    <string name="license_calls">Recordings © their recordists, via xeno-canto (CC licenses)</string>
 
     <string name="search_hint">Search names / scientific names</string>
     <string name="weight">Weight</string>

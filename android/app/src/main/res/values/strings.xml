@@ -14,11 +14,23 @@
     <string name="retry">重试</string>
 
     <string name="greet_morning">早上好，观鸟人</string>
+    <string name="greet_noon">中午好，观鸟人</string>
     <string name="greet_afternoon">下午好，观鸟人</string>
     <string name="greet_evening">晚上好，观鸟人</string>
     <string name="sound_of_the_day">今日之声</string>
     <string name="popular_sounds">热门鸟鸣</string>
     <string name="recordings_count">%1$d 条录音</string>
+    <string name="no_recordings">暂无录音</string>
+    <string name="search_pill">搜索鸟名 / 学名 / 科目</string>
+    <string name="explore_by_habitat">按生境探索</string>
+    <string name="habitat_waterside">水边</string>
+    <string name="habitat_forest">林间</string>
+    <string name="habitat_urban">城市公园</string>
+    <string name="habitat_mountain">山地</string>
+    <string name="habitat_wetland">湿地</string>
+    <string name="notes_title">辨识笔记</string>
+    <string name="license_title">许可信息</string>
+    <string name="license_calls">录音 © 各录音人，经 xeno-canto 分享（CC 许可）</string>
 
     <string name="search_hint">搜索中文名 / 学名</string>
     <string name="weight">体重</string>

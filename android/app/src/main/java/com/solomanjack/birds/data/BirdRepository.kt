@@ -45,6 +45,8 @@ class BirdRepository(private val db: SQLiteDatabase) {
             familyEn = c.str("family_en") ?: "",
             familyZh = c.str("family_zh"),
             xcCount = c.dbl("xc_count")?.toInt() ?: 0,
+            callCount = c.dbl("call_count")?.toInt() ?: 0,
+            iucn = c.str("iucn"),
             stickerUrl = c.str("cdn_url"),
             nameLocal = localizedNames[id],
         )
@@ -52,8 +54,12 @@ class BirdRepository(private val db: SQLiteDatabase) {
 
     private val summarySql = """
         SELECT s.id, s.name_zh, s.name_en, s.scientific_name, s.order_en, s.order_zh,
-               s.family_en, s.family_zh, s.xc_count, st.cdn_url
-        FROM species s LEFT JOIN stickers st ON st.species_id = s.id
+               s.family_en, s.family_zh, s.xc_count, st.cdn_url,
+               (SELECT COUNT(*) FROM calls cl WHERE cl.species_id = s.id) AS call_count,
+               cv.iucn AS iucn
+        FROM species s
+        LEFT JOIN stickers st ON st.species_id = s.id
+        LEFT JOIN conservation cv ON cv.species_id = s.id
     """.trimIndent()
 
     fun orders(): List<OrderInfo> {
@@ -170,6 +176,7 @@ class BirdRepository(private val db: SQLiteDatabase) {
                     mirrorUrl = c.str("mirror_url"),
                     sonoUrl = c.str("sono_url"),
                     pageUrl = c.str("page_url"),
+                    isFeatured = (c.dbl("is_featured") ?: 0.0) > 0.5,
                 )
             }
         }
@@ -178,4 +185,37 @@ class BirdRepository(private val db: SQLiteDatabase) {
 
     fun bestCall(speciesId: String): BirdCall? =
         calls(speciesId, 50).firstOrNull { it.playUrl != null }
+
+    fun notesZh(speciesId: String): NotesZh? {
+        db.rawQuery(
+            "SELECT impression, marks, sex_age, fun_fact FROM notes_zh WHERE species_id = ?",
+            arrayOf(speciesId)
+        ).use { c ->
+            if (!c.moveToFirst()) return null
+            val marksRaw = c.str("marks")
+            val marks = try {
+                val arr = org.json.JSONArray(marksRaw ?: "[]")
+                List(arr.length()) { arr.optString(it) }.filter { it.isNotBlank() }
+            } catch (e: Exception) {
+                emptyList()
+            }
+            return NotesZh(c.str("impression"), marks, c.str("sex_age"), c.str("fun_fact"))
+        }
+    }
+
+    /** Species in the given AVONET habitats, most-recorded first
+     *  (backs Discover's 按生境探索 chips, same query as iOS). */
+    fun speciesByHabitats(habitats: List<String>, limit: Int = 6): List<SpeciesSummary> {
+        if (habitats.isEmpty()) return emptyList()
+        val marks = habitats.joinToString(",") { "?" }
+        val out = ArrayList<SpeciesSummary>()
+        db.rawQuery(
+            """$summarySql
+               JOIN traits t ON t.species_id = s.id
+               WHERE t.habitat IN ($marks)
+               ORDER BY s.xc_count DESC LIMIT ?""",
+            arrayOf(*habitats.toTypedArray(), limit.toString())
+        ).use { c -> while (c.moveToNext()) out += summary(c) }
+        return out
+    }
 }

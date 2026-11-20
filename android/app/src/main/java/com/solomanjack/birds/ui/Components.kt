@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -18,24 +20,27 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PauseCircleFilled
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.PlayCircleOutline
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.solomanjack.birds.R
 import com.solomanjack.birds.audio.AudioPlayer
@@ -44,56 +49,241 @@ import com.solomanjack.birds.data.BirdCall
 import com.solomanjack.birds.data.SpeciesSummary
 import com.solomanjack.birds.theme.BirdsColors
 
-/** Glass card matching the iOS 晨雾青谷 design (white 68% + blur look). */
+/**
+ * Shared components, ported from iOS Components.swift / Theme.swift with
+ * the mock's exact metrics. If a number looks arbitrary, it comes from
+ * there — change both sides together.
+ */
+
+/** Glass card: fill white 68% (dark 8%), 1.5dp white rim, teal-tinted
+ *  soft shadow. iOS blurs the backdrop; the translucent fill over the
+ *  mint stage is the approximation there too. */
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
-    corner: Int = 20,
+    radius: Int = 20,
     content: @Composable () -> Unit,
 ) {
     val dark = isSystemInDarkTheme()
-    Surface(
-        modifier = modifier.border(
-            1.dp,
-            if (dark) Color(0x33FFFFFF) else BirdsColors.GlassBorder,
-            RoundedCornerShape(corner.dp)
-        ),
-        shape = RoundedCornerShape(corner.dp),
-        color = if (dark) BirdsColors.GlassDark else BirdsColors.Glass,
-        shadowElevation = 6.dp,
+    val shape = RoundedCornerShape(radius.dp)
+    Box(
+        modifier = modifier
+            .shadow(
+                elevation = 12.dp, shape = shape,
+                ambientColor = BirdsColors.GlassShadow,
+                spotColor = BirdsColors.GlassShadow,
+            )
+            .background(BirdsColors.glassFill(dark), shape)
+            .border(1.5.dp, BirdsColors.glassBorder(dark), shape)
+            .clip(shape),
     ) { content() }
 }
 
+/** Solid capsule badge (iOS Badge): 11pt medium, padding 8x4. */
 @Composable
-fun SpeciesRow(species: SpeciesSummary, onClick: () -> Unit) {
-    Row(
+fun Badge(text: String, fill: Color, foreground: Color = Color.White) {
+    Text(
+        text,
+        fontSize = 11.sp, fontWeight = FontWeight.Medium, color = foreground,
         modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .background(fill, RoundedCornerShape(50))
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+    )
+}
+
+/** Tinted pill used on the detail header: bold 11pt text on a 14% tint,
+ *  padding 12x4. */
+@Composable
+fun TintPill(text: String, color: Color) {
+    Text(
+        text,
+        fontSize = 11.sp, fontWeight = FontWeight.Bold, color = color,
+        modifier = Modifier
+            .background(color.copy(alpha = 0.14f), RoundedCornerShape(50))
+            .padding(horizontal = 12.dp, vertical = 4.dp),
+    )
+}
+
+/** Section header (iOS SectionTitle): 18 bold ink. */
+@Composable
+fun SectionTitle(text: String, modifier: Modifier = Modifier) {
+    val dark = isSystemInDarkTheme()
+    Text(
+        text, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+        color = BirdsColors.ink(dark), modifier = modifier,
+    )
+}
+
+/** Sticker in its white "pressed sticker" container (iOS StickerView):
+ *  corner radius = size x 0.28, hairline rim, image inset 8%. */
+@Composable
+fun StickerView(url: String?, size: Int = 56) {
+    val dark = isSystemInDarkTheme()
+    val shape = RoundedCornerShape((size * 0.28).dp)
+    Box(
+        modifier = Modifier
+            .size(size.dp)
+            .background(BirdsColors.stickerBack(dark), shape)
+            .border(1.dp, BirdsColors.hairline(dark), shape)
+            .clip(shape),
+        contentAlignment = Alignment.Center,
     ) {
-        AsyncImage(
-            model = species.stickerUrl,
-            contentDescription = null,
-            modifier = Modifier
-                .size(54.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFFF4F8F5)),
-            contentScale = ContentScale.Fit,
-        )
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(species.displayName, fontWeight = FontWeight.Bold, fontSize = 15.5.sp, color = BirdsColors.Ink)
-            Text(
-                species.scientificName,
-                fontStyle = FontStyle.Italic, fontSize = 12.5.sp, color = BirdsColors.Sub,
-            )
-            Text(
-                "${species.familyDisplay} · ${stringResource(R.string.recordings_count, species.xcCount)}",
-                fontSize = 11.5.sp, color = BirdsColors.Sub,
+        if (url != null) {
+            AsyncImage(
+                model = url,
+                contentDescription = null,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+                    .padding((size * 0.08).dp),
+                contentScale = ContentScale.Fit,
             )
         }
+    }
+}
+
+/** Raw sticker cutout, no container (iOS CutoutView). */
+@Composable
+fun CutoutImage(url: String?, height: Int, modifier: Modifier = Modifier) {
+    if (url != null) {
+        AsyncImage(
+            model = url,
+            contentDescription = null,
+            modifier = modifier.height(height.dp),
+            contentScale = ContentScale.Fit,
+        )
+    } else {
+        Box(modifier.height(height.dp))
+    }
+}
+
+/** Grid card for the taxonomy browser (iOS SpeciesGridCard). */
+@Composable
+fun SpeciesGridCard(species: SpeciesSummary, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val dark = isSystemInDarkTheme()
+    GlassCard(modifier = modifier.clickable(onClick = onClick), radius = 20) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            CutoutImage(species.stickerUrl, height = 78)
+            Text(
+                species.displayName,
+                fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                color = BirdsColors.ink(dark),
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            Text(
+                species.scientificName,
+                fontSize = 10.5.sp, fontStyle = FontStyle.Italic,
+                color = BirdsColors.inkSub(dark),
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 1.dp),
+            )
+            if (species.displayCallCount > 0) {
+                Text(
+                    stringResource(R.string.recordings_count, species.displayCallCount),
+                    fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                    color = BirdsColors.mossDeep(dark),
+                    modifier = Modifier
+                        .padding(top = 7.dp)
+                        .background(BirdsColors.mossTint(dark), RoundedCornerShape(50))
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                )
+            } else if (species.iucn != null) {
+                Box(Modifier.padding(top = 7.dp)) {
+                    Badge(iucnLabelText(species.iucn), BirdsColors.iucn(species.iucn))
+                }
+            }
+        }
+    }
+}
+
+/** List card with inline play (iOS SpeciesListRow). */
+@Composable
+fun SpeciesListRow(
+    species: SpeciesSummary,
+    isPlayingThis: Boolean,
+    onPlayBest: (() -> Unit)?,
+    onClick: () -> Unit,
+) {
+    val dark = isSystemInDarkTheme()
+    GlassCard(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick), radius = 16) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 72.dp)
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            StickerView(species.stickerUrl, size = 56)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    species.displayName,
+                    fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
+                    color = BirdsColors.ink(dark),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    species.scientificName,
+                    fontSize = 15.sp, fontStyle = FontStyle.Italic,
+                    color = BirdsColors.inkSub(dark),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    species.familyDisplay,
+                    fontSize = 12.sp, color = BirdsColors.inkSub(dark),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (species.iucn != null) {
+                Badge(iucnLabelText(species.iucn), BirdsColors.iucn(species.iucn))
+                Spacer(Modifier.width(8.dp))
+            }
+            if (species.hasCalls && onPlayBest != null) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clickable(onClick = onPlayBest),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        if (isPlayingThis) Icons.Filled.PauseCircleFilled else Icons.Filled.PlayCircleOutline,
+                        contentDescription = null,
+                        tint = BirdsColors.moss(dark),
+                        modifier = Modifier.size(30.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Selectable capsule chip (habitat / order pills): 12.5 semibold,
+ *  padding 16x8; selected = moss fill, else glass + moss hairline. */
+@Composable
+fun PillChip(text: String, selected: Boolean, onClick: () -> Unit) {
+    val dark = isSystemInDarkTheme()
+    val shape = RoundedCornerShape(50)
+    Box(
+        modifier = Modifier
+            .background(if (selected) BirdsColors.moss(dark) else BirdsColors.glassFill(dark), shape)
+            .then(
+                if (selected) Modifier
+                else Modifier.border(1.dp, BirdsColors.moss(dark).copy(alpha = 0.22f), shape)
+            )
+            .clip(shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Text(
+            text, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold,
+            color = if (selected) Color.White else BirdsColors.mossDeep(dark),
+        )
     }
 }
 
@@ -103,11 +293,29 @@ fun formatLength(sec: Double?): String {
     return "%d:%02d".format(s / 60, s % 60)
 }
 
+/** IUCN badge label: "LC 无危" / "LC Least Concern" (subset for M1;
+ *  the full table arrives with the 27-language generation). */
+fun iucnLabelText(code: String?): String {
+    val c = code?.uppercase() ?: return ""
+    val zh = AppLanguage.isChinese
+    val name = when (c) {
+        "LC" -> if (zh) "无危" else "Least Concern"
+        "NT" -> if (zh) "近危" else "Near Threatened"
+        "VU" -> if (zh) "易危" else "Vulnerable"
+        "EN" -> if (zh) "濒危" else "Endangered"
+        "CR" -> if (zh) "极危" else "Critically Endangered"
+        "EW" -> if (zh) "野外灭绝" else "Extinct in the Wild"
+        "EX" -> if (zh) "灭绝" else "Extinct"
+        else -> return c
+    }
+    return "$c $name"
+}
+
 /**
- * Recording row with in-place playback state — the same contract as iOS:
- * the play button toggles on the row, the active row highlights with a
- * progress line under its sonogram, failures show an error icon. There is
- * deliberately no bottom mini player.
+ * Recording row (iOS CallRow): 96x30 sonogram strip on the dark well,
+ * type + meta, 36dp circular play button. Playback state lives on the
+ * row: active row is tinted, its button fills moss, and an amber
+ * progress line runs under the sonogram. No bottom player bar.
  */
 @Composable
 fun CallRow(
@@ -121,26 +329,40 @@ fun CallRow(
     val loadFailed by player.loadFailed.collectAsState()
     val currentTime by player.currentTime.collectAsState()
     val duration by player.duration.collectAsState()
+    val dark = isSystemInDarkTheme()
 
     val url = call.playUrl
     val isActive = url != null && nowPlaying?.url == url
-    val dark = isSystemInDarkTheme()
+    val shape = RoundedCornerShape(18.dp)
 
-    GlassCard(
-        modifier = Modifier.fillMaxWidth(),
-        corner = 14,
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .shadow(
+                elevation = 12.dp, shape = shape,
+                ambientColor = BirdsColors.GlassShadow,
+                spotColor = BirdsColors.GlassShadow,
+            )
+            .background(
+                if (isActive) BirdsColors.mossTint(dark).copy(alpha = 0.55f)
+                else BirdsColors.glassFill(dark),
+                shape,
+            )
+            .border(1.5.dp, BirdsColors.glassBorder(dark), shape)
+            .clip(shape)
+            .clickable(enabled = url != null) { onPlay(call) },
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(enabled = url != null) { onPlay(call) }
-                .padding(10.dp),
+                .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // Sonogram strip 96x30 with the amber progress line.
             Box(
                 modifier = Modifier
                     .width(96.dp)
-                    .height(34.dp)
+                    .height(30.dp)
                     .clip(RoundedCornerShape(6.dp))
                     .background(BirdsColors.PlayerWell),
             ) {
@@ -148,66 +370,80 @@ fun CallRow(
                     AsyncImage(
                         model = it,
                         contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().height(34.dp),
+                        modifier = Modifier.fillMaxWidth().height(30.dp),
                         contentScale = ContentScale.Crop,
                     )
                 }
                 if (isActive && duration > 0) {
-                    LinearProgressIndicator(
-                        progress = { (currentTime / duration).toFloat().coerceIn(0f, 1f) },
+                    Box(
                         modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .fillMaxWidth()
-                            .height(2.5.dp),
-                        color = BirdsColors.Amber,
-                        trackColor = Color.Transparent,
+                            .align(Alignment.BottomStart)
+                            .fillMaxWidth((currentTime / duration).toFloat().coerceIn(0f, 1f))
+                            .height(2.5.dp)
+                            .background(BirdsColors.ochre(dark)),
                     )
                 }
             }
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(
-                    call.callType?.takeIf { it.isNotBlank() } ?: if (AppLanguage.isChinese) "叫声" else "Call",
-                    fontWeight = FontWeight.Bold, fontSize = 13.5.sp,
-                    color = if (dark) BirdsColors.InkDark else BirdsColors.Ink,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        call.callType?.takeIf { it.isNotBlank() }
+                            ?: if (AppLanguage.isChinese) "叫声" else "Call",
+                        fontWeight = FontWeight.Bold, fontSize = 13.sp,
+                        color = BirdsColors.ink(dark),
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                    if (call.isFeatured) {
+                        Spacer(Modifier.width(6.dp))
+                        Badge(
+                            if (AppLanguage.isChinese) "精选" else "Featured",
+                            BirdsColors.ochre(dark),
+                        )
+                    }
+                }
                 Text(
                     listOfNotNull(
-                        call.quality?.let { if (AppLanguage.isChinese) "质量 $it" else "Grade $it" },
+                        call.quality?.let { if (AppLanguage.isChinese) "$it 级" else "Grade $it" },
                         formatLength(call.lengthSec),
                         call.country,
+                        if (call.source == "inaturalist") "iNaturalist" else null,
                     ).joinToString(" · "),
-                    fontSize = 12.sp, color = BirdsColors.Sub,
+                    fontSize = 11.sp, color = BirdsColors.inkSub(dark),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                if (!call.isMirrored && url != null) {
-                    Text(if (AppLanguage.isChinese) "未镜像" else "Not mirrored", fontSize = 10.5.sp, color = BirdsColors.Amber)
-                }
             }
+            Spacer(Modifier.width(4.dp))
+            // 36dp circular play button.
             Box(
                 modifier = Modifier
-                    .size(38.dp)
+                    .size(36.dp)
+                    .alpha(if (url == null) 0.35f else 1f)
+                    .background(
+                        if (isActive) BirdsColors.moss(dark) else BirdsColors.card(dark),
+                        CircleShape,
+                    )
+                    .then(
+                        if (isActive) Modifier
+                        else Modifier.border(1.5.dp, BirdsColors.moss(dark), CircleShape)
+                    )
                     .clip(CircleShape)
-                    .border(1.5.dp, if (isActive) BirdsColors.Primary else BirdsColors.Sub, CircleShape)
                     .clickable(enabled = url != null) { onPlay(call) },
                 contentAlignment = Alignment.Center,
             ) {
+                val tint = if (isActive) Color.White else BirdsColors.moss(dark)
                 when {
-                    url == null -> Icon(
-                        Icons.Filled.ErrorOutline, contentDescription = null,
-                        tint = BirdsColors.Sub, modifier = Modifier.size(19.dp),
-                    )
                     isActive && loadFailed -> Icon(
-                        Icons.Filled.ErrorOutline, contentDescription = "加载失败",
-                        tint = BirdsColors.Favorite, modifier = Modifier.size(19.dp),
+                        Icons.Filled.ErrorOutline, contentDescription = null,
+                        tint = tint, modifier = Modifier.size(18.dp),
                     )
                     isActive && isPlaying -> Icon(
-                        Icons.Filled.Pause, contentDescription = "暂停",
-                        tint = BirdsColors.Primary, modifier = Modifier.size(20.dp),
+                        Icons.Filled.Pause, contentDescription = null,
+                        tint = tint, modifier = Modifier.size(18.dp),
                     )
                     else -> Icon(
-                        Icons.Filled.PlayArrow, contentDescription = "播放",
-                        tint = if (isActive) BirdsColors.Primary else BirdsColors.Sub,
-                        modifier = Modifier.size(20.dp),
+                        Icons.Filled.PlayArrow, contentDescription = null,
+                        tint = tint, modifier = Modifier.size(18.dp),
                     )
                 }
             }

@@ -19,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,27 +76,27 @@ private fun PackGateScreen(phase: DataPackManager.Phase, onRetry: () -> Unit) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             when (phase) {
                 is DataPackManager.Phase.Downloading -> {
-                    Text(stringResource(R.string.pack_downloading), color = BirdsColors.Sub)
+                    Text(stringResource(R.string.pack_downloading), color = BirdsColors.inkSub(dark))
                     Spacer(Modifier.height(16.dp))
                     LinearProgressIndicator(
                         progress = { phase.fraction },
                         modifier = Modifier.padding(horizontal = 48.dp),
-                        color = BirdsColors.Primary,
+                        color = BirdsColors.moss(dark),
                     )
                 }
                 is DataPackManager.Phase.Failed -> {
                     Text(
                         stringResource(R.string.pack_failed, phase.message),
-                        color = BirdsColors.Favorite,
+                        color = BirdsColors.Danger,
                         modifier = Modifier.padding(horizontal = 32.dp),
                     )
                     Spacer(Modifier.height(16.dp))
                     Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
                 }
                 else -> {
-                    CircularProgressIndicator(color = BirdsColors.Primary)
+                    CircularProgressIndicator(color = BirdsColors.moss(dark))
                     Spacer(Modifier.height(16.dp))
-                    Text(stringResource(R.string.pack_preparing), color = BirdsColors.Sub)
+                    Text(stringResource(R.string.pack_preparing), color = BirdsColors.inkSub(dark))
                 }
             }
         }
@@ -120,7 +121,7 @@ fun MainScaffold(app: BirdsApp) {
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
+            NavigationBar(containerColor = BirdsColors.card(dark)) {
                 Tabs.forEach { tab ->
                     NavigationBarItem(
                         selected = currentRoute == tab.route,
@@ -133,6 +134,13 @@ fun MainScaffold(app: BirdsApp) {
                         },
                         icon = { Icon(tab.icon, contentDescription = null) },
                         label = { Text(stringResource(tab.labelRes), fontSize = 11.sp) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = BirdsColors.mossDeep(dark),
+                            selectedTextColor = BirdsColors.ink(dark),
+                            indicatorColor = BirdsColors.mossTint(dark),
+                            unselectedIconColor = BirdsColors.inkSub(dark),
+                            unselectedTextColor = BirdsColors.inkSub(dark),
+                        ),
                     )
                 }
             }
@@ -146,7 +154,17 @@ fun MainScaffold(app: BirdsApp) {
         ) {
             NavHost(navController = navController, startDestination = "discover") {
                 composable("discover") {
-                    DiscoverScreen(app) { id -> navController.navigate("species/$id") }
+                    DiscoverScreen(
+                        app,
+                        onOpenSpecies = { id -> navController.navigate("species/$id") },
+                        onGoGuide = {
+                            navController.navigate("guide") {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                    )
                 }
                 composable("guide") {
                     GuideScreen(app) { id -> navController.navigate("species/$id") }
@@ -164,13 +182,14 @@ fun MainScaffold(app: BirdsApp) {
 
 @Composable
 private fun PlaceholderTab(icon: ImageVector) {
+    val dark = androidx.compose.foundation.isSystemInDarkTheme()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(44.dp), tint = BirdsColors.Sub)
+            Icon(icon, contentDescription = null, modifier = Modifier.size(44.dp), tint = BirdsColors.inkSub(dark))
             Spacer(Modifier.height(10.dp))
             Text(
                 stringResource(R.string.coming_soon),
-                color = BirdsColors.Sub, fontSize = 14.sp, fontWeight = FontWeight.Medium,
+                color = BirdsColors.inkSub(dark), fontSize = 14.sp, fontWeight = FontWeight.Medium,
             )
         }
     }
