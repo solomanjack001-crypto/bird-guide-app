@@ -1,9 +1,17 @@
 import zlib
+import CryptoKit
 import Foundation
 
 /// Downloads, unpacks and opens the versioned datapack (birds.sqlite).
 /// The pack lives in Application Support; its version is tracked against
 /// the backend manifest so a new Release reaches the app without an update.
+///
+/// First launch installs the BUNDLED seed pack (birds.sqlite.gz +
+/// bundled-pack.json in the app bundle, staged by
+/// scripts/fetch-bundled-pack.sh) so new users never wait on a download
+/// （泉 2026-11-20: 全量集成 + 后台热更新）. The download path remains as
+/// the fallback when the seed is missing or fails verification, and the
+/// background manifest refresh keeps the data current afterwards.
 @MainActor
 final class DataPackManager: ObservableObject {
     enum Phase: Equatable {
@@ -38,7 +46,63 @@ final class DataPackManager: ObservableObject {
             Task { await self.refreshIfNewer(installed: installed!) }
             return
         }
+        // First launch: prefer the bundled seed (no network, no wait).
+        if await installBundledSeed() { return }
         await downloadAndInstall()
+    }
+
+    /// Installs the seed pack shipped inside the app bundle. The seed is
+    /// verified against the SHA-256 of the inflated sqlite recorded in
+    /// bundled-pack.json (written by the fetch script from the server
+    /// manifest). Any problem — missing files, bad hash, invalid db —
+    /// returns false and the caller falls back to downloading.
+    private func installBundledSeed() async -> Bool {
+        guard let gzURL = Bundle.main.url(forResource: "birds.sqlite", withExtension: "gz"),
+              let metaURL = Bundle.main.url(forResource: "bundled-pack", withExtension: "json"),
+              let metaData = try? Data(contentsOf: metaURL),
+              let meta = try? JSONSerialization.jsonObject(with: metaData) as? [String: Any],
+              let version = meta["version"] as? String,
+              let expectedSha = meta["sqlite_sha256"] as? String else {
+            return false
+        }
+        phase = .unpacking
+        do {
+            let staging = packURL.appendingPathExtension("new")
+            try? FileManager.default.removeItem(at: staging)
+            try Self.gunzip(source: gzURL, destination: staging)
+            guard Self.sha256Hex(of: staging) == expectedSha.lowercased() else {
+                try? FileManager.default.removeItem(at: staging)
+                return false
+            }
+            try? FileManager.default.removeItem(at: packURL)
+            try FileManager.default.moveItem(at: staging, to: packURL)
+            guard let db = BirdDatabase(path: packURL.path) else {
+                try? FileManager.default.removeItem(at: packURL)
+                return false
+            }
+            UserDefaults.standard.set(version, forKey: versionKey)
+            database = db
+            packVersion = version
+            phase = .ready
+            // Same background refresh as the installed-pack path.
+            Task { await self.refreshIfNewer(installed: version) }
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    /// Streaming SHA-256 of a file, lowercase hex (CryptoKit).
+    static func sha256Hex(of file: URL) -> String? {
+        guard let handle = try? FileHandle(forReadingFrom: file) else { return nil }
+        defer { try? handle.close() }
+        var hasher = SHA256()
+        while true {
+            let chunk = handle.readData(ofLength: 1 << 20)
+            if chunk.isEmpty { break }
+            hasher.update(data: chunk)
+        }
+        return hasher.finalize().map { String(format: "%02x", $0) }.joined()
     }
 
     private func refreshIfNewer(installed: String) async {

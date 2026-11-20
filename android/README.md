@@ -20,8 +20,13 @@ prefers our own server's mirrors.
 2. Let Gradle sync (AGP 8.8.0, Gradle 8.11.1, Kotlin 2.1.0,
    Compose BOM 2025.11.00; repositories include Aliyun mirrors first —
    direct access to dl.google.com is flaky from China).
-3. Run on a device/emulator (API 29+). First launch downloads the
-   ~21 MB datapack from tangoai.club and verifies its SHA-256.
+3. Run on a device/emulator (API 29+). The datapack ships bundled in
+   the app (assets/birds.sqlite.gz, staged automatically on first build
+   by scripts/fetch-bundled-pack.sh): first launch inflates it locally
+   and verifies its SHA-256 — no download wait. Newer packs are fetched
+   in the background afterwards and swap in on the next launch. If the
+   seed is absent, the app falls back to the classic first-launch
+   download from tangoai.club.
 
 ## Upgrade path back to Android 17
 

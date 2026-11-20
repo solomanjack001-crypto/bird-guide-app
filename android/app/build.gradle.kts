@@ -1,8 +1,23 @@
+import org.gradle.api.tasks.Exec
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// The bundled datapack seed (src/main/assets/birds.sqlite.gz, ~22 MB)
+// is gitignored and fetched from our own server on the first build via
+// the repo script. The app falls back to the classic first-launch
+// download when the seed is absent, so this never blocks a build
+// offline — it just skips staging.
+val fetchBundledPack by tasks.registering(Exec::class) {
+    onlyIf { !file("src/main/assets/birds.sqlite.gz").exists() }
+    workingDir = rootProject.projectDir.parentFile
+    commandLine("bash", "scripts/fetch-bundled-pack.sh", "android")
+    isIgnoreExitValue = true
+}
+tasks.named("preBuild") { dependsOn(fetchBundledPack) }
 
 android {
     namespace = "com.solomanjack.birds"

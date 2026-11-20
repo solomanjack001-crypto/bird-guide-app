@@ -7,7 +7,7 @@ SwiftUI 原生 App，显示名 **Birds**，Bundle ID `com.solomanjack.birds`，�
 1. 需要 **Xcode 16 或更新版本**（工程用了 Xcode 16 的文件夹同步格式，`Birds/Birds/` 里新建的 Swift 文件会自动进工程，不用手动加引用）。
 2. 双击 `Birds.xcodeproj` 打开，选一台 iOS 17+ 模拟器或真机，点 Run。
 3. 签名：工程是自动签名。真机运行要在 Xcode 里登录你自己的 Apple ID（免费 Personal Team 即可），并在本机信任开发者证书。
-4. 首次启动会联网从后端拉数据包清单并下载 birds.sqlite.gz（约 19MB），解压后离线可用；之后每次启动会静默检查新版数据包。
+4. 数据包已全量集成进 App（泉 2026-11-20 拍板）：首次启动直接解压内置的 birds.sqlite.gz（约 22MB），零等待、离线可用；之后每次启动会静默检查新版数据包并在后台热更新。内置包文件不进 git，克隆后先跑一次 `scripts/fetch-bundled-pack.sh ios` 拉取（缺失时 App 自动回退到首启联网下载，不会卡住）。
 
 ## 架构
 

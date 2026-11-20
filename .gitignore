@@ -57,3 +57,9 @@ android/app/build/
 android/local.properties
 android/.idea/
 *.iml
+
+# Bundled datapack seed (staged by scripts/fetch-bundled-pack.sh)
+Birds/Birds/birds.sqlite.gz
+Birds/Birds/bundled-pack.json
+android/app/src/main/assets/birds.sqlite.gz
+android/app/src/main/assets/bundled-pack.json
