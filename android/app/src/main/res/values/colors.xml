@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Placeholder launcher icon (teal disc + amber dot) until the real
+         Birds icon is designed; both platforms share that task. -->
+    <color name="ic_launcher_background">#0E9F8F</color>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Birds</string>
+    <string name="tab_discover">Discover</string>
+    <string name="tab_guide">Field Guide</string>
+    <string name="tab_quiz">Guess the Call</string>
+    <string name="tab_profile">Profile</string>
+
+    <string name="pack_preparing">Preparing the field guide data…</string>
+    <string name="pack_downloading">Downloading the data pack (about 21 MB)…</string>
+    <string name="pack_failed">Data pack is not ready: %1$s</string>
+    <string name="retry">Retry</string>
+
+    <string name="greet_morning">Good morning, birder</string>
+    <string name="greet_afternoon">Good afternoon, birder</string>
+    <string name="greet_evening">Good evening, birder</string>
+    <string name="sound_of_the_day">Sound of the Day</string>
+    <string name="popular_sounds">Popular Bird Sounds</string>
+    <string name="recordings_count">%1$d recordings</string>
+
+    <string name="search_hint">Search names / scientific names</string>
+    <string name="weight">Weight</string>
+    <string name="wing_length">Wing length</string>
+    <string name="habitat">Habitat</string>
+    <string name="migration">Migration</string>
+    <string name="range_title">Range</string>
+    <string name="recordings">Recordings</string>
+    <string name="all_recordings">All recordings</string>
+    <string name="sticker_credit">Sticker © huashu-bird-sticker (Huashu) · CC BY 4.0</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="load_failed">Failed to load</string>
+    <string name="coming_soon">This page lands in the next milestone</string>
+</resources>

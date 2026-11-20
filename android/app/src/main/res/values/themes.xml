@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Birds" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#EFF8F5</item>
+        <item name="android:navigationBarColor">#F9FBFA</item>
+    </style>
+</resources>

@@ -1,0 +1,181 @@
+package com.solomanjack.birds.data
+
+import android.database.Cursor
+import android.database.sqlite.SQLiteDatabase
+
+/**
+ * Read layer over the datapack SQLite — the same queries as iOS
+ * BirdDatabase.swift (orders -> families -> species, quality-first call
+ * picks, localized names from the `names` table).
+ * All calls are blocking; invoke from a background dispatcher.
+ */
+class BirdRepository(private val db: SQLiteDatabase) {
+
+    private val localizedNames: Map<String, String> by lazy {
+        if (!AppLanguage.usesNamesTable) return@lazy emptyMap()
+        val map = HashMap<String, String>(11011)
+        db.rawQuery(
+            "SELECT species_id, name FROM names WHERE lang = ?",
+            arrayOf(AppLanguage.packNameLang)
+        ).use { c ->
+            while (c.moveToNext()) map[c.getString(0)] = c.getString(1)
+        }
+        map
+    }
+
+    private fun Cursor.str(col: String): String? {
+        val i = getColumnIndex(col)
+        return if (i < 0 || isNull(i)) null else getString(i)
+    }
+
+    private fun Cursor.dbl(col: String): Double? {
+        val i = getColumnIndex(col)
+        return if (i < 0 || isNull(i)) null else getDouble(i)
+    }
+
+    private fun summary(c: Cursor): SpeciesSummary {
+        val id = c.getString(c.getColumnIndexOrThrow("id"))
+        return SpeciesSummary(
+            id = id,
+            nameZh = c.str("name_zh"),
+            nameEn = c.str("name_en"),
+            scientificName = c.str("scientific_name") ?: id.replace('_', ' '),
+            orderEn = c.str("order_en") ?: "",
+            orderZh = c.str("order_zh"),
+            familyEn = c.str("family_en") ?: "",
+            familyZh = c.str("family_zh"),
+            xcCount = c.dbl("xc_count")?.toInt() ?: 0,
+            stickerUrl = c.str("cdn_url"),
+            nameLocal = localizedNames[id],
+        )
+    }
+
+    private val summarySql = """
+        SELECT s.id, s.name_zh, s.name_en, s.scientific_name, s.order_en, s.order_zh,
+               s.family_en, s.family_zh, s.xc_count, st.cdn_url
+        FROM species s LEFT JOIN stickers st ON st.species_id = s.id
+    """.trimIndent()
+
+    fun orders(): List<OrderInfo> {
+        val out = ArrayList<OrderInfo>()
+        db.rawQuery(
+            "SELECT order_en, order_zh, COUNT(*) AS n FROM species GROUP BY order_en ORDER BY MIN(seq)",
+            null
+        ).use { c -> while (c.moveToNext()) out += OrderInfo(c.getString(0), c.getString(1), c.getInt(2)) }
+        return out
+    }
+
+    fun families(orderEn: String): List<FamilyInfo> {
+        val out = ArrayList<FamilyInfo>()
+        db.rawQuery(
+            "SELECT family_en, family_zh, family_english, COUNT(*) AS n FROM species WHERE order_en = ? GROUP BY family_en ORDER BY MIN(seq)",
+            arrayOf(orderEn)
+        ).use { c -> while (c.moveToNext()) out += FamilyInfo(c.getString(0), c.getString(1), c.getString(2), c.getInt(3)) }
+        return out
+    }
+
+    fun speciesByFamily(familyEn: String, limit: Int = 300): List<SpeciesSummary> {
+        val out = ArrayList<SpeciesSummary>()
+        db.rawQuery(
+            "$summarySql WHERE s.family_en = ? ORDER BY s.seq LIMIT ?",
+            arrayOf(familyEn, limit.toString())
+        ).use { c -> while (c.moveToNext()) out += summary(c) }
+        return out
+    }
+
+    fun speciesById(id: String): SpeciesSummary? {
+        db.rawQuery("$summarySql WHERE s.id = ?", arrayOf(id)).use { c ->
+            return if (c.moveToFirst()) summary(c) else null
+        }
+    }
+
+    /** Species with playable picks, most-recorded first (Discover rail). */
+    fun popular(limit: Int = 12): List<SpeciesSummary> {
+        val out = ArrayList<SpeciesSummary>()
+        db.rawQuery(
+            """$summarySql
+               WHERE s.xc_count > 0 AND EXISTS (SELECT 1 FROM calls cl WHERE cl.species_id = s.id)
+               ORDER BY s.xc_count DESC LIMIT ?""",
+            arrayOf(limit.toString())
+        ).use { c -> while (c.moveToNext()) out += summary(c) }
+        return out
+    }
+
+    fun search(query: String, limit: Int = 40): List<SpeciesSummary> {
+        val q = "%$query%"
+        val out = ArrayList<SpeciesSummary>()
+        db.rawQuery(
+            """$summarySql
+               WHERE s.name_zh LIKE ? OR s.name_en LIKE ? OR s.scientific_name LIKE ?
+                  OR s.id IN (SELECT species_id FROM names WHERE name LIKE ?)
+               ORDER BY s.xc_count DESC LIMIT ?""",
+            arrayOf(q, q, q, q, limit.toString())
+        ).use { c -> while (c.moveToNext()) out += summary(c) }
+        return out
+    }
+
+    fun detail(id: String): SpeciesDetail? {
+        val head = speciesById(id) ?: return null
+        db.rawQuery(
+            """SELECT s.range_zh, s.range_text, t.mass_g, t.wing_mm, t.habitat, t.migration,
+                      c.iucn, c.china_protection,
+                      EXISTS(SELECT 1 FROM notes_zh n WHERE n.species_id = s.id) AS has_notes
+               FROM species s
+               LEFT JOIN traits t ON t.species_id = s.id
+               LEFT JOIN conservation c ON c.species_id = s.id
+               WHERE s.id = ?""",
+            arrayOf(id)
+        ).use { c ->
+            if (!c.moveToFirst()) return null
+            return SpeciesDetail(
+                summary = head,
+                rangeZh = c.str("range_zh"),
+                rangeText = c.str("range_text"),
+                massG = c.dbl("mass_g"),
+                wingMm = c.dbl("wing_mm"),
+                habitat = c.str("habitat"),
+                migration = c.str("migration"),
+                iucn = c.str("iucn"),
+                chinaProtection = c.str("china_protection"),
+                hasNotesZh = (c.dbl("has_notes") ?: 0.0) > 0.5,
+            )
+        }
+    }
+
+    /** Pack picks in the App's quality-first order (same SQL as iOS). */
+    fun calls(speciesId: String, limit: Int = 50): List<BirdCall> {
+        val out = ArrayList<BirdCall>()
+        db.rawQuery(
+            """SELECT * FROM calls WHERE species_id = ?
+               ORDER BY is_featured DESC, is_mirror DESC,
+                 CASE quality WHEN 'A' THEN 0 WHEN 'B' THEN 1 WHEN 'C' THEN 2
+                              WHEN 'D' THEN 3 WHEN 'E' THEN 4 ELSE 5 END,
+                 CASE WHEN call_type LIKE '%song%' THEN 0 ELSE 1 END,
+                 length_sec DESC
+               LIMIT ?""",
+            arrayOf(speciesId, limit.toString())
+        ).use { c ->
+            while (c.moveToNext()) {
+                out += BirdCall(
+                    id = "pack-${c.dbl("id")?.toLong() ?: 0}",
+                    speciesId = speciesId,
+                    source = c.str("source") ?: "",
+                    recordist = c.str("recordist"),
+                    license = c.str("license"),
+                    quality = c.str("quality"),
+                    callType = c.str("call_type"),
+                    lengthSec = c.dbl("length_sec"),
+                    country = c.str("country"),
+                    fileUrl = c.str("file_url"),
+                    mirrorUrl = c.str("mirror_url"),
+                    sonoUrl = c.str("sono_url"),
+                    pageUrl = c.str("page_url"),
+                )
+            }
+        }
+        return out
+    }
+
+    fun bestCall(speciesId: String): BirdCall? =
+        calls(speciesId, 50).firstOrNull { it.playUrl != null }
+}
