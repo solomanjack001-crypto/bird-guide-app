@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    // AGP 9 has built-in Kotlin support; the kotlin.android plugin must
+    // NOT be applied anymore. The Compose compiler plugin stays.
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -30,9 +31,8 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
+    // With AGP 9 built-in Kotlin, the Kotlin JVM target follows
+    // compileOptions above; there is no kotlinOptions block anymore.
     buildFeatures {
         compose = true
     }
