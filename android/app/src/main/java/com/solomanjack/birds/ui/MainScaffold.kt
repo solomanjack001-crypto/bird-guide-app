@@ -133,6 +133,15 @@ fun MainScaffold(app: BirdsApp) {
 
     Scaffold(
         bottomBar = {
+            // Immersive pages (泉 2026-11-20): the bottom tab bar
+            // shows only on the four tab roots — species detail
+            // and the full player get the whole screen.
+            val tabRoutes = Tabs.map { it.route }
+            androidx.compose.animation.AnimatedVisibility(
+                visible = currentRoute in tabRoutes,
+                enter = androidx.compose.animation.slideInVertically { it },
+                exit = androidx.compose.animation.slideOutVertically { it },
+            ) {
             NavigationBar(containerColor = BirdsColors.card(dark)) {
                 Tabs.forEach { tab ->
                     NavigationBarItem(
@@ -155,6 +164,7 @@ fun MainScaffold(app: BirdsApp) {
                         ),
                     )
                 }
+            }
             }
         },
     ) { padding ->

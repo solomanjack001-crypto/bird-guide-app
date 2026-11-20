@@ -95,6 +95,7 @@ struct RecordingsView: View {
         .paperBackground()
         .navigationTitle("\(speciesName)的录音")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onAppear { reload() }
     }
 

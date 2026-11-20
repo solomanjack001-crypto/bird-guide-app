@@ -48,6 +48,8 @@ struct SpeciesDetailView: View {
         }
         .paperBackground()
         .toolbar(.hidden, for: .navigationBar)
+        // Immersive detail （泉 2026-11-20): no bottom tab bar here.
+        .toolbar(.hidden, for: .tabBar)
         .onAppear { activate(speciesId) }
         .onChange(of: speciesId) { _, newId in activate(newId) }
         // Page-scoped playback （泉 2026-11-20): leaving this
