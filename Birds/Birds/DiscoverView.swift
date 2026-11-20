@@ -243,28 +243,35 @@ struct DiscoverView: View {
     // MARK: - 按生境探索
 
     private var habitatChips: some View {
-        HStack(spacing: 8) {
-            ForEach(HabitatBucket.allCases, id: \.self) { bucket in
-                Button {
-                    habitat = bucket
-                    habitatSpecies = db.species(habitats: bucket.avonetHabitats, limit: 6)
-                } label: {
-                    Text(LocalizedStringKey(bucket.rawValue))
-                        .font(.system(size: 12.5, weight: .semibold))
-                        .foregroundStyle(habitat == bucket ? .white : Color.mossDeep)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        .background(habitat == bucket ? Color.moss : Color.glassFill, in: Capsule())
-                        .overlay {
-                            if habitat != bucket {
-                                Capsule().strokeBorder(Color.moss.opacity(0.22), lineWidth: 1)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(HabitatBucket.allCases, id: \.self) { bucket in
+                    Button {
+                        habitat = bucket
+                        habitatSpecies = db.species(habitats: bucket.avonetHabitats, limit: 6)
+                    } label: {
+                        Text(LocalizedStringKey(bucket.rawValue))
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
+                            .foregroundStyle(habitat == bucket ? .white : Color.mossDeep)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
+                            .background(habitat == bucket ? Color.moss : Color.glassFill, in: Capsule())
+                            .overlay {
+                                if habitat != bucket {
+                                    Capsule().strokeBorder(Color.moss.opacity(0.22), lineWidth: 1)
+                                }
                             }
-                        }
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
+            .padding(.vertical, 4)
         }
-        .padding(.top, 14)
+        .padding(.horizontal, -24)
+        .padding(.leading, 24)
+        .padding(.top, 10)
     }
 
     private var habitatGrid: some View {

@@ -191,13 +191,13 @@ fun DiscoverScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit, onGoGuide: ()
             SectionTitle(stringResource(R.string.explore_by_habitat), Modifier.padding(top = 22.dp))
         }
         item {
-            Row(
+            LazyRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 14.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                HabitatBuckets.forEach { b ->
+                items(HabitatBuckets) { b ->
                     PillChip(stringResource(b.labelRes), bucket == b) { bucket = b }
                 }
             }

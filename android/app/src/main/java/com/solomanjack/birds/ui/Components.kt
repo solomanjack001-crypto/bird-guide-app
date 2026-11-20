@@ -283,6 +283,7 @@ fun PillChip(text: String, selected: Boolean, onClick: () -> Unit) {
         Text(
             text, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold,
             color = if (selected) Color.White else BirdsColors.mossDeep(dark),
+            maxLines = 1, softWrap = false,
         )
     }
 }
