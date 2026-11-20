@@ -1,25 +1,25 @@
 {
-  "pack_version": "1.5.2",
+  "pack_version": "1.5.3",
   "schema_version": 1,
-  "built_at": "2026-11-20T08:52:52Z",
+  "built_at": "2026-11-20T09:04:39Z",
   "min_app_version": "0.1.0",
   "files": {
     "sqlite_gz": {
       "url": "https://tangoai.club/birds/pack/birds.sqlite.gz",
-      "sha256": "48560d4f2150c88d91d397f725e92326fd38707291e8ca145d8d785499ae937c",
-      "bytes": 24297186
+      "sha256": "e107ac01d1f9f46d88d59ea8577837b2c1058904064121e71746997ba173e02f",
+      "bytes": 24298715
     },
     "sqlite": {
-      "sha256": "22c5a73b4dd1990b88e69f6b0b0da86ad557e2324c7d4fd0d999b34eb1429914",
-      "bytes": 87580672
+      "sha256": "d22a14dcb746f1d4b60c566d45bb216261a92a92057df9e5f4da90eef15d0ae9",
+      "bytes": 87592960
     }
   },
   "stats": {
     "species": 11011,
     "names": 310074,
-    "calls": 35021,
-    "calls_mirrored": 34536,
-    "zero_playable_species": 74,
+    "calls": 35039,
+    "calls_mirrored": 34554,
+    "zero_playable_species": 64,
     "photos": 52058,
     "photos_species": 10735,
     "subspecies": 19835,
