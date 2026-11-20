@@ -10,6 +10,8 @@ import com.solomanjack.birds.ui.RootScreen
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Swap the launch splash theme for the app theme before drawing.
+        setTheme(R.style.Theme_Birds)
         enableEdgeToEdge()
         setContent {
             BirdsTheme {

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch window background (2026-11-20 spec): the app icon's own
+     vertical gradient with the cutout kingfisher floating above center.
+     Shown only until MainActivity switches to Theme.Birds and Compose
+     draws; the in-app welcome cover uses the same gradient. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:type="linear"
+                android:startColor="#009382"
+                android:centerColor="#006571"
+                android:endColor="#003F5E" />
+        </shape>
+    </item>
+    <item
+        android:width="270dp"
+        android:height="270dp"
+        android:gravity="center"
+        android:bottom="150dp">
+        <bitmap
+            android:src="@drawable/bird_cut"
+            android:gravity="center" />
+    </item>
+</layer-list>

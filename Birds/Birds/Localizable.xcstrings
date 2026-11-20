@@ -1362,6 +1362,173 @@
         }
       }
     },
+    "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11,011 species in the guide · 980K real recordings · Open the app and hear the whole wild"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11,011 種圖鑑 · 98 萬條真實錄音 · 打開手機，聽見整個荒野"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11,011種の図鑑 · 98万件の実録音 · 開けば、荒野の声が聞こえる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11,011종 도감 · 98만 개의 실제 녹음 · 열면 온 야생의 소리가 들려요"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11.011 especies · 980 mil grabaciones reales · Abre la app y escucha la naturaleza entera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 espèces · 980 000 enregistrements réels · Ouvrez l'app et écoutez toute la nature"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11.011 Arten · 980.000 echte Aufnahmen · Öffne die App und höre die ganze Wildnis"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11.011 espécies · 980 mil gravações reais · Abra o app e ouça toda a natureza"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 видов · 980 тысяч настоящих записей · Откройте приложение и услышьте всю дикую природу"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11.011 specie · 980 mila registrazioni reali · Apri l'app e ascolta tutta la natura"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11.011 soorten · 980.000 echte opnamen · Open de app en hoor de hele wildernis"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 arter · 980 000 riktiga inspelningar · Öppna appen och hör hela vildmarken"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 arter · 980 000 ekte opptak · Åpne appen og hør hele villmarken"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 arter · 980.000 ægte optagelser · Åbn appen og hør hele vildmarken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 gatunków · 980 tys. prawdziwych nagrań · Otwórz aplikację i usłysz całą dziką przyrodę"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 видів · 980 тисяч справжніх записів · Відкрийте застосунок і почуйте всю дику природу"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11.011 vrsta · 980 tisuća pravih snimaka · Otvori aplikaciju i slušaj cijelu divljinu"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11.011 tür · 980 bin gerçek kayıt · Uygulamayı aç ve tüm vahşi doğayı dinle"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 druhů · 980 tisíc skutečných nahrávek · Otevřete aplikaci a uslyšíte celou divočinu"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 druhov · 980-tisíc skutočných nahrávok · Otvorte aplikáciu a počujte celú divočinu"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11.011 espècies · 980 mil enregistraments reals · Obre l'app i escolta tota la natura"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 lajia · 980 000 aitoa äänitettä · Avaa sovellus ja kuule koko erämaa"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 rūšių · 980 tūkst. tikrų įrašų · Atidarykite programėlę ir išgirskite visą laukinę gamtą"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11.011 врста · 980 хиљада правих снимака · Отворите апликацију и чујте целу дивљину"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 faj · 980 ezer valódi felvétel · Nyisd meg az appot, és halld az egész vadont"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 011 liiki · 980 000 päris salvestist · Ava rakendus ja kuule kogu loodust"
+          }
+        }
+      }
+    },
     "11,011 种鸟，\n9,972 种能听见叫声": {
       "extractionState": "manual",
       "localizations": {
@@ -18900,6 +19067,173 @@
         }
       }
     },
+    "手绘贴纸": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手绘贴纸"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hand-drawn stickers"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手繪貼紙"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手描きステッカー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손그림 스티커"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pegatinas dibujadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autocollants dessinés"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handgezeichnete Sticker"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adesivos desenhados"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рисованные наклейки"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adesivi disegnati"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handgetekende stickers"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handritade klistermärken"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Håndtegnede klistremerker"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Håndtegnede klistermærker"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ręcznie rysowane naklejki"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мальовані наліпки"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ručno crtane naljepnice"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El çizimi çıkartmalar"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ručně kreslené samolepky"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ručne kreslené nálepky"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adhesius dibuixats"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käsin piirretyt tarrat"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rankomis piešti lipdukai"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ручно цртане налепнице"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kézzel rajzolt matricák"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käsitsi joonistatud kleebised"
+          }
+        }
+      }
+    },
     "按生境探索": {
       "extractionState": "manual",
       "localizations": {
@@ -24407,6 +24741,173 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kõigi salvestiste laadimine…"
+          }
+        }
+      }
+    },
+    "每一种鸟鸣，": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每一种鸟鸣，"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every birdsong"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每一種鳥鳴，"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての鳥の歌は、"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 새의 노랫소리는"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada canto de ave"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque chant d'oiseau"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Vogelgesang"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada canto de ave"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каждая птичья песня"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni canto d'uccello"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke vogelzang"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varje fågelsång"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hver fuglesang"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enhver fuglesang"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy ptasi śpiew"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кожна пташина пісня"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svaki ptičji pjev"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her kuş şarkısı"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Každý ptačí zpěv"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Každý vtáčí spev"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada cant d'ocell"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jokainen linnunlaulu"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiekviena paukščio giesmė"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svaka ptičja pesma"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minden madárének"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iga linnulaul"
           }
         }
       }
@@ -31755,6 +32256,173 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld järjest · veel %lld täiusliku vooruni"
+          }
+        }
+      }
+    },
+    "都值得被听见": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "都值得被听见"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "deserves to be heard"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "都值得被聽見"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聞かれる価値がある"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "들릴 가치가 있어요"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "merece ser escuchado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mérite d'être entendu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verdient es, gehört zu werden"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "merece ser ouvido"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "заслуживает быть услышанной"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "merita di essere ascoltato"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verdient het om gehoord te worden"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "förtjänar att höras"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fortjener å bli hørt"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fortjener at blive hørt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zasługuje, by go usłyszeć"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "заслуговує бути почутою"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zaslužuje da se čuje"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "duyulmayı hak eder"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "si zaslouží být slyšen"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "si zaslúži byť vypočutý"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mereix ser escoltat"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ansaitsee tulla kuulluksi"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verta būti išgirsta"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zaslužuje da se čuje"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "megérdemli, hogy meghallgassák"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "väärib kuulamist"
           }
         }
       }

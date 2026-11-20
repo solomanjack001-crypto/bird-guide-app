@@ -5,4 +5,13 @@
         <item name="android:statusBarColor">#EFF8F5</item>
         <item name="android:navigationBarColor">#F9FBFA</item>
     </style>
+
+    <!-- Launch-only theme: deep-sky splash; MainActivity swaps back to
+         Theme.Birds in onCreate before Compose draws. -->
+    <style name="Theme.Birds.Splash" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#009382</item>
+        <item name="android:navigationBarColor">#003F5E</item>
+    </style>
 </resources>

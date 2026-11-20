@@ -26,7 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,7 +60,17 @@ fun RootScreen() {
     LaunchedEffect(Unit) { app.dataPack.ensure() }
 
     if (phase == DataPackManager.Phase.Ready) {
-        MainScaffold(app)
+        // First launch: deep-sky welcome cover once (spec 2026-11-20).
+        val prefs = remember { context.getSharedPreferences("birds_ui", android.content.Context.MODE_PRIVATE) }
+        var welcomeSeen by remember { mutableStateOf(prefs.getBoolean("welcome_seen", false)) }
+        if (!welcomeSeen) {
+            WelcomeScreen {
+                prefs.edit().putBoolean("welcome_seen", true).apply()
+                welcomeSeen = true
+            }
+        } else {
+            MainScaffold(app)
+        }
     } else {
         PackGateScreen(phase) { scope.launch { app.dataPack.ensure() } }
     }

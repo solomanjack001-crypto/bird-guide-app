@@ -59,4 +59,13 @@
     <string name="tag_order">目</string>
     <string name="tag_family">科</string>
     <string name="tag_species">种</string>
+    <string name="skip">跳过</string>
+    <string name="start_explore">开始探索</string>
+    <string name="welcome_title_1">每一种鸟鸣，</string>
+    <string name="welcome_title_2">都值得被听见</string>
+    <string name="welcome_sub">11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野</string>
+    <string name="stat_guide">鸟种图鉴</string>
+    <string name="stat_recordings">真实录音</string>
+    <string name="stat_recordings_value">98 万+</string>
+    <string name="stat_stickers">手绘贴纸</string>
 </resources>

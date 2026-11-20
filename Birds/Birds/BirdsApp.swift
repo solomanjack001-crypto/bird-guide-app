@@ -21,7 +21,6 @@ struct RootView: View {
     @EnvironmentObject var pack: DataPackManager
     /// 0 = 跟随系统， 1 = 浅色， 2 = 深色 (set in 我的 → 外观）
     @AppStorage("appearance") private var appearance = 0
-    @AppStorage("hasSeenWelcome") private var hasSeenWelcome = false
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var showPlayer = false
     @State private var selectedTab = 0
@@ -29,35 +28,32 @@ struct RootView: View {
     var body: some View {
         Group {
             if !hasSeenOnboarding {
-                // First launch only: three-page guide over the live
-                // download progress (docs/onboarding-and-rating.md).
+                // First launch only: welcome cover + three-page guide
+                // over the pack bootstrap (docs/onboarding-and-rating.md).
                 // Later launches go straight to the status view while
                 // a pack update downloads.
                 OnboardingView { hasSeenOnboarding = true }
             } else if let db = pack.database, pack.phase == .ready {
-                if !hasSeenWelcome {
-                    WelcomeView(db: db) {
-                        hasSeenWelcome = true
-                    }
-                } else {
-                    TabView(selection: $selectedTab) {
-                        DiscoverView(db: db)
-                            .tabItem { Label("发现", systemImage: "safari") }
-                            .tag(0)
-                        GuideView(db: db)
-                            .tabItem { Label("图鉴", systemImage: "books.vertical") }
-                            .tag(1)
-                        QuizView(db: db)
-                            .tabItem { Label("猜叫声", systemImage: "ear") }
-                            .tag(2)
-                        // No standalone 播放 tab (泉, 2026-11-19): Discover
-                        // （今日之声/热门鸟鸣） and Guide cover discovery and
-                        // quick listening; the full player opens from any
-                        // recording row. PlayTabView was removed.
-                        MineView(db: db)
-                            .tabItem { Label("我的", systemImage: "person.crop.circle") }
-                            .tag(3)
-                    }
+                // The welcome cover is page 0 of onboarding (2026-11-20
+                // spec); there is no separate welcome step anymore.
+                TabView(selection: $selectedTab) {
+                    DiscoverView(db: db)
+                        .tabItem { Label("发现", systemImage: "safari") }
+                        .tag(0)
+                    GuideView(db: db)
+                        .tabItem { Label("图鉴", systemImage: "books.vertical") }
+                        .tag(1)
+                    QuizView(db: db)
+                        .tabItem { Label("猜叫声", systemImage: "ear") }
+                        .tag(2)
+                    // No standalone 播放 tab (泉, 2026-11-19): Discover
+                    // （今日之声/热门鸟鸣） and Guide cover discovery and
+                    // quick listening; the full player opens from any
+                    // recording row. PlayTabView was removed.
+                    MineView(db: db)
+                        .tabItem { Label("我的", systemImage: "person.crop.circle") }
+                        .tag(3)
+                }
                     .onReceive(NotificationCenter.default.publisher(for: .switchToGuideSearch)) { _ in
                         selectedTab = 1
                     }
@@ -76,7 +72,6 @@ struct RootView: View {
                     // pause icon, progress line). The bar's conditional
                     // tabViewBottomAccessory also rebuilt the whole TabView
                     // on play/stop and reset navigation to the root.
-                }
             } else {
                 DataPackStatusView()
             }

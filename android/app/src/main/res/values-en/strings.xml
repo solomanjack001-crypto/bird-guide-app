@@ -57,4 +57,13 @@
     <string name="tag_order">Order</string>
     <string name="tag_family">Family</string>
     <string name="tag_species">Species</string>
+    <string name="skip">Skip</string>
+    <string name="start_explore">Start exploring</string>
+    <string name="welcome_title_1">Every birdsong,</string>
+    <string name="welcome_title_2">deserves to be heard</string>
+    <string name="welcome_sub">11,011 species in the guide · 980K real recordings · Open the app and hear the whole wild</string>
+    <string name="stat_guide">Species guide</string>
+    <string name="stat_recordings">Real recordings</string>
+    <string name="stat_recordings_value">980K+</string>
+    <string name="stat_stickers">Hand-drawn stickers</string>
 </resources>

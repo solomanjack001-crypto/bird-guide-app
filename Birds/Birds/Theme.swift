@@ -93,6 +93,19 @@ extension LinearGradient {
     static let cta = LinearGradient(
         colors: [Color(hex: 0x11B3A1), Color(hex: 0x0B8C7D)],
         startPoint: .leading, endPoint: .trailing)
+    /// Icon-sourced deep sky (launch screen + welcome cover, 2026-11-20
+    /// spec): the app icon's own vertical gradient, #009382 → #003F5E.
+    static let skyDeep = LinearGradient(
+        stops: [
+            .init(color: Color(hex: 0x009382), location: 0),
+            .init(color: Color(hex: 0x006571), location: 0.45),
+            .init(color: Color(hex: 0x003F5E), location: 1),
+        ],
+        startPoint: .top, endPoint: .bottom)
+    /// Amber CTA on the deep sky (welcome cover 开始探索）.
+    static let amberCTA = LinearGradient(
+        colors: [Color(hex: 0xFFC65C), Color(hex: 0xF5A424), Color(hex: 0xF08C1E)],
+        startPoint: .leading, endPoint: .trailing)
 }
 
 /// IUCN badge label, localized: 「LC 无危」 / "LC Least Concern".
