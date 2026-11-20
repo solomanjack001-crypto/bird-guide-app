@@ -1,17 +1,17 @@
 {
   "pack": "birds-datapack",
-  "version": "1.4.1",
-  "built": "2026-11-19",
+  "version": "1.5.0",
+  "built": "2026-11-20",
   "taxonomy": "AviList v2026",
   "sqlite": {
     "file": "birds.sqlite",
-    "size_bytes": 73580544,
-    "sha256": "b3a9fa0eb7eae486e40830ec669c46b9f3fe3b61b846dcad5ef45fbaf17a718a"
+    "size_bytes": 87576576,
+    "sha256": "afb386b8304b519ccf1eb9c857e64d7782ec3b49dae6ff195ee9ceafab4384e4"
   },
   "sqlite_gz": {
     "file": "birds.sqlite.gz",
-    "size_bytes": 21832012,
-    "sha256": "1c8a3fb092ee8d0007a4b3734b9984124aa56938f0e93818a585a7a91b79381e"
+    "size_bytes": 24296346,
+    "sha256": "88a415d837be74599de50a4c91293377bb4b71a571594e4517c1d9bb345612e7"
   },
   "counts": {
     "species": 11011,
@@ -21,8 +21,9 @@
     "stickers": 11011,
     "subspecies": 19835,
     "notes_zh": 1596,
-    "calls": 34808,
-    "sources": 8
+    "calls": 35015,
+    "sources": 8,
+    "photos": 52058
   },
   "downloads": {
     "sqlite_gz": "https://tangoai.club/birds/pack/birds.sqlite.gz",

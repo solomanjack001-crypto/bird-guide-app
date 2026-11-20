@@ -1,7 +1,7 @@
 {
   "pack": "birds-datapack",
-  "version": "1.4.1",
-  "built": "2026-11-19",
+  "version": "1.5.0",
+  "built": "2026-11-20",
   "taxonomy": "AviList v2026",
   "upstream": {
     "huashu-bird-sticker": "2.3.6",
@@ -21,11 +21,12 @@
     "stickers": 11011,
     "subspecies": 19835,
     "notes_zh": 1596,
-    "calls": 34808,
-    "sources": 8
+    "calls": 35015,
+    "sources": 8,
+    "photos": 52058
   },
   "calls_by_source": {
-    "inaturalist": 16,
+    "inaturalist": 223,
     "xeno-canto": 34792
   },
   "species_with_calls": 9972,
@@ -97,16 +98,16 @@
       "url": "https://www.inaturalist.org"
     }
   ],
-  "mirror_calls": 18889,
+  "mirror_calls": 34530,
   "mirror_base": "https://tangoai.club/birds",
   "sqlite": {
     "file": "birds.sqlite",
-    "size_bytes": 73580544,
-    "sha256": "f1d7b5584eb8423c679adf042a07d8474686cf721ab1b4b71c032663aaa2652d"
+    "size_bytes": 87576576,
+    "sha256": "afb386b8304b519ccf1eb9c857e64d7782ec3b49dae6ff195ee9ceafab4384e4"
   },
   "sqlite_gz": {
     "file": "birds.sqlite.gz",
-    "size_bytes": 21847941,
-    "sha256": "8c4d4f5c97b9ab49dea68ba1e65464f28f3835c423e6a083c38b03c6fba22e55"
+    "size_bytes": 24296346,
+    "sha256": "88a415d837be74599de50a4c91293377bb4b71a571594e4517c1d9bb345612e7"
   }
 }
