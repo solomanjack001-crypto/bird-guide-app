@@ -181,11 +181,26 @@ fun MainScaffold(app: BirdsApp) {
                 composable("guide") {
                     GuideScreen(app) { id -> navController.navigate("species/$id") }
                 }
-                composable("quiz") { PlaceholderTab(Icons.Filled.Hearing) }
-                composable("profile") { PlaceholderTab(Icons.Filled.Person) }
+                composable("quiz") {
+                    QuizScreen(app) { id -> navController.navigate("species/$id") }
+                }
+                composable("profile") {
+                    ProfileScreen(app) { id -> navController.navigate("species/$id") }
+                }
+                composable("player") {
+                    PlayerScreen(app) { navController.popBackStack() }
+                }
                 composable("species/{id}") { entry ->
                     val id = entry.arguments?.getString("id") ?: return@composable
-                    SpeciesDetailScreen(app, id) { navController.popBackStack() }
+                    SpeciesDetailScreen(
+                        app, id,
+                        onBack = { navController.popBackStack() },
+                        onOpenPlayer = { call, summary ->
+                            PlayerHandoff.call = call
+                            PlayerHandoff.species = summary
+                            navController.navigate("player")
+                        },
+                    )
                 }
             }
         }

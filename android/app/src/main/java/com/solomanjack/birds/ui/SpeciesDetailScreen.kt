@@ -51,6 +51,7 @@ import com.solomanjack.birds.BirdsApp
 import com.solomanjack.birds.R
 import com.solomanjack.birds.data.AppLanguage
 import com.solomanjack.birds.data.BirdCall
+import com.solomanjack.birds.data.SpeciesSummary
 import com.solomanjack.birds.data.BirdPhoto
 import com.solomanjack.birds.data.BirdsApi
 import com.solomanjack.birds.data.FavoritesStore
@@ -62,7 +63,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
+fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, onOpenPlayer: (BirdCall, SpeciesSummary) -> Unit) {
     val repo = remember { app.repository() }
     val player = app.audioPlayer
     val context = LocalContext.current
@@ -389,7 +390,11 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
         val fullList = allCalls ?: picks
         val shown = fullList.take(displayCount)
         items(shown, key = { it.id }) { call ->
-            CallRow(call, player, sp.displayName) { player.playCall(it, sp.displayName) }
+            CallRow(
+                call, player, sp.displayName,
+                onPlay = { player.playCall(it, sp.displayName) },
+                onOpenPlayer = { onOpenPlayer(it, sp) },
+            )
         }
 
         val hasMoreToShow = displayCount < fullList.size ||
@@ -448,7 +453,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
 
 /** 40dp glass circle button (detail top bar). */
 @Composable
-private fun GlassCircleButton(onClick: () -> Unit, content: @Composable () -> Unit) {
+fun GlassCircleButton(onClick: () -> Unit, content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
     Box(
         modifier = Modifier

@@ -74,6 +74,7 @@ class AudioPlayer(context: Context) {
     }
 
     fun play(item: NowPlaying) {
+        onPlayStarted?.invoke(item)
         if (_nowPlaying.value?.url == item.url) {
             togglePlayPause()
             return
@@ -86,6 +87,14 @@ class AudioPlayer(context: Context) {
         player.prepare()
         player.play()
         startTicker()
+    }
+
+    /** Fired on every play() so the app can record listening history. */
+    var onPlayStarted: ((NowPlaying) -> Unit)? = null
+
+    fun seekTo(seconds: Double) {
+        player.seekTo((seconds * 1000).toLong())
+        _currentTime.value = seconds
     }
 
     fun togglePlayPause() {

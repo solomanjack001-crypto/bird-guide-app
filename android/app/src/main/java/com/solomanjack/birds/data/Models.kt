@@ -142,6 +142,20 @@ object PlayUrls {
     }
 }
 
+/** Quiz payload from GET /v1/quiz (same shape as iOS BirdsAPI.Quiz). */
+data class QuizOption(val speciesId: String, val nameZh: String?, val nameEn: String)
+
+data class QuizQuestion(
+    val audioUrl: String,
+    val callType: String?,
+    val license: String?,
+    val recordist: String?,
+    val options: List<QuizOption>,
+    val answerSpeciesId: String,
+)
+
+data class Quiz(val count: Int, val questions: List<QuizQuestion>)
+
 /** One real photo from the pack's photos table (v1.5+). */
 data class BirdPhoto(
     val id: String,

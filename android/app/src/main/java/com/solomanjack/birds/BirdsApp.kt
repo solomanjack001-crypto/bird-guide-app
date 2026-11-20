@@ -9,7 +9,16 @@ import com.solomanjack.birds.data.DataPackManager
 class BirdsApp : Application() {
 
     val dataPack: DataPackManager by lazy { DataPackManager(this) }
-    val audioPlayer: AudioPlayer by lazy { AudioPlayer(this) }
+    val history: com.solomanjack.birds.data.HistoryStore by lazy {
+        com.solomanjack.birds.data.HistoryStore(this)
+    }
+    val audioPlayer: AudioPlayer by lazy {
+        AudioPlayer(this).also { player ->
+            player.onPlayStarted = { np ->
+                np.speciesId?.let { history.record(it) }
+            }
+        }
+    }
 
     @Volatile
     private var repo: BirdRepository? = null

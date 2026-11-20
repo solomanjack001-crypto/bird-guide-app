@@ -39,7 +39,7 @@ HAND = {
 
 # Android string name -> catalog key overrides where normalized matching
 # is ambiguous.
-FORCE = {'tag_species': 'tag.species'}
+FORCE = {'tag_species': 'tag.species', 'quiz_recordist': '录音：%@'}
 # Android names backed by count catalog keys; emitted as <plurals>.
 PLURALS = {'recordings_count', 'guide_recordings', 'count_species'}
 

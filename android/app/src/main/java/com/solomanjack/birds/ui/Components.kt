@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.OpenInFull
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PauseCircleFilled
 import androidx.compose.material.icons.filled.PlayArrow
@@ -563,6 +564,7 @@ fun CallRow(
     player: AudioPlayer,
     speciesName: String,
     onPlay: (BirdCall) -> Unit,
+    onOpenPlayer: ((BirdCall) -> Unit)? = null,
 ) {
     val nowPlaying by player.nowPlaying.collectAsState()
     val isPlaying by player.isPlaying.collectAsState()
@@ -705,6 +707,21 @@ fun CallRow(
                     else -> Icon(
                         Icons.Filled.PlayArrow, contentDescription = null,
                         tint = tint, modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+            if (onOpenPlayer != null && url != null) {
+                Spacer(Modifier.width(2.dp))
+                Box(
+                    modifier = Modifier
+                        .size(30.dp)
+                        .clip(CircleShape)
+                        .clickable { onOpenPlayer(call) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        Icons.Filled.OpenInFull, contentDescription = null,
+                        tint = BirdsColors.inkSub(dark), modifier = Modifier.size(15.dp),
                     )
                 }
             }

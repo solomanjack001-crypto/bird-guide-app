@@ -2,7 +2,9 @@ package com.solomanjack.birds.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Request
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
@@ -54,6 +56,51 @@ object BirdsApi {
     } catch (e: Exception) {
         null
     }
+
+    /** One quiz round from the self-hosted birds-api. */
+    suspend fun quiz(count: Int = 5): Quiz {
+        val root = getJson("$BASE/v1/quiz?count=$count")
+        val questions = ArrayList<QuizQuestion>()
+        val arr = root.getJSONArray("questions")
+        for (i in 0 until arr.length()) {
+            val q = arr.getJSONObject(i)
+            val opts = ArrayList<QuizOption>()
+            val oarr = q.getJSONArray("options")
+            for (j in 0 until oarr.length()) {
+                val o = oarr.getJSONObject(j)
+                opts += QuizOption(
+                    speciesId = o.getString("species_id"),
+                    nameZh = o.clean("name_zh"),
+                    nameEn = o.optString("name_en"),
+                )
+            }
+            questions += QuizQuestion(
+                audioUrl = q.getString("audio_url"),
+                callType = q.clean("call_type"),
+                license = q.clean("license"),
+                recordist = q.clean("recordist"),
+                options = opts,
+                answerSpeciesId = q.getString("answer_species_id"),
+            )
+        }
+        return Quiz(root.optInt("count", questions.size), questions)
+    }
+
+    /** POST /v1/feedback; true when the server accepted it. */
+    suspend fun feedback(type: String, message: String): Boolean =
+        withContext(Dispatchers.IO) {
+            try {
+                val body = JSONObject()
+                    .put("type", type)
+                    .put("message", message)
+                    .toString()
+                    .toRequestBody("application/json".toMediaType())
+                val req = Request.Builder().url("$BASE/v1/feedback").post(body).build()
+                client.newCall(req).execute().use { it.isSuccessful }
+            } catch (e: Exception) {
+                false
+            }
+        }
 
     /** Full recording list for one species (static file on our server). */
     suspend fun remoteCalls(speciesId: String): List<BirdCall> {
