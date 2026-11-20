@@ -97,15 +97,39 @@ enum BirdsAPI {
     }
     static func dailyBird() async throws -> DailyBird { try await get("v1/daily-bird") }
 
+    // Full-list responses are cached per species; the species
+    // detail page warms the cache as soon as it opens (泉
+    // 2026-11-20: switching species should request its data
+    // proactively), so the recordings page renders instantly
+    // instead of fetching only after navigation.
+    private static var callsCache: [String: RemoteCalls] = [:]
+    private static let callsCacheLock = NSLock()
+
+    static func prefetchCalls(speciesId: String) {
+        callsCacheLock.lock()
+        let cached = callsCache[speciesId] != nil
+        callsCacheLock.unlock()
+        guard !cached else { return }
+        Task { _ = try? await calls(speciesId: speciesId, page: 1) }
+    }
+
     static func calls(speciesId: String, page: Int = 1) async throws -> RemoteCalls {
         // One static file per species carries the complete list, so
         // `page` is ignored (the payload always has page 1 of 1).
+        callsCacheLock.lock()
+        let hit = callsCache[speciesId]
+        callsCacheLock.unlock()
+        if let hit { return hit }
         let url = URL(string: "https://tangoai.club/birds/calls/\(speciesId).json")!
         let (data, resp) = try await URLSession.shared.data(from: url)
         guard (resp as? HTTPURLResponse)?.statusCode == 200 else {
             throw URLError(.badServerResponse)
         }
-        return try JSONDecoder().decode(RemoteCalls.self, from: data)
+        let decoded = try JSONDecoder().decode(RemoteCalls.self, from: data)
+        callsCacheLock.lock()
+        callsCache[speciesId] = decoded
+        callsCacheLock.unlock()
+        return decoded
     }
 
     static func quiz(count: Int = 5) async throws -> Quiz {

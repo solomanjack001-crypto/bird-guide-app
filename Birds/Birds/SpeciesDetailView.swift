@@ -46,7 +46,27 @@ struct SpeciesDetailView: View {
         }
         .paperBackground()
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear { if detail == nil { detail = db.detail(for: speciesId) } }
+        .onAppear { activate(speciesId) }
+        .onChange(of: speciesId) { _, newId in activate(newId) }
+    }
+
+    /// Load this species' data and proactively warm everything the
+    /// page (and the recordings page behind it) needs: the full
+    /// recording list and the picks' sonogram thumbnails.
+    private func activate(_ id: String) {
+        if detail?.summary.id != id {
+            detail = db.detail(for: id)
+            photoIndex = 0
+            galleryTouched = false
+        }
+        BirdsAPI.prefetchCalls(speciesId: id)
+        if let calls = detail?.calls {
+            let sonos = calls.prefix(10).compactMap { $0.sonoURL }
+                .compactMap { URL(string: $0) }
+            if !sonos.isEmpty {
+                ImagePrefetcher(urls: sonos).start()
+            }
+        }
     }
 
     // MARK: - Floating top bar (mock `.a-nav`)

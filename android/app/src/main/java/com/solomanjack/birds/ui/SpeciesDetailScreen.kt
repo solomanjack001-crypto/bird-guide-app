@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import com.bumptech.glide.Glide
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
@@ -72,12 +73,46 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
     var loadingAll by remember { mutableStateOf(false) }
     var isFav by remember { mutableStateOf(false) }
 
+    suspend fun loadAllCalls() {
+        loadingAll = true
+        val merged = withContext(Dispatchers.IO) {
+            val remote = try {
+                BirdsApi.remoteCalls(speciesId)
+            } catch (e: Exception) {
+                emptyList()
+            }
+            val packXc = picks.mapNotNull {
+                it.pageUrl?.trimEnd('/')?.substringAfterLast('/')
+            }.toSet()
+            val extra = remote.filter { rc ->
+                val xc = rc.pageUrl?.trimEnd('/')?.substringAfterLast('/')
+                xc == null || xc !in packXc
+            }
+            (picks + extra).take(200)
+        }
+        allCalls = merged
+        loadingAll = false
+    }
+
     LaunchedEffect(speciesId) {
         isFav = favorites.contains(speciesId)
-        withContext(Dispatchers.IO) {
-            detail = repo.detail(speciesId)
+        val d = withContext(Dispatchers.IO) {
+            val det = repo.detail(speciesId)
             picks = repo.calls(speciesId)
             notes = if (AppLanguage.isChinese) repo.notesZh(speciesId) else null
+            det
+        }
+        detail = d
+        // Proactively warm this species' images (泉 2026-11-20):
+        // sonogram thumbnails for the picks.
+        val glide = Glide.with(context.applicationContext)
+        picks.take(10).forEach { c ->
+            c.displaySonoUrl?.let { glide.load(it).preload(288, 90) }
+        }
+        // Proactively fetch the full recording list too, instead of
+        // waiting for a tap on "all recordings".
+        if (d != null && d.summary.xcCount > picks.size) {
+            loadAllCalls()
         }
     }
 
@@ -297,26 +332,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(enabled = !loadingAll) {
-                            loadingAll = true
-                            scope.launch {
-                                val merged = withContext(Dispatchers.IO) {
-                                    val remote = try {
-                                        BirdsApi.remoteCalls(speciesId)
-                                    } catch (e: Exception) {
-                                        emptyList()
-                                    }
-                                    val packXc = picks.mapNotNull {
-                                        it.pageUrl?.trimEnd('/')?.substringAfterLast('/')
-                                    }.toSet()
-                                    val extra = remote.filter { rc ->
-                                        val xc = rc.pageUrl?.trimEnd('/')?.substringAfterLast('/')
-                                        xc == null || xc !in packXc
-                                    }
-                                    (picks + extra).take(200)
-                                }
-                                allCalls = merged
-                                loadingAll = false
-                            }
+                            scope.launch { loadAllCalls() }
                         },
                     radius = 22,
                 ) {
