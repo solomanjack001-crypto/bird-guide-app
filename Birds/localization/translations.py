@@ -39,6 +39,9 @@ ZH_HANS = {
     "calltype.wing": "振翅声",
     "calltype.mechanical": "机械声",
     "calltype.recording": "录音",
+    "tag.order": "目",
+    "tag.family": "科",
+    "tag.species": "种",
 }
 
 EN = {
@@ -225,6 +228,17 @@ EN = {
     "calltype.wing": "Wing sounds",
     "calltype.mechanical": "Mechanical sounds",
     "calltype.recording": "Recording",
+    "鸟类目": "Orders",
+    "%lld 科 · %lld 种": "%lld families · %lld species",
+    "本目共 %lld 科 · %lld 种，已全部列出": "All %lld families · %lld species in this order",
+    "上下滑动查看全部 %lld 目": "Scroll to see all %lld orders",
+    "搜索结果": "Search results",
+    "%lld 条录音": "%lld recordings",
+    "还有 %lld 种 · 查看全部": "%lld more species · View all",
+    "%lld 条": "%lld results",
+    "tag.order": "Order",
+    "tag.family": "Family",
+    "tag.species": "Species",
 }
 
 ZH_HANT = {
@@ -411,6 +425,17 @@ ZH_HANT = {
     "calltype.wing": "振翅聲",
     "calltype.mechanical": "機械聲",
     "calltype.recording": "錄音",
+    "鸟类目": "鳥類目",
+    "%lld 科 · %lld 种": "%lld 科 · %lld 種",
+    "本目共 %lld 科 · %lld 种，已全部列出": "本目共 %lld 科 · %lld 種，已全部列出",
+    "上下滑动查看全部 %lld 目": "上下滑動查看全部 %lld 目",
+    "搜索结果": "搜尋結果",
+    "%lld 条录音": "%lld 條錄音",
+    "还有 %lld 种 · 查看全部": "還有 %lld 種 · 查看全部",
+    "%lld 条": "%lld 條",
+    "tag.order": "目",
+    "tag.family": "科",
+    "tag.species": "種",
 }
 
 JA = {
@@ -597,6 +622,17 @@ JA = {
     "calltype.wing": "羽音",
     "calltype.mechanical": "機械音",
     "calltype.recording": "録音",
+    "鸟类目": "鳥類の目",
+    "%lld 科 · %lld 种": "%lld科 · %lld種",
+    "本目共 %lld 科 · %lld 种，已全部列出": "この目の全 %lld科 · %lld種",
+    "上下滑动查看全部 %lld 目": "スクロールして全 %lld 目を表示",
+    "搜索结果": "検索結果",
+    "%lld 条录音": "%lld件の録音",
+    "还有 %lld 种 · 查看全部": "あと %lld種 · すべて見る",
+    "%lld 条": "%lld件",
+    "tag.order": "目",
+    "tag.family": "科",
+    "tag.species": "種",
 }
 
 KO = {
@@ -783,6 +819,17 @@ KO = {
     "calltype.wing": "날갯짓 소리",
     "calltype.mechanical": "기계음",
     "calltype.recording": "녹음",
+    "鸟类目": "조류 목",
+    "%lld 科 · %lld 种": "%lld과 · %lld종",
+    "本目共 %lld 科 · %lld 种，已全部列出": "이 목의 전체 %lld과 · %lld종",
+    "上下滑动查看全部 %lld 目": "스크롤하면 전체 %lld개 목 보기",
+    "搜索结果": "검색 결과",
+    "%lld 条录音": "녹음 %lld개",
+    "还有 %lld 种 · 查看全部": "%lld종 더 · 전체 보기",
+    "%lld 条": "%lld개",
+    "tag.order": "목",
+    "tag.family": "과",
+    "tag.species": "종",
 }
 
 ES = {
@@ -969,6 +1016,17 @@ ES = {
     "calltype.wing": "Sonidos de alas",
     "calltype.mechanical": "Sonidos mecánicos",
     "calltype.recording": "Grabación",
+    "鸟类目": "Órdenes",
+    "%lld 科 · %lld 种": "%lld familias · %lld especies",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Toda la orden: %lld familias · %lld especies",
+    "上下滑动查看全部 %lld 目": "Desliza para ver las %lld órdenes",
+    "搜索结果": "Resultados",
+    "%lld 条录音": "%lld grabaciones",
+    "还有 %lld 种 · 查看全部": "%lld especies más · Ver todo",
+    "%lld 条": "%lld resultados",
+    "tag.order": "Orden",
+    "tag.family": "Familia",
+    "tag.species": "Especie",
 }
 
 FR = {
@@ -1155,6 +1213,17 @@ FR = {
     "calltype.wing": "Bruits d'ailes",
     "calltype.mechanical": "Sons mécaniques",
     "calltype.recording": "Enregistrement",
+    "鸟类目": "Ordres",
+    "%lld 科 · %lld 种": "%lld familles · %lld espèces",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Total de l'ordre : %lld familles · %lld espèces",
+    "上下滑动查看全部 %lld 目": "Faites défiler pour voir les %lld ordres",
+    "搜索结果": "Résultats",
+    "%lld 条录音": "%lld enregistrements",
+    "还有 %lld 种 · 查看全部": "%lld espèces de plus · Tout voir",
+    "%lld 条": "%lld résultats",
+    "tag.order": "Ordre",
+    "tag.family": "Famille",
+    "tag.species": "Espèce",
 }
 
 DE = {
@@ -1341,6 +1410,17 @@ DE = {
     "calltype.wing": "Flügelgeräusche",
     "calltype.mechanical": "Mechanische Laute",
     "calltype.recording": "Aufnahme",
+    "鸟类目": "Ordnungen",
+    "%lld 科 · %lld 种": "%lld Familien · %lld Arten",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Die ganze Ordnung: %lld Familien · %lld Arten",
+    "上下滑动查看全部 %lld 目": "Scrollen für alle %lld Ordnungen",
+    "搜索结果": "Suchergebnisse",
+    "%lld 条录音": "%lld Aufnahmen",
+    "还有 %lld 种 · 查看全部": "%lld weitere Arten · Alle ansehen",
+    "%lld 条": "%lld Ergebnisse",
+    "tag.order": "Ordnung",
+    "tag.family": "Familie",
+    "tag.species": "Art",
 }
 
 PT = {
@@ -1527,6 +1607,17 @@ PT = {
     "calltype.wing": "Sons de asas",
     "calltype.mechanical": "Sons mecânicos",
     "calltype.recording": "Gravação",
+    "鸟类目": "Ordens",
+    "%lld 科 · %lld 种": "%lld famílias · %lld espécies",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Toda a ordem: %lld famílias · %lld espécies",
+    "上下滑动查看全部 %lld 目": "Role para ver todas as %lld ordens",
+    "搜索结果": "Resultados da pesquisa",
+    "%lld 条录音": "%lld gravações",
+    "还有 %lld 种 · 查看全部": "Mais %lld espécies · Ver tudo",
+    "%lld 条": "%lld resultados",
+    "tag.order": "Ordem",
+    "tag.family": "Família",
+    "tag.species": "Espécie",
 }
 
 RU = {
@@ -1713,6 +1804,17 @@ RU = {
     "calltype.wing": "Звуки крыльев",
     "calltype.mechanical": "Механические звуки",
     "calltype.recording": "Запись",
+    "鸟类目": "Отряды птиц",
+    "%lld 科 · %lld 种": "%lld семейств · %lld видов",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Всего в отряде: %lld семейств · %lld видов",
+    "上下滑动查看全部 %lld 目": "Прокрутите, чтобы увидеть все %lld отрядов",
+    "搜索结果": "Результаты поиска",
+    "%lld 条录音": "%lld записей",
+    "还有 %lld 种 · 查看全部": "Ещё %lld видов · Показать все",
+    "%lld 条": "%lld результатов",
+    "tag.order": "Отряд",
+    "tag.family": "Семейство",
+    "tag.species": "Вид",
 }
 
 IT = {
@@ -1899,6 +2001,17 @@ IT = {
     "calltype.wing": "Suoni alari",
     "calltype.mechanical": "Suoni meccanici",
     "calltype.recording": "Registrazione",
+    "鸟类目": "Ordini",
+    "%lld 科 · %lld 种": "%lld famiglie · %lld specie",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Tutto l'ordine: %lld famiglie · %lld specie",
+    "上下滑动查看全部 %lld 目": "Scorri per vedere tutti i %lld ordini",
+    "搜索结果": "Risultati",
+    "%lld 条录音": "%lld registrazioni",
+    "还有 %lld 种 · 查看全部": "Altre %lld specie · Vedi tutto",
+    "%lld 条": "%lld risultati",
+    "tag.order": "Ordine",
+    "tag.family": "Famiglia",
+    "tag.species": "Specie",
 }
 
 LANGS = {
@@ -2098,6 +2211,17 @@ NL = {
     "calltype.wing": "Vleugelgeluiden",
     "calltype.mechanical": "Mechanische geluiden",
     "calltype.recording": "Opname",
+    "鸟类目": "Orden",
+    "%lld 科 · %lld 种": "%lld families · %lld soorten",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Hele orde: %lld families · %lld soorten",
+    "上下滑动查看全部 %lld 目": "Scroll voor alle %lld orden",
+    "搜索结果": "Zoekresultaten",
+    "%lld 条录音": "%lld opnamen",
+    "还有 %lld 种 · 查看全部": "Nog %lld soorten · Alles bekijken",
+    "%lld 条": "%lld resultaten",
+    "tag.order": "Orde",
+    "tag.family": "Familie",
+    "tag.species": "Soort",
 }
 
 SV = {
@@ -2284,6 +2408,17 @@ SV = {
     "calltype.wing": "Vingljud",
     "calltype.mechanical": "Mekaniska ljud",
     "calltype.recording": "Inspelning",
+    "鸟类目": "Ordningar",
+    "%lld 科 · %lld 种": "%lld familjer · %lld arter",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Hela ordningen: %lld familjer · %lld arter",
+    "上下滑动查看全部 %lld 目": "Skrolla för alla %lld ordningar",
+    "搜索结果": "Sökresultat",
+    "%lld 条录音": "%lld inspelningar",
+    "还有 %lld 种 · 查看全部": "%lld arter till · Visa alla",
+    "%lld 条": "%lld resultat",
+    "tag.order": "Ordning",
+    "tag.family": "Familj",
+    "tag.species": "Art",
 }
 
 NB = {
@@ -2470,6 +2605,17 @@ NB = {
     "calltype.wing": "Vinglyder",
     "calltype.mechanical": "Mekaniske lyder",
     "calltype.recording": "Opptak",
+    "鸟类目": "Ordener",
+    "%lld 科 · %lld 种": "%lld familier · %lld arter",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Hele ordenen: %lld familier · %lld arter",
+    "上下滑动查看全部 %lld 目": "Bla for å se alle %lld ordener",
+    "搜索结果": "Søkeresultater",
+    "%lld 条录音": "%lld opptak",
+    "还有 %lld 种 · 查看全部": "%lld arter til · Se alle",
+    "%lld 条": "%lld resultater",
+    "tag.order": "Orden",
+    "tag.family": "Familie",
+    "tag.species": "Art",
 }
 
 DA = {
@@ -2656,6 +2802,17 @@ DA = {
     "calltype.wing": "Vingelyde",
     "calltype.mechanical": "Mekaniske lyde",
     "calltype.recording": "Optagelse",
+    "鸟类目": "Ordener",
+    "%lld 科 · %lld 种": "%lld familier · %lld arter",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Hele ordenen: %lld familier · %lld arter",
+    "上下滑动查看全部 %lld 目": "Rul for at se alle %lld ordener",
+    "搜索结果": "Søgeresultater",
+    "%lld 条录音": "%lld optagelser",
+    "还有 %lld 种 · 查看全部": "%lld arter mere · Se alle",
+    "%lld 条": "%lld resultater",
+    "tag.order": "Orden",
+    "tag.family": "Familie",
+    "tag.species": "Art",
 }
 
 PL = {
@@ -2842,6 +2999,17 @@ PL = {
     "calltype.wing": "Dźwięki skrzydeł",
     "calltype.mechanical": "Dźwięki mechaniczne",
     "calltype.recording": "Nagranie",
+    "鸟类目": "Rzędy",
+    "%lld 科 · %lld 种": "%lld rodzin · %lld gatunków",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Cały rząd: %lld rodzin · %lld gatunków",
+    "上下滑动查看全部 %lld 目": "Przewiń, aby zobaczyć wszystkie %lld rzędów",
+    "搜索结果": "Wyniki wyszukiwania",
+    "%lld 条录音": "%lld nagrań",
+    "还有 %lld 种 · 查看全部": "Jeszcze %lld gatunków · Zobacz wszystkie",
+    "%lld 条": "%lld wyników",
+    "tag.order": "Rząd",
+    "tag.family": "Rodzina",
+    "tag.species": "Gatunek",
 }
 
 UK = {
@@ -3028,6 +3196,17 @@ UK = {
     "calltype.wing": "Звуки крил",
     "calltype.mechanical": "Механічні звуки",
     "calltype.recording": "Запис",
+    "鸟类目": "Ряди птахів",
+    "%lld 科 · %lld 种": "%lld родин · %lld видів",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Усього в ряді: %lld родин · %lld видів",
+    "上下滑动查看全部 %lld 目": "Гортайте, щоб побачити всі %lld рядів",
+    "搜索结果": "Результати пошуку",
+    "%lld 条录音": "%lld записів",
+    "还有 %lld 种 · 查看全部": "Ще %lld видів · Показати все",
+    "%lld 条": "%lld результатів",
+    "tag.order": "Ряд",
+    "tag.family": "Родина",
+    "tag.species": "Вид",
 }
 
 HR = {
@@ -3214,6 +3393,17 @@ HR = {
     "calltype.wing": "Zvukovi krila",
     "calltype.mechanical": "Mehanički zvukovi",
     "calltype.recording": "Snimka",
+    "鸟类目": "Redovi",
+    "%lld 科 · %lld 种": "%lld porodica · %lld vrsta",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Cijeli red: %lld porodica · %lld vrsta",
+    "上下滑动查看全部 %lld 目": "Klizite za svih %lld redova",
+    "搜索结果": "Rezultati pretrage",
+    "%lld 条录音": "%lld snimaka",
+    "还有 %lld 种 · 查看全部": "Još %lld vrsta · Prikaži sve",
+    "%lld 条": "%lld rezultata",
+    "tag.order": "Red",
+    "tag.family": "Porodica",
+    "tag.species": "Vrsta",
 }
 
 TR = {
@@ -3400,6 +3590,17 @@ TR = {
     "calltype.wing": "Kanat sesleri",
     "calltype.mechanical": "Mekanik sesler",
     "calltype.recording": "Kayıt",
+    "鸟类目": "Takımlar",
+    "%lld 科 · %lld 种": "%lld familya · %lld tür",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Takımın tamamı: %lld familya · %lld tür",
+    "上下滑动查看全部 %lld 目": "Tüm %lld takımı görmek için kaydırın",
+    "搜索结果": "Arama sonuçları",
+    "%lld 条录音": "%lld kayıt",
+    "还有 %lld 种 · 查看全部": "%lld tür daha · Tümünü gör",
+    "%lld 条": "%lld sonuç",
+    "tag.order": "Takım",
+    "tag.family": "Familya",
+    "tag.species": "Tür",
 }
 
 CS = {
@@ -3586,6 +3787,17 @@ CS = {
     "calltype.wing": "Zvuky křídel",
     "calltype.mechanical": "Mechanické zvuky",
     "calltype.recording": "Nahrávka",
+    "鸟类目": "Řády",
+    "%lld 科 · %lld 种": "%lld čeledí · %lld druhů",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Celý řád: %lld čeledí · %lld druhů",
+    "上下滑动查看全部 %lld 目": "Posunutím zobrazíte všech %lld řádů",
+    "搜索结果": "Výsledky hledání",
+    "%lld 条录音": "%lld nahrávek",
+    "还有 %lld 种 · 查看全部": "Dalších %lld druhů · Zobrazit vše",
+    "%lld 条": "%lld výsledků",
+    "tag.order": "Řád",
+    "tag.family": "Čeleď",
+    "tag.species": "Druh",
 }
 
 SK = {
@@ -3772,6 +3984,17 @@ SK = {
     "calltype.wing": "Zvuky krídel",
     "calltype.mechanical": "Mechanické zvuky",
     "calltype.recording": "Nahrávka",
+    "鸟类目": "Rady",
+    "%lld 科 · %lld 种": "%lld čeľadí · %lld druhov",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Celý rad: %lld čeľadí · %lld druhov",
+    "上下滑动查看全部 %lld 目": "Posunutím zobrazíte všetkých %lld radov",
+    "搜索结果": "Výsledky hľadania",
+    "%lld 条录音": "%lld nahrávok",
+    "还有 %lld 种 · 查看全部": "Ďalších %lld druhov · Zobraziť všetko",
+    "%lld 条": "%lld výsledkov",
+    "tag.order": "Rad",
+    "tag.family": "Čeľaď",
+    "tag.species": "Druh",
 }
 
 CA = {
@@ -3958,6 +4181,17 @@ CA = {
     "calltype.wing": "Sons alars",
     "calltype.mechanical": "Sons mecànics",
     "calltype.recording": "Enregistrament",
+    "鸟类目": "Ordres",
+    "%lld 科 · %lld 种": "%lld famílies · %lld espècies",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Tot l'ordre: %lld famílies · %lld espècies",
+    "上下滑动查看全部 %lld 目": "Desplaça't per veure els %lld ordres",
+    "搜索结果": "Resultats de la cerca",
+    "%lld 条录音": "%lld enregistraments",
+    "还有 %lld 种 · 查看全部": "%lld espècies més · Mostra-ho tot",
+    "%lld 条": "%lld resultats",
+    "tag.order": "Ordre",
+    "tag.family": "Família",
+    "tag.species": "Espècie",
 }
 
 FI = {
@@ -4144,6 +4378,17 @@ FI = {
     "calltype.wing": "Siipien äänet",
     "calltype.mechanical": "Mekaaniset äänet",
     "calltype.recording": "Äänite",
+    "鸟类目": "Lahkot",
+    "%lld 科 · %lld 种": "%lld heimoa · %lld lajia",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Koko lahko: %lld heimoa · %lld lajia",
+    "上下滑动查看全部 %lld 目": "Selaa nähdäksesi kaikki %lld lahkoa",
+    "搜索结果": "Hakutulokset",
+    "%lld 条录音": "%lld äänitettä",
+    "还有 %lld 种 · 查看全部": "Vielä %lld lajia · Näytä kaikki",
+    "%lld 条": "%lld tulosta",
+    "tag.order": "Lahko",
+    "tag.family": "Heimo",
+    "tag.species": "Laji",
 }
 
 LT = {
@@ -4330,6 +4575,17 @@ LT = {
     "calltype.wing": "Sparnų garsai",
     "calltype.mechanical": "Mechaniniai garsai",
     "calltype.recording": "Įrašas",
+    "鸟类目": "Būriai",
+    "%lld 科 · %lld 种": "%lld šeimų · %lld rūšių",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Visas būrys: %lld šeimų · %lld rūšių",
+    "上下滑动查看全部 %lld 目": "Slinkite, kad pamatytumėte visus %lld būrių",
+    "搜索结果": "Paieškos rezultatai",
+    "%lld 条录音": "%lld įrašų",
+    "还有 %lld 种 · 查看全部": "Dar %lld rūšių · Rodyti viską",
+    "%lld 条": "%lld rezultatų",
+    "tag.order": "Būrys",
+    "tag.family": "Šeima",
+    "tag.species": "Rūšis",
 }
 
 SR = {
@@ -4516,6 +4772,17 @@ SR = {
     "calltype.wing": "Zvukovi krila",
     "calltype.mechanical": "Mehanički zvukovi",
     "calltype.recording": "Snimak",
+    "鸟类目": "Редови",
+    "%lld 科 · %lld 种": "%lld породица · %lld врста",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Цео ред: %lld породица · %lld врста",
+    "上下滑动查看全部 %lld 目": "Клизните да видите свих %lld редова",
+    "搜索结果": "Резултати претраге",
+    "%lld 条录音": "%lld снимака",
+    "还有 %lld 种 · 查看全部": "Још %lld врста · Прикажи све",
+    "%lld 条": "%lld резултата",
+    "tag.order": "Ред",
+    "tag.family": "Породица",
+    "tag.species": "Врста",
 }
 
 HU = {
@@ -4702,6 +4969,17 @@ HU = {
     "calltype.wing": "Szárnyhangok",
     "calltype.mechanical": "Mechanikus hangok",
     "calltype.recording": "Felvétel",
+    "鸟类目": "Rendek",
+    "%lld 科 · %lld 种": "%lld család · %lld faj",
+    "本目共 %lld 科 · %lld 种，已全部列出": "A teljes rend: %lld család · %lld faj",
+    "上下滑动查看全部 %lld 目": "Görgessen az összes %lld rendhez",
+    "搜索结果": "Keresési eredmények",
+    "%lld 条录音": "%lld felvétel",
+    "还有 %lld 种 · 查看全部": "További %lld faj · Összes megjelenítése",
+    "%lld 条": "%lld találat",
+    "tag.order": "Rend",
+    "tag.family": "Család",
+    "tag.species": "Faj",
 }
 
 ET = {
@@ -4888,6 +5166,17 @@ ET = {
     "calltype.wing": "Tiivahelid",
     "calltype.mechanical": "Mehhaanilised helid",
     "calltype.recording": "Salvestis",
+    "鸟类目": "Seltsid",
+    "%lld 科 · %lld 种": "%lld sugukonda · %lld liiki",
+    "本目共 %lld 科 · %lld 种，已全部列出": "Kogu selts: %lld sugukonda · %lld liiki",
+    "上下滑动查看全部 %lld 目": "Keri, et näha kõiki %lld seltsi",
+    "搜索结果": "Otsingutulemused",
+    "%lld 条录音": "%lld salvestist",
+    "还有 %lld 种 · 查看全部": "Veel %lld liiki · Näita kõiki",
+    "%lld 条": "%lld tulemust",
+    "tag.order": "Selts",
+    "tag.family": "Sugukond",
+    "tag.species": "Liik",
 }
 
 # Batch 2 (2026-11-19): every remaining names-table language with >=50%

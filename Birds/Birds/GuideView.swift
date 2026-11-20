@@ -1,31 +1,36 @@
 import SwiftUI
 
-/// Tab 2 图鉴 （晨雾青谷， 方案 A): header + glass search pill, order
-/// chips, then family sections with 2-column glass species grids.
-/// Search keeps the suggestion-style flow (direct to detail).
+/// Tab 2 图鉴 (sidebar redesign, 2026-11-20, per 泉's spec mock):
+/// header + inline search over a two-column browser — a 106pt left
+/// rail lists all 45 orders (independently scrollable, selection
+/// always visible), the right pane shows the selected order's family
+/// cards, which expand inline to species rows. Typing in the search
+/// field swaps the right pane to cross-order 目/科/种 results.
 struct GuideView: View {
     let db: BirdDatabase
     @State private var orders: [TaxonGroup] = []
-    /// nil = 全部 (order overview); otherwise the selected order.
     @State private var selectedOrder: TaxonGroup?
     @State private var families: [TaxonGroup] = []
-    @State private var previews: [String: [SpeciesSummary]] = [:]
-
-    @State private var searchActive = false
+    @State private var expandedFamily: String?
+    @State private var familySpecies: [String: [SpeciesSummary]] = [:]
+    @State private var allFamilies: [(order: TaxonGroup, family: TaxonGroup)] = []
     @State private var query = ""
-    @State private var recents: [String] = []
+    @State private var railScrolled = false
+    @State private var railScrollTarget: String?
     @State private var path = NavigationPath()
     @FocusState private var searchFocused: Bool
 
-    private let recentsKey = "recentSearches.v1"
+    private var trimmedQuery: String { query.trimmingCharacters(in: .whitespaces) }
+    private var searching: Bool { !trimmedQuery.isEmpty }
 
     var body: some View {
         NavigationStack(path: $path) {
-            Group {
-                if searchActive {
-                    searchView
-                } else {
-                    browserView
+            VStack(spacing: 0) {
+                header
+                Rectangle().fill(Color.hairline).frame(height: 1)
+                HStack(spacing: 0) {
+                    rail
+                    mainPane
                 }
             }
             .paperBackground()
@@ -35,31 +40,20 @@ struct GuideView: View {
             }
         }
         .onAppear {
-            if orders.isEmpty { orders = db.orderGroups() }
-            recents = UserDefaults.standard.stringArray(forKey: recentsKey) ?? []
+            if orders.isEmpty {
+                orders = db.orderGroups()
+                if let first = orders.first { select(order: first) }
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: .switchToGuideSearch)) { _ in
-            searchActive = true
+            searchFocused = true
+        }
+        .onChange(of: query) { _, new in
+            if !new.trimmingCharacters(in: .whitespaces).isEmpty { loadAllFamilies() }
         }
     }
 
-    // MARK: - Browser
-
-    private var browserView: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                header
-                orderChips
-                if let order = selectedOrder {
-                    familySections(order)
-                } else {
-                    orderOverview
-                }
-            }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 24)
-        }
-    }
+    // MARK: - Header
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -72,338 +66,476 @@ struct GuideView: View {
                 .font(.system(size: 28, weight: .bold))
                 .foregroundStyle(Color.ink)
                 .padding(.top, 3)
-            Button {
-                searchActive = true
-                searchFocused = true
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass")
-                        .font(.system(size: 14, weight: .semibold))
-                    Text("全库搜索：中文名 / 学名 / 科目")
-                    Spacer()
-                }
-                .font(.system(size: 14))
-                .foregroundStyle(Color.inkSub)
-                .padding(.horizontal, 16)
-                .frame(height: 44)
-                .glassCard(radius: 22)
-            }
-            .buttonStyle(.plain)
-            .padding(.top, 16)
-        }
-    }
-
-    private var orderChips: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                chip(title: String(localized: "全部"), selected: selectedOrder == nil) {
-                    selectedOrder = nil
-                    families = []
-                    previews = [:]
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Color.inkSub)
+                TextField("全库搜索：中文名 / 学名 / 科目", text: $query)
+                    .focused($searchFocused)
+                    .submitLabel(.search)
+                    .foregroundStyle(Color.ink)
+                if !query.isEmpty {
+                    Button { query = "" } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(Color.inkSub)
+                    }
+                    .buttonStyle(.plain)
                 }
-                ForEach(orders) { order in
-                    chip(title: order.displayName, selected: selectedOrder?.id == order.id) {
-                        select(order: order)
+            }
+            .font(.system(size: 14))
+            .padding(.horizontal, 16)
+            .frame(height: 44)
+            .glassCard(radius: 22)
+            .padding(.top, 16)
+            .padding(.bottom, 12)
+        }
+        .padding(.horizontal, 24)
+    }
+
+    // MARK: - Order rail
+
+    private var rail: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 4) {
+                Text("鸟类目")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(Color.inkSub)
+                Text("\(orders.count)")
+                    .font(.system(size: 10.5, weight: .bold))
+                    .foregroundStyle(Color.moss)
+            }
+            .frame(height: 34)
+            Rectangle().fill(Color.hairline).frame(height: 1)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(orders) { order in
+                            railItem(order).id(order.id)
+                        }
+                    }
+                    .padding(.vertical, 6)
+                    .background {
+                        GeometryReader { geo in
+                            Color.clear.preference(
+                                key: RailOffsetKey.self,
+                                value: geo.frame(in: .named("guideRail")).minY)
+                        }
+                    }
+                }
+                .coordinateSpace(name: "guideRail")
+                .onPreferenceChange(RailOffsetKey.self) { y in
+                    let scrolled = y < -12
+                    if scrolled != railScrolled { railScrolled = scrolled }
+                }
+                .onChange(of: railScrollTarget) { _, target in
+                    if let target {
+                        withAnimation { proxy.scrollTo(target, anchor: .center) }
+                        railScrollTarget = nil
                     }
                 }
             }
-            .padding(.vertical, 4)
+            Text("上下滑动查看全部 \(orders.count) 目")
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(Color.inkSub)
+                .frame(height: 26)
+                .opacity(railScrolled ? 0 : 1)
+                .animation(.easeOut(duration: 0.3), value: railScrolled)
         }
-        .padding(.horizontal, -24)
-        .padding(.leading, 24)
-        .padding(.top, 14)
+        .frame(width: 106)
+        .background(Color.sideRail)
     }
 
-    private func chip(title: String, selected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
-                .font(.system(size: 12.5, weight: .semibold))
-                .foregroundStyle(selected ? .white : Color.mossDeep)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .background(selected ? Color.moss : Color.glassFill, in: Capsule())
-                .overlay {
-                    if !selected {
-                        Capsule().strokeBorder(Color.moss.opacity(0.22), lineWidth: 1)
-                    }
+    private func railItem(_ order: TaxonGroup) -> some View {
+        let selected = selectedOrder?.id == order.id
+        return Button {
+            select(order: order)
+        } label: {
+            HStack(spacing: 0) {
+                Rectangle()
+                    .fill(selected ? Color.moss : Color.clear)
+                    .frame(width: 3)
+                    .padding(.vertical, 9)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(order.displayName)
+                        .font(.system(size: 12, weight: selected ? .bold : .semibold))
+                        .foregroundStyle(selected ? Color.mossDeep : Color.ink.opacity(0.75))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Text("\(order.count) 种")
+                        .font(.system(size: 10, weight: selected ? .bold : .regular))
+                        .foregroundStyle(selected ? Color.moss : Color.inkSub)
                 }
+                .padding(.leading, 8)
+                Spacer(minLength: 0)
+            }
+            .frame(minHeight: 54)
+            .background {
+                if selected {
+                    UnevenRoundedRectangle(
+                        topLeadingRadius: 0, bottomLeadingRadius: 0,
+                        bottomTrailingRadius: 12, topTrailingRadius: 12)
+                        .fill(Color.paperTop)
+                }
+            }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
 
-    /// 全部 state: one glass row per order.
-    private var orderOverview: some View {
-        LazyVStack(spacing: 10) {
-            ForEach(orders) { order in
-                Button {
-                    select(order: order)
-                } label: {
-                    HStack(spacing: 12) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(order.displayName)
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(Color.ink)
-                            Text(order.nameEn)
-                                .font(.caption)
-                                .italic()
-                                .foregroundStyle(Color.inkSub)
+    // MARK: - Main pane
+
+    private var mainPane: some View {
+        VStack(spacing: 0) {
+            cap
+            ScrollView {
+                LazyVStack(spacing: 10) {
+                    if searching {
+                        searchResults
+                    } else {
+                        ForEach(families) { family in
+                            familyCard(family)
                         }
-                        Spacer()
-                        Text("\(order.count) 种")
-                            .font(.caption)
-                            .foregroundStyle(Color.inkSub)
-                        Image(systemName: "chevron.right")
-                            .font(.caption2)
-                            .foregroundStyle(Color.inkSub)
+                        if let order = selectedOrder {
+                            Text("本目共 \(families.count) 科 · \(order.count) 种，已全部列出")
+                                .font(.system(size: 10.5))
+                                .foregroundStyle(Color.inkSub)
+                                .frame(maxWidth: .infinity)
+                                .padding(.top, 3)
+                        }
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .glassCard(radius: 16)
                 }
-                .buttonStyle(.plain)
+                .padding(.horizontal, 13)
+                .padding(.top, 13)
+                .padding(.bottom, 22)
             }
         }
-        .padding(.top, 14)
+        .frame(maxWidth: .infinity)
     }
 
-    /// Selected order: family sections, each with a 6-species preview
-    /// grid; the section header pushes the full family page.
-    private func familySections(_ order: TaxonGroup) -> some View {
-        LazyVStack(alignment: .leading, spacing: 0) {
-            ForEach(families) { family in
-                NavigationLink {
-                    FamilySpeciesPage(db: db, family: family)
-                } label: {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("\(order.displayName) · \(family.displayName)")
-                            .font(.system(size: 18, weight: .bold))
-                            .foregroundStyle(Color.ink)
-                        Spacer()
-                        Text("共 \(family.count) 种 ›")
-                            .font(.system(size: 12))
-                            .foregroundStyle(Color.inkSub)
-                    }
+    private var cap: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(searching ? String(localized: "搜索结果") : (selectedOrder?.displayName ?? ""))
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(Color.ink)
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+                if searching {
+                    Text("\(hits.count) 条")
+                        .font(.system(size: 10.5, weight: .bold))
+                        .foregroundStyle(Color.moss)
+                } else if let order = selectedOrder {
+                    Text("\(families.count) 科 · \(order.count) 种")
+                        .font(.system(size: 10.5, weight: .bold))
+                        .foregroundStyle(Color.moss)
                 }
-                .buttonStyle(.plain)
-                .padding(.top, 22)
+            }
+            Text(searching ? trimmedQuery : capSubline)
+                .font(.system(size: 10))
+                .foregroundStyle(Color.inkSub)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 15)
+        .padding(.top, 13)
+        .padding(.bottom, 11)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(Color.hairline).frame(height: 1)
+        }
+    }
 
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                    ForEach(previews[family.nameEn] ?? []) { sp in
+    /// The order's other name: Latin under a Chinese heading, Chinese
+    /// under a Latin heading.
+    private var capSubline: String {
+        guard let order = selectedOrder else { return "" }
+        return order.displayName == order.nameEn ? (order.nameZh ?? "") : order.nameEn
+    }
+
+    // MARK: - Family cards
+
+    private func familyCard(_ family: TaxonGroup) -> some View {
+        let expanded = expandedFamily == family.nameEn
+        let list = familySpecies[family.nameEn] ?? []
+        let shown = Array(list.prefix(50))
+        return VStack(spacing: 0) {
+            Button {
+                toggle(family)
+            } label: {
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(family.displayName)
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(Color.ink)
+                            .lineLimit(1)
+                        HStack(spacing: 4) {
+                            Text(family.nameEn)
+                            Text("·")
+                            Text("\(family.count) 种")
+                        }
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(Color.inkSub)
+                        .lineLimit(1)
+                    }
+                    Spacer(minLength: 0)
+                    Text("\(family.count)")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(Color.moss)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Color.mossTint, in: Capsule())
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Color.inkSub)
+                        .rotationEffect(.degrees(expanded ? 180 : 0))
+                }
+                .padding(.horizontal, 13)
+                .padding(.vertical, 12)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            if expanded {
+                Rectangle().fill(Color.hairline).frame(height: 1)
+                VStack(spacing: 0) {
+                    ForEach(shown) { sp in
+                        speciesRow(sp)
+                    }
+                    if list.count > shown.count {
                         NavigationLink {
-                            SpeciesDetailView(db: db, speciesId: sp.id)
+                            FamilySpeciesPage(db: db, family: family)
                         } label: {
-                            SpeciesGridCard(species: sp)
+                            Text("还有 \(family.count - shown.count) 种 · 查看全部")
+                                .font(.system(size: 10.5))
+                                .foregroundStyle(Color.inkSub)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.horizontal, 13)
+                                .padding(.vertical, 10)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                .padding(.top, 12)
+                .padding(.vertical, 4)
             }
         }
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(Color.hairline, lineWidth: 1)
+        }
+        .shadow(color: Color.glassShadow, radius: 8, x: 0, y: 3)
+    }
+
+    private func speciesRow(_ sp: SpeciesSummary) -> some View {
+        Button {
+            path.append(sp.id)
+        } label: {
+            HStack(spacing: 9) {
+                StickerView(urlString: sp.stickerURL, size: 38)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(sp.displayName)
+                        .font(.system(size: 12.5, weight: .bold))
+                        .foregroundStyle(Color.ink)
+                        .lineLimit(1)
+                    Text(sp.scientificName)
+                        .font(.system(size: 10))
+                        .italic()
+                        .foregroundStyle(Color.inkSub)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 0)
+                if sp.displayCallCount > 0 {
+                    Text("\(sp.displayCallCount) 条录音")
+                        .font(.system(size: 9.5))
+                        .foregroundStyle(Color.inkSub)
+                }
+            }
+            .padding(.horizontal, 13)
+            .padding(.vertical, 8)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Search
 
-    private var searchView: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 10) {
-                HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass").foregroundStyle(Color.inkSub)
-                    TextField("搜索中文名 / 学名 / 拼音", text: $query)
-                        .focused($searchFocused)
-                        .submitLabel(.search)
-                    if !query.isEmpty {
-                        Button { query = "" } label: {
-                            Image(systemName: "xmark.circle.fill").foregroundStyle(Color.inkSub)
-                        }
-                    }
-                }
-                .font(.system(size: 14))
-                .padding(.horizontal, 16)
-                .frame(height: 44)
-                .glassCard(radius: 22)
-                Button("取消") {
-                    searchActive = false
-                    query = ""
-                }
-                .foregroundStyle(Color.mossDeep)
-            }
-            .padding(.horizontal, 24)
-            .padding(.top, 14)
+    private enum GuideHit: Identifiable {
+        case order(TaxonGroup)
+        case family(order: TaxonGroup, family: TaxonGroup)
+        case species(SpeciesSummary)
 
-            if query.trimmingCharacters(in: .whitespaces).isEmpty {
-                searchHome
-            } else {
-                suggestions
-            }
-        }
-        .onAppear { searchFocused = true }
-    }
-
-    private var searchHome: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                if !recents.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("最近搜索").font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
-                        ForEach(recents, id: \.self) { entry in
-                            let parts = entry.split(separator: "\t", maxSplits: 1)
-                            if parts.count == 2 {
-                                Button {
-                                    path.append(String(parts[0]))
-                                } label: {
-                                    HStack {
-                                        Image(systemName: "clock").foregroundStyle(Color.inkSub)
-                                        Text(String(parts[1])).foregroundStyle(Color.ink)
-                                        Spacer()
-                                    }
-                                    .padding(.vertical, 6)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-                }
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("热门科").font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
-                    FlowChips(items: Self.hotFamilies.map { AppLanguage.isChinese ? $0.zh : $0.en }) { label in
-                        if let fam = Self.hotFamilies.first(where: { $0.zh == label || $0.en == label }) {
-                            jumpToFamily(enName: fam.en)
-                        }
-                    }
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 24)
-            .padding(.top, 12)
-        }
-    }
-
-    private var suggestions: some View {
-        let results = db.search(query, limit: 8)
-        return Group {
-            if results.isEmpty {
-                VStack(spacing: 10) {
-                    Image(systemName: "bird")
-                        .font(.system(size: 40))
-                        .foregroundStyle(Color.inkSub)
-                    Text("没有找到「\(query)」")
-                        .font(.headline)
-                        .foregroundStyle(Color.ink)
-                    Text("试试中文名、学名或拼音首字母")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.inkSub)
-                }
-                .padding(.top, 48)
-                .frame(maxWidth: .infinity)
-                Spacer()
-            } else {
-                ScrollView {
-                    LazyVStack(spacing: 8) {
-                        ForEach(results) { sp in
-                            Button {
-                                saveRecent(sp)
-                                path.append(sp.id)
-                            } label: {
-                                HStack(spacing: 12) {
-                                    StickerView(urlString: sp.stickerURL, size: 44)
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(sp.displayName)
-                                            .font(.system(size: 16, weight: .medium))
-                                            .foregroundStyle(Color.ink)
-                                        Text(sp.scientificName)
-                                            .font(.caption)
-                                            .italic()
-                                            .foregroundStyle(Color.inkSub)
-                                    }
-                                    Spacer()
-                                    if sp.hasCalls {
-                                        Image(systemName: "waveform")
-                                            .font(.caption)
-                                            .foregroundStyle(Color.ochre)
-                                    }
-                                }
-                                .padding(10)
-                                .glassCard(radius: 16)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                    .padding(.horizontal, 24)
-                    .padding(.top, 12)
-                }
+        var id: String {
+            switch self {
+            case .order(let o): return "o:" + o.id
+            case .family(_, let f): return "f:" + f.id
+            case .species(let s): return "s:" + s.id
             }
         }
     }
 
-    // MARK: - Selection / data
-
-    private func select(order: TaxonGroup) {
-        selectedOrder = order
-        families = db.familyGroups(orderEn: order.nameEn)
-        var map: [String: [SpeciesSummary]] = [:]
-        for family in families {
-            map[family.nameEn] = db.species(inFamily: family.nameEn, limit: 6)
+    private var hits: [GuideHit] {
+        let q = trimmedQuery.lowercased()
+        guard !q.isEmpty else { return [] }
+        var out: [GuideHit] = []
+        for order in orders where taxonMatches(order, q) {
+            out.append(.order(order))
         }
-        previews = map
+        for pair in allFamilies where taxonMatches(pair.family, q) {
+            out.append(.family(order: pair.order, family: pair.family))
+        }
+        for sp in db.search(trimmedQuery, limit: 40) {
+            out.append(.species(sp))
+        }
+        return out
     }
 
-    /// Popular families for the search home. Labels follow the UI
-    /// language (Chinese name / Latin family name); the jump matches
-    /// on family_en. Note: Columbidae is 鸠鸽科 in the datapack —
-    /// the old hardcoded 鸽科 chip never matched anything.
-    private static let hotFamilies: [(en: String, zh: String)] = [
-        ("Passeridae", "雀科"),
-        ("Muscicapidae", "鹟科"),
-        ("Phylloscopidae", "柳莺科"),
-        ("Corvidae", "鸦科"),
-        ("Anatidae", "鸭科"),
-        ("Columbidae", "鸠鸽科"),
-        ("Cuculidae", "杜鹃科"),
-        ("Picidae", "啄木鸟科"),
-    ]
+    private func taxonMatches(_ taxon: TaxonGroup, _ q: String) -> Bool {
+        taxon.nameEn.lowercased().contains(q)
+            || (taxon.nameZh?.contains(q) ?? false)
+            || taxon.displayName.lowercased().contains(q)
+    }
 
-    private func jumpToFamily(enName: String) {
-        for order in orders {
-            let fams = db.familyGroups(orderEn: order.nameEn)
-            if fams.contains(where: { $0.nameEn == enName }) {
-                select(order: order)
-                searchActive = false
-                query = ""
-                return
+    @ViewBuilder
+    private var searchResults: some View {
+        if hits.isEmpty {
+            VStack(spacing: 10) {
+                Image(systemName: "bird")
+                    .font(.system(size: 36))
+                    .foregroundStyle(Color.inkSub)
+                Text("没有找到「\(trimmedQuery)」")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Color.ink)
+                Text("试试中文名、学名或拼音首字母")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.inkSub)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, 40)
+        } else {
+            ForEach(hits) { hit in
+                hitRow(hit)
             }
         }
     }
 
-    private func saveRecent(_ sp: SpeciesSummary) {
-        let entry = "\(sp.id)\t\(sp.displayName)"
-        var list = recents.filter { !$0.hasPrefix(sp.id + "\t") }
-        list.insert(entry, at: 0)
-        recents = Array(list.prefix(5))
-        UserDefaults.standard.set(recents, forKey: recentsKey)
-    }
-}
-
-/// Simple wrapping chips row.
-struct FlowChips: View {
-    let items: [String]
-    let onTap: (String) -> Void
-
-    var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 76), spacing: 8)], spacing: 8) {
-            ForEach(items, id: \.self) { item in
+    private func hitRow(_ hit: GuideHit) -> some View {
+        Group {
+            switch hit {
+            case .order(let order):
                 Button {
-                    onTap(item)
+                    query = ""
+                    select(order: order, scrollRail: true)
                 } label: {
-                    Text(item)
-                        .font(.subheadline)
-                        .foregroundStyle(Color.mossDeep)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
-                        .background(Color.mossTint, in: Capsule())
+                    hitContent(tagKey: "tag.order", title: order.displayName,
+                               sub: order.nameEn, sticker: nil)
+                }
+                .buttonStyle(.plain)
+            case .family(let order, let family):
+                Button {
+                    query = ""
+                    select(order: order, expandFamily: family.nameEn, scrollRail: true)
+                } label: {
+                    hitContent(tagKey: "tag.family", title: family.displayName,
+                               sub: family.nameEn, sticker: nil)
+                }
+                .buttonStyle(.plain)
+            case .species(let sp):
+                Button {
+                    path.append(sp.id)
+                } label: {
+                    hitContent(tagKey: "tag.species", title: sp.displayName,
+                               sub: sp.scientificName, sticker: sp.stickerURL)
                 }
                 .buttonStyle(.plain)
             }
         }
+    }
+
+    private func hitContent(tagKey: String, title: String, sub: String, sticker: String?) -> some View {
+        HStack(spacing: 9) {
+            if let sticker {
+                StickerView(urlString: sticker, size: 38)
+            } else {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(Color.mossTint)
+                    Text(NSLocalizedString(tagKey, comment: ""))
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(Color.mossDeep)
+                }
+                .frame(width: 38, height: 38)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 5) {
+                    Text(NSLocalizedString(tagKey, comment: ""))
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(Color.moss)
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 1)
+                        .background(Color.mossTint, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                    Text(title)
+                        .font(.system(size: 12.5, weight: .bold))
+                        .foregroundStyle(Color.ink)
+                        .lineLimit(1)
+                }
+                Text(sub)
+                    .font(.system(size: 10))
+                    .italic()
+                    .foregroundStyle(Color.inkSub)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(Color.hairline, lineWidth: 1)
+        }
+        .contentShape(Rectangle())
+    }
+
+    // MARK: - Selection / data
+
+    private func select(order: TaxonGroup, expandFamily: String? = nil, scrollRail: Bool = false) {
+        selectedOrder = order
+        families = db.familyGroups(orderEn: order.nameEn)
+        familySpecies = [:]
+        expandedFamily = expandFamily ?? families.first?.nameEn
+        if let expandedFamily { loadSpecies(familyEn: expandedFamily) }
+        if scrollRail { railScrollTarget = order.id }
+    }
+
+    private func toggle(_ family: TaxonGroup) {
+        if expandedFamily == family.nameEn {
+            expandedFamily = nil
+        } else {
+            expandedFamily = family.nameEn
+            loadSpecies(familyEn: family.nameEn)
+        }
+    }
+
+    private func loadSpecies(familyEn: String) {
+        if familySpecies[familyEn] == nil {
+            familySpecies[familyEn] = db.species(inFamily: familyEn)
+        }
+    }
+
+    private func loadAllFamilies() {
+        guard allFamilies.isEmpty, !orders.isEmpty else { return }
+        var out: [(order: TaxonGroup, family: TaxonGroup)] = []
+        for order in orders {
+            for family in db.familyGroups(orderEn: order.nameEn) {
+                out.append((order: order, family: family))
+            }
+        }
+        allFamilies = out
+    }
+}
+
+private struct RailOffsetKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
     }
 }

@@ -43,4 +43,17 @@
     <string name="pause">Pause</string>
     <string name="load_failed">Failed to load</string>
     <string name="coming_soon">This page lands in the next milestone</string>
+    <string name="guide_orders_cap">Orders</string>
+    <string name="guide_scroll_tip">Scroll to see all %d orders</string>
+    <string name="guide_fam_species">%1$d families · %2$d species</string>
+    <string name="guide_endcap">All %1$d families · %2$d species in this order</string>
+    <string name="guide_recordings">%d recordings</string>
+    <string name="guide_more">%d more species · View all</string>
+    <string name="count_species">%d species</string>
+    <string name="search_results">Search results</string>
+    <string name="search_count">%d results</string>
+    <string name="search_no_results">No matching birds</string>
+    <string name="tag_order">Order</string>
+    <string name="tag_family">Family</string>
+    <string name="tag_species">Species</string>
 </resources>

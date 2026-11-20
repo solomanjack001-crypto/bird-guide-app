@@ -43,6 +43,7 @@ extension Color {
     static let paperTop = dyn(0xEFF8F5, 0x0D1713)      // stage gradient top
     static let paperBottom = dyn(0xF9FBFA, 0x0A100E)   // stage gradient bottom
     static let paper = dyn(0xF2FAF7, 0x0C1411)         // flat fallback
+    static let sideRail = dyn(0xEAF4EF, 0x101B17)      // guide order rail
     static let card = dyn(0xFFFFFF, 0x16211C)          // solid card surface
     static let glassFill = dynA(0xFFFFFF, 0.68, 0xFFFFFF, 0.08)   // glass card fill
     static let glassBorder = dynA(0xFFFFFF, 0.9, 0xFFFFFF, 0.14)  // glass card rim

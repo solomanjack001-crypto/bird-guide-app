@@ -47,6 +47,8 @@ object BirdsColors {
     val HairlineDark = Color(0xFF22332C)
     val StickerBack = Color(0xFFFFFFFF)       // dark: #1E2B26
     val StickerBackDark = Color(0xFF1E2B26)
+    val SideRail = Color(0xFFEAF4EF)          // guide order rail (dark: #101B17)
+    val SideRailDark = Color(0xFF101B17)
 
     // Semantic
     val Warn = Color(0xFFE9A23B)
@@ -65,6 +67,8 @@ object BirdsColors {
     fun glassBorder(dark: Boolean) = if (dark) GlassBorderDark else GlassBorder
     fun hairline(dark: Boolean) = if (dark) HairlineDark else Hairline
     fun stickerBack(dark: Boolean) = if (dark) StickerBackDark else StickerBack
+    fun sideRail(dark: Boolean) = if (dark) SideRailDark else SideRail
+    fun paperTop(dark: Boolean) = if (dark) PaperTopDark else PaperTop
 
     fun pageBrush(dark: Boolean): Brush = Brush.verticalGradient(
         colors = if (dark) listOf(PaperTopDark, PaperBottomDark) else listOf(PaperTop, PaperBottom)
