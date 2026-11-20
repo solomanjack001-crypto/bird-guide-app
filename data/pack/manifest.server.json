@@ -1,22 +1,22 @@
 {
   "pack": "birds-datapack",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "built": "2026-11-20",
   "taxonomy": "AviList v2026",
   "sqlite": {
     "file": "birds.sqlite",
-    "size_bytes": 87576576,
-    "sha256": "0d7659df13d18ee0ece63269896ee1d0a6c992d274b80dd67a1546d4593fa4c6"
+    "size_bytes": 87580672,
+    "sha256": "22c5a73b4dd1990b88e69f6b0b0da86ad557e2324c7d4fd0d999b34eb1429914"
   },
   "sqlite_gz": {
     "file": "birds.sqlite.gz",
-    "size_bytes": 24296627,
-    "sha256": "2cfba629c357d87d52f95750b69fc82cd8d0bd10484df7f718c85ab902950edc"
+    "size_bytes": 24297186,
+    "sha256": "48560d4f2150c88d91d397f725e92326fd38707291e8ca145d8d785499ae937c"
   },
   "counts": {
     "species": 11011,
     "names": 310074,
-    "calls": 35016,
+    "calls": 35021,
     "traits": 10423,
     "conservation": 10158,
     "stickers": 11011,
