@@ -185,9 +185,12 @@ struct StickerView: View {
     }
 
     private var placeholder: some View {
-        Image(systemName: "bird")
-            .font(.system(size: size * 0.4))
-            .foregroundStyle(Color.inkSub)
+        // Default image (泉 2026-11-20): white kingfisher vector on the
+        // brand gradient — shown while loading and when a load fails.
+        Image("PlaceholderBird")
+            .resizable()
+            .scaledToFit()
+            .padding(size * 0.06)
     }
 }
 
@@ -215,9 +218,10 @@ struct CutoutView: View {
     }
 
     private var placeholder: some View {
-        Image(systemName: "bird")
-            .font(.system(size: height * 0.5))
-            .foregroundStyle(Color.inkSub.opacity(0.5))
+        Image("PlaceholderBird")
+            .resizable()
+            .scaledToFit()
+            .frame(height: height * 0.82)
     }
 }
 

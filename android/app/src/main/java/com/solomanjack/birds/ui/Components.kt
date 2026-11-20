@@ -134,6 +134,7 @@ fun GlideImage(
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Fit,
     errorModel: String? = null,
+    placeholderRes: Int? = null,
 ) {
     AndroidView(
         factory = { ctx ->
@@ -148,8 +149,15 @@ fun GlideImage(
         update = { view ->
             view.contentDescription = contentDescription
             var request = Glide.with(view).load(model)
+            if (placeholderRes != null) {
+                request = request.placeholder(placeholderRes).fallback(placeholderRes)
+            }
             if (errorModel != null && errorModel != model) {
-                request = request.error(Glide.with(view).load(errorModel))
+                var fallback = Glide.with(view).load(errorModel)
+                if (placeholderRes != null) {
+                    fallback = fallback.placeholder(placeholderRes).error(placeholderRes)
+                }
+                request = request.error(fallback)
             }
             request.into(view)
         },
@@ -173,6 +181,7 @@ fun StickerView(url: String?, size: Int = 56) {
             GlideImage(
                 model = url.replace("/birds/stickers/", "/birds/stickers-thumb/"),
                 errorModel = url,
+                placeholderRes = R.drawable.ic_placeholder_bird,
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -193,6 +202,7 @@ fun CutoutImage(url: String?, height: Int, modifier: Modifier = Modifier) {
             contentDescription = null,
             modifier = modifier.height(height.dp),
             contentScale = ContentScale.Fit,
+            placeholderRes = R.drawable.ic_placeholder_bird,
         )
     } else {
         Box(modifier.height(height.dp))
