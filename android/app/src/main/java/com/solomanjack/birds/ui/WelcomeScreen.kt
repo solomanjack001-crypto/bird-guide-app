@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CapsuleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -93,8 +92,8 @@ fun WelcomeScreen(onDone: () -> Unit) {
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(top = 14.dp, end = 20.dp)
-                .background(Color.White.copy(alpha = 0.16f), CapsuleShape)
-                .clip(CapsuleShape)
+                .background(Color.White.copy(alpha = 0.16f), RoundedCornerShape(percent = 50))
+                .clip(RoundedCornerShape(percent = 50))
                 .clickable(onClick = onDone)
                 .padding(horizontal = 14.dp, vertical = 6.dp),
         ) {
@@ -188,9 +187,9 @@ fun WelcomeScreen(onDone: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 30.dp)
-                    .shadow(14.dp, CapsuleShape, ambientColor = Color(0x73F5A424), spotColor = Color(0x73F5A424))
-                    .background(AmberBrush, CapsuleShape)
-                    .clip(CapsuleShape)
+                    .shadow(14.dp, RoundedCornerShape(percent = 50), ambientColor = Color(0x73F5A424), spotColor = Color(0x73F5A424))
+                    .background(AmberBrush, RoundedCornerShape(percent = 50))
+                    .clip(RoundedCornerShape(percent = 50))
                     .clickable(onClick = onDone)
                     .padding(vertical = 15.dp),
                 contentAlignment = Alignment.Center,
