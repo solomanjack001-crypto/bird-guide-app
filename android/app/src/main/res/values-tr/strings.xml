@@ -94,6 +94,7 @@
     <string name="meta_recordist">Kayıt sahibi</string>
     <string name="meta_country">Ülke</string>
     <string name="meta_license">Lisans</string>
+    <string name="welcome_footer">11.011 kuş türü seni bekliyor</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d kayıt</item>
     </plurals>

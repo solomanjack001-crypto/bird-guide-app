@@ -94,6 +94,7 @@
     <string name="meta_recordist">Optager</string>
     <string name="meta_country">Land</string>
     <string name="meta_license">Licens</string>
+    <string name="welcome_footer">11 011 fuglearter venter på dig</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d optagelser</item>
     </plurals>

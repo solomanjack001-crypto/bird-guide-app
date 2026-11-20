@@ -94,6 +94,7 @@
     <string name="meta_recordist">Autor nagrania</string>
     <string name="meta_country">Kraj</string>
     <string name="meta_license">Licencja</string>
+    <string name="welcome_footer">Czeka na ciebie 11 011 gatunków ptaków</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d nagrań</item>
     </plurals>

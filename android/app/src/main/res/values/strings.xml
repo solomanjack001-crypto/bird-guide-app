@@ -99,4 +99,5 @@
     <string name="meta_recordist">录音者</string>
     <string name="meta_country">国家</string>
     <string name="meta_license">许可</string>
+    <string name="welcome_footer">共 11,011 种鸟在等你</string>
 </resources>

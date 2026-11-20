@@ -94,6 +94,7 @@
     <string name="meta_recordist">Äänittäjä</string>
     <string name="meta_country">Maa</string>
     <string name="meta_license">Lisenssi</string>
+    <string name="welcome_footer">11 011 lintulajia odottaa sinua</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d äänitettä</item>
     </plurals>

@@ -97,4 +97,5 @@
     <string name="meta_recordist">Recordist</string>
     <string name="meta_country">Country</string>
     <string name="meta_license">License</string>
+    <string name="welcome_footer">11,011 bird species are waiting for you</string>
 </resources>

@@ -94,6 +94,7 @@
     <string name="meta_recordist">Autor nahrávky</string>
     <string name="meta_country">Země</string>
     <string name="meta_license">Licence</string>
+    <string name="welcome_footer">Čeká na vás 11 011 druhů ptáků</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d nahrávek</item>
     </plurals>

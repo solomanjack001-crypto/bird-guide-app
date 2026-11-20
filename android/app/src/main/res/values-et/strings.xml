@@ -94,6 +94,7 @@
     <string name="meta_recordist">Salvestaja</string>
     <string name="meta_country">Riik</string>
     <string name="meta_license">Litsents</string>
+    <string name="welcome_footer">Sind ootab 11 011 linnuliiki</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d salvestist</item>
     </plurals>

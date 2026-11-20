@@ -94,6 +94,7 @@
     <string name="meta_recordist">Автор запису</string>
     <string name="meta_country">Країна</string>
     <string name="meta_license">Ліцензія</string>
+    <string name="welcome_footer">На вас чекають 11 011 видів птахів</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d записів</item>
     </plurals>

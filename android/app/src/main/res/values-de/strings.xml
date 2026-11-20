@@ -94,6 +94,7 @@
     <string name="meta_recordist">Aufnehmende Person</string>
     <string name="meta_country">Land</string>
     <string name="meta_license">Lizenz</string>
+    <string name="welcome_footer">11.011 Vogelarten warten auf dich</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d Aufnahmen</item>
     </plurals>

@@ -94,6 +94,7 @@
     <string name="meta_recordist">Autor da gravação</string>
     <string name="meta_country">País</string>
     <string name="meta_license">Licença</string>
+    <string name="welcome_footer">11.011 espécies de aves esperam por você</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d gravações</item>
     </plurals>

@@ -94,6 +94,7 @@
     <string name="meta_recordist">Autore della registrazione</string>
     <string name="meta_country">Paese</string>
     <string name="meta_license">Licenza</string>
+    <string name="welcome_footer">Ti aspettano 11.011 specie di uccelli</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d registrazioni</item>
     </plurals>

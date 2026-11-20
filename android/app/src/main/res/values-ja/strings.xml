@@ -94,6 +94,7 @@
     <string name="meta_recordist">録音者</string>
     <string name="meta_country">国</string>
     <string name="meta_license">ライセンス</string>
+    <string name="welcome_footer">11,011種の鳥があなたを待っています</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d件の録音</item>
     </plurals>

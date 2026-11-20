@@ -94,6 +94,7 @@
     <string name="meta_recordist">錄音者</string>
     <string name="meta_country">國家</string>
     <string name="meta_license">授權</string>
+    <string name="welcome_footer">共 11,011 種鳥在等你</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d 條錄音</item>
     </plurals>

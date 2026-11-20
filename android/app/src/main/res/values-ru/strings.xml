@@ -94,6 +94,7 @@
     <string name="meta_recordist">Автор записи</string>
     <string name="meta_country">Страна</string>
     <string name="meta_license">Лицензия</string>
+    <string name="welcome_footer">Вас ждут 11 011 видов птиц</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d записей</item>
     </plurals>

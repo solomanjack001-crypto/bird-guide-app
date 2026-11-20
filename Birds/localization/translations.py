@@ -5949,3 +5949,36 @@ _M2B = {
 }
 for _lang, _entries in _M2B.items():
     globals()[_lang].update(_entries)
+
+# Launch/welcome footer line (from the LaunchScreen.strings set),
+# added 2026-11-20 so the welcome cover localizes it via the catalog.
+_FOOTER = {
+    'EN': {'共 11,011 种鸟在等你': '11,011 bird species are waiting for you'},
+    'ZH_HANT': {'共 11,011 种鸟在等你': '共 11,011 種鳥在等你'},
+    'JA': {'共 11,011 种鸟在等你': '11,011種の鳥があなたを待っています'},
+    'KO': {'共 11,011 种鸟在等你': '11,011종의 새가 기다리고 있어요'},
+    'ES': {'共 11,011 种鸟在等你': 'Te esperan 11.011 especies de aves'},
+    'FR': {'共 11,011 种鸟在等你': "11 011 espèces d'oiseaux vous attendent"},
+    'DE': {'共 11,011 种鸟在等你': '11.011 Vogelarten warten auf dich'},
+    'PT': {'共 11,011 种鸟在等你': '11.011 espécies de aves esperam por você'},
+    'RU': {'共 11,011 种鸟在等你': 'Вас ждут 11 011 видов птиц'},
+    'IT': {'共 11,011 种鸟在等你': 'Ti aspettano 11.011 specie di uccelli'},
+    'NL': {'共 11,011 种鸟在等你': 'Er wachten 11.011 vogelsoorten op je'},
+    'SV': {'共 11,011 种鸟在等你': '11 011 fågelarter väntar på dig'},
+    'NB': {'共 11,011 种鸟在等你': '11 011 fuglearter venter på deg'},
+    'DA': {'共 11,011 种鸟在等你': '11 011 fuglearter venter på dig'},
+    'PL': {'共 11,011 种鸟在等你': 'Czeka na ciebie 11 011 gatunków ptaków'},
+    'UK': {'共 11,011 种鸟在等你': 'На вас чекають 11 011 видів птахів'},
+    'HR': {'共 11,011 种鸟在等你': 'Čeka vas 11.011 vrsta ptica'},
+    'TR': {'共 11,011 种鸟在等你': '11.011 kuş türü seni bekliyor'},
+    'CS': {'共 11,011 种鸟在等你': 'Čeká na vás 11 011 druhů ptáků'},
+    'SK': {'共 11,011 种鸟在等你': 'Čaká na vás 11 011 druhov vtákov'},
+    'CA': {'共 11,011 种鸟在等你': "T'esperen 11.011 espècies d'ocells"},
+    'FI': {'共 11,011 种鸟在等你': '11 011 lintulajia odottaa sinua'},
+    'LT': {'共 11,011 种鸟在等你': 'Jūsų laukia 11 011 paukščių rūšių'},
+    'SR': {'共 11,011 种鸟在等你': 'Чека вас 11.011 врста птица'},
+    'HU': {'共 11,011 种鸟在等你': '11 011 madárfaj vár rád'},
+    'ET': {'共 11,011 种鸟在等你': 'Sind ootab 11 011 linnuliiki'},
+}
+for _lang, _entries in _FOOTER.items():
+    globals()[_lang].update(_entries)

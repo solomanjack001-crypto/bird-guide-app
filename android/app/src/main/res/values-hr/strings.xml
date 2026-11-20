@@ -94,6 +94,7 @@
     <string name="meta_recordist">Snimatelj</string>
     <string name="meta_country">Zemlja</string>
     <string name="meta_license">Licenca</string>
+    <string name="welcome_footer">Čeka vas 11.011 vrsta ptica</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d snimaka</item>
     </plurals>

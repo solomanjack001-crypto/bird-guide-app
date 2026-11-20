@@ -94,6 +94,7 @@
     <string name="meta_recordist">Сниматељ</string>
     <string name="meta_country">Земља</string>
     <string name="meta_license">Лиценца</string>
+    <string name="welcome_footer">Чека вас 11.011 врста птица</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d снимака</item>
     </plurals>

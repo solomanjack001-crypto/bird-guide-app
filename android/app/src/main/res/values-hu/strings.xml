@@ -94,6 +94,7 @@
     <string name="meta_recordist">Felvétel készítője</string>
     <string name="meta_country">Ország</string>
     <string name="meta_license">Licenc</string>
+    <string name="welcome_footer">11 011 madárfaj vár rád</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d felvétel</item>
     </plurals>

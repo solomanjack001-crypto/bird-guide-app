@@ -4,10 +4,11 @@ import SwiftUI
 /// (docs/onboarding-and-rating.md, approved by 泉 2026-11-19).
 /// Shown only while `hasSeenOnboarding` is false.
 ///
-/// Page 0 is the welcome cover from the 2026-11-20 launch/welcome spec
-/// (deep icon-sourced sky, floating cutout kingfisher, sound bars,
-/// two-tone headline, stat cards): its 开始探索 enters the app
-/// directly, swiping continues to the three feature pages. The
+/// Page 0 is the welcome cover: since 2026-11-20 evening （泉） it
+/// mirrors the launch screen's 主推 static composition (cutout
+/// kingfisher, ALCEDO wordmark, subtitle, amber bar, footer line);
+/// its 开始探索 enters the app directly, swiping continues to the
+/// three feature pages. The
 /// feature pages keep the pack progress strip at the bottom, and
 /// their final CTA 「进入图鉴」 lights up only when the pack is ready.
 /// (The separate light WelcomeView step was folded into this cover.)
@@ -139,7 +140,7 @@ struct OnboardingView: View {
         return i == page ? Color.moss : Color.moss.opacity(0.25)
     }
 
-    // MARK: - Welcome cover (page 0, deep sky)
+    // MARK: - Welcome cover (page 0, 主推 static, same as launch)
 
     private var coverPage: some View {
         ZStack {
@@ -235,102 +236,52 @@ struct OnboardingView: View {
     }
 }
 
-/// The deep-sky welcome cover content (spec 2026-11-20): floating
-/// cutout kingfisher (the app icon's own artwork), breathing sound
-/// bars, two-tone headline, one-line pitch, three dark-glass stats.
-/// All copy goes through the string catalog (27 languages).
+/// The welcome cover content — since 2026-11-20 evening （泉） the
+/// cover uses the SAME 主推 static composition as the launch screen:
+/// cutout kingfisher centered high, ALCEDO wordmark, subtitle,
+/// amber bar, localized footer line. The wordmark lines are brand
+/// text (never localized); the footer goes through the catalog.
 private struct WelcomeCoverContent: View {
     @State private var appeared = false
-    @State private var floating = false
-    @State private var breathing = false
 
     var body: some View {
         VStack(spacing: 0) {
             Spacer()
 
-            // Kingfisher: entrance from lower-right 45° + fade, then a
-            // slow ±14pt float loop (spec motion notes).
             Image("LaunchBird")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 300)
-                .offset(y: floating ? -14 : 14)
-                .animation(.easeInOut(duration: 1.9).repeatForever(autoreverses: true), value: floating)
-                .offset(x: appeared ? 0 : 50, y: appeared ? 0 : 50)
-                .opacity(appeared ? 1 : 0)
-                .animation(.easeOut(duration: 0.6), value: appeared)
+                .frame(width: 272)
                 .shadow(color: Color.black.opacity(0.25), radius: 18, y: 10)
 
-            // Sound bars: amber / wing-teal alternating, breathing.
-            HStack(alignment: .bottom, spacing: 5) {
-                ForEach(0..<5, id: \.self) { i in
-                    Capsule()
-                        .fill(i % 2 == 0 ? Color.ochre : Color(hex: 0x7FE7CF))
-                        .frame(width: 5, height: barHeight(i))
-                        .animation(
-                            .easeInOut(duration: 0.55 + Double(i) * 0.11)
-                                .repeatForever(autoreverses: true),
-                            value: breathing)
-                }
-            }
-            .frame(height: 26)
-            .padding(.top, 6)
+            Text("ALCEDO")
+                .font(.system(size: 34, weight: .bold))
+                .tracking(7)
+                .foregroundStyle(.white)
+                .padding(.top, 26)
 
-            VStack(alignment: .leading, spacing: 0) {
-                Text("每一种鸟鸣，")
-                    .foregroundStyle(.white)
-                Text("都值得被听见")
-                    .foregroundStyle(
-                        LinearGradient(colors: [Color(hex: 0xFFB03A), Color(hex: 0xF58A1F)],
-                                       startPoint: .leading, endPoint: .trailing))
-            }
-            .font(.system(size: 31, weight: .heavy))
-            .lineSpacing(4)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, 22)
+            Text("BIRD SOUND ID & FIELD GUIDE")
+                .font(.system(size: 11))
+                .tracking(2.2)
+                .foregroundStyle(.white.opacity(0.55))
+                .padding(.top, 7)
 
-            Text("11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野")
-                .font(.system(size: 13))
-                .foregroundStyle(.white.opacity(0.68))
-                .lineSpacing(3)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 12)
+            RoundedRectangle(cornerRadius: 2)
+                .fill(Color.ochre)
+                .frame(width: 36, height: 4)
+                .padding(.top, 14)
 
-            HStack(spacing: 10) {
-                statCard(value: "11,011", label: "鸟种图鉴", amber: false)
-                statCard(value: "98 万+", label: "真实录音", amber: true)
-                statCard(value: "11,011", label: "手绘贴纸", amber: false)
-            }
-            .padding(.top, 20)
+            Text("共 11,011 种鸟在等你")
+                .font(.system(size: 11))
+                .foregroundStyle(.white.opacity(0.5))
+                .padding(.top, 14)
 
             Spacer()
             Spacer()
         }
         .padding(.horizontal, 28)
-        .onAppear {
-            appeared = true
-            floating = true
-            breathing = true
-        }
-    }
-
-    private func barHeight(_ i: Int) -> CGFloat {
-        let base: [CGFloat] = [10, 18, 26, 14, 21]
-        return breathing ? base[i] : base[i] * 0.45
-    }
-
-    private func statCard(value: String, label: LocalizedStringKey, amber: Bool) -> some View {
-        VStack(spacing: 3) {
-            Text(value)
-                .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(amber ? Color.ochre : .white)
-            Text(label)
-                .font(.system(size: 10.5))
-                .foregroundStyle(.white.opacity(0.55))
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
-        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.white.opacity(0.14), lineWidth: 1))
+        .opacity(appeared ? 1 : 0)
+        .animation(.easeOut(duration: 0.6), value: appeared)
+        .onAppear { appeared = true }
     }
 }

@@ -94,6 +94,7 @@
     <string name="meta_recordist">Autor de l\'enregistrament</string>
     <string name="meta_country">País</string>
     <string name="meta_license">Llicència</string>
+    <string name="welcome_footer">T\'esperen 11.011 espècies d\'ocells</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d enregistraments</item>
     </plurals>

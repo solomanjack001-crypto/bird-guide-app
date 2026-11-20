@@ -94,6 +94,7 @@
     <string name="meta_recordist">Įrašo autorius</string>
     <string name="meta_country">Šalis</string>
     <string name="meta_license">Licencija</string>
+    <string name="welcome_footer">Jūsų laukia 11 011 paukščių rūšių</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d įrašų</item>
     </plurals>
