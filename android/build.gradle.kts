@@ -6,6 +6,8 @@
 // raise compile/target SDK back to 37 (Android 17).
 plugins {
     id("com.android.application") version "8.8.0" apply false
-    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
-    id("org.jetbrains.kotlin.plugin.compose") version "2.1.0" apply false
+    // Kotlin 2.0.21: the newest metadata format his Studio's Kotlin plugin
+    // can read (2.1+ shows up as "unsupported binary format" in the IDE).
+    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
 }
