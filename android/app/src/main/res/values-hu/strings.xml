@@ -62,6 +62,7 @@
     <string name="stat_recordings_value">980 E+</string>
     <string name="stat_stickers">Kézzel rajzolt matricák</string>
     <string name="load_more">Több betöltése</string>
+    <string name="photo">Fotó</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d felvétel</item>
     </plurals>

@@ -62,6 +62,7 @@
     <string name="stat_recordings_value">980 тис.+</string>
     <string name="stat_stickers">Мальовані наліпки</string>
     <string name="load_more">Завантажити ще</string>
+    <string name="photo">Фото</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d записів</item>
     </plurals>

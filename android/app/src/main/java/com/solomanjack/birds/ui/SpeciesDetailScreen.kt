@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -49,6 +51,7 @@ import com.solomanjack.birds.BirdsApp
 import com.solomanjack.birds.R
 import com.solomanjack.birds.data.AppLanguage
 import com.solomanjack.birds.data.BirdCall
+import com.solomanjack.birds.data.BirdPhoto
 import com.solomanjack.birds.data.BirdsApi
 import com.solomanjack.birds.data.FavoritesStore
 import com.solomanjack.birds.data.NotesZh
@@ -70,6 +73,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
     var detail by remember { mutableStateOf<SpeciesDetail?>(null) }
     var notes by remember { mutableStateOf<NotesZh?>(null) }
     var picks by remember { mutableStateOf<List<BirdCall>>(emptyList()) }
+    var photos by remember { mutableStateOf<List<BirdPhoto>>(emptyList()) }
     var allCalls by remember { mutableStateOf<List<BirdCall>?>(null) }
     var loadingAll by remember { mutableStateOf(false) }
     var isFav by remember { mutableStateOf(false) }
@@ -104,6 +108,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
         val d = withContext(Dispatchers.IO) {
             val det = repo.detail(speciesId)
             picks = repo.calls(speciesId)
+            photos = repo.photos(speciesId)
             notes = if (AppLanguage.isChinese) repo.notesZh(speciesId) else null
             det
         }
@@ -168,13 +173,75 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
                 radius = 30,
             ) {
                 Column(Modifier.fillMaxWidth()) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 18.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        CutoutImage(sp.stickerUrl, height = 190)
+                    if (photos.isEmpty()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 18.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            CutoutImage(sp.stickerUrl, height = 190)
+                        }
+                    } else {
+                        // Gallery (iOS parity): real photos first,
+                        // the sticker as the final slide.
+                        val pagerState = rememberPagerState { photos.size + 1 }
+                        Box(Modifier.fillMaxWidth()) {
+                            HorizontalPager(
+                                state = pagerState,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(236.dp)
+                                    .clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)),
+                            ) { page ->
+                                if (page < photos.size) {
+                                    GlideImage(
+                                        model = photos[page].url,
+                                        contentDescription = null,
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentScale = ContentScale.Crop,
+                                        seed = photos[page].url,
+                                        placeholderRatio = 0.70f,
+                                        showRetry = true,
+                                    )
+                                } else {
+                                    Box(
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        CutoutImage(sp.stickerUrl, height = 190)
+                                    }
+                                }
+                            }
+                            Text(
+                                "${pagerState.currentPage + 1} / ${photos.size + 1}",
+                                fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
+                                color = Color.White,
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .padding(12.dp)
+                                    .background(
+                                        Color.Black.copy(alpha = 0.45f),
+                                        RoundedCornerShape(percent = 50),
+                                    )
+                                    .padding(horizontal = 8.dp, vertical = 3.dp),
+                            )
+                        }
+                        val cur = pagerState.currentPage
+                        if (cur < photos.size) {
+                            val parts = photos[cur].creditParts
+                            Text(
+                                if (parts.isEmpty()) stringResource(R.string.photo)
+                                else "${stringResource(R.string.photo)} \u00B7 $parts",
+                                fontSize = 10.sp,
+                                color = BirdsColors.inkSub(dark).copy(alpha = 0.75f),
+                                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = 20.dp, end = 20.dp, top = 10.dp),
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            )
+                        }
                     }
                     Column(
                         modifier = Modifier

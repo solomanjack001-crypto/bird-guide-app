@@ -62,6 +62,7 @@
     <string name="stat_recordings_value">980 mila+</string>
     <string name="stat_stickers">Adesivi disegnati</string>
     <string name="load_more">Carica altro</string>
+    <string name="photo">Foto</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d registrazioni</item>
     </plurals>

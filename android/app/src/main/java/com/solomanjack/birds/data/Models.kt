@@ -142,6 +142,23 @@ object PlayUrls {
     }
 }
 
+/** One real photo from the pack's photos table (v1.5+). */
+data class BirdPhoto(
+    val id: String,
+    val url: String,
+    val author: String?,
+    val license: String?,
+    val source: String?,
+) {
+    /** Credit parts after the localized "照片" prefix (as iOS). */
+    val creditParts: String
+        get() = listOfNotNull(
+            author?.takeIf { it.isNotBlank() }?.let { "\u00A9 $it" },
+            source?.takeIf { it.isNotBlank() },
+            license?.takeIf { it.isNotBlank() },
+        ).joinToString(" \u00B7 ")
+}
+
 /** Chinese field-ID notes (shown only in Chinese UI, as on iOS). */
 data class NotesZh(
     val impression: String?,

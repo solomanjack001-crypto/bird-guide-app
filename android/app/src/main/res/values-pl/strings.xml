@@ -62,6 +62,7 @@
     <string name="stat_recordings_value">980 tys.+</string>
     <string name="stat_stickers">Ręcznie rysowane naklejki</string>
     <string name="load_more">Wczytaj więcej</string>
+    <string name="photo">Zdjęcie</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d nagrań</item>
     </plurals>

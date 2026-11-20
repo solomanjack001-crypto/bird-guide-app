@@ -62,6 +62,7 @@
     <string name="stat_recordings_value">980 mil+</string>
     <string name="stat_stickers">Pegatinas dibujadas</string>
     <string name="load_more">Cargar más</string>
+    <string name="photo">Foto</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d grabaciones</item>
     </plurals>

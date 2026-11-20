@@ -148,6 +148,37 @@ class BirdRepository(private val db: SQLiteDatabase) {
         }
     }
 
+    private val hasPhotos: Boolean by lazy {
+        db.rawQuery(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='photos'",
+            null,
+        ).use { it.moveToFirst() }
+    }
+
+    /** Real photos for the detail gallery (pack v1.5+); empty on
+     * older packs, where the gallery falls back to the sticker. */
+    fun photos(speciesId: String): List<BirdPhoto> {
+        if (!hasPhotos) return emptyList()
+        val out = ArrayList<BirdPhoto>()
+        db.rawQuery(
+            """SELECT idx, file, author, license, source FROM photos
+               WHERE species_id = ? ORDER BY idx""",
+            arrayOf(speciesId),
+        ).use { c ->
+            while (c.moveToNext()) {
+                val file = c.str("file") ?: continue
+                out += BirdPhoto(
+                    id = "$speciesId-${c.dbl("idx")?.toInt() ?: out.size}",
+                    url = "https://tangoai.club/birds/photos/$speciesId/$file",
+                    author = c.str("author"),
+                    license = c.str("license"),
+                    source = c.str("source"),
+                )
+            }
+        }
+        return out
+    }
+
     /** Pack picks in the App's quality-first order (same SQL as iOS). */
     fun calls(speciesId: String, limit: Int = 50): List<BirdCall> {
         val out = ArrayList<BirdCall>()

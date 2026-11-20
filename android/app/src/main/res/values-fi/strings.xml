@@ -62,6 +62,7 @@
     <string name="stat_recordings_value">980 t.+</string>
     <string name="stat_stickers">Käsin piirretyt tarrat</string>
     <string name="load_more">Lataa lisää</string>
+    <string name="photo">Valokuva</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d äänitettä</item>
     </plurals>

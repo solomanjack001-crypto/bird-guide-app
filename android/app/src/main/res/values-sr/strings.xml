@@ -62,6 +62,7 @@
     <string name="stat_recordings_value">980 hilj.+</string>
     <string name="stat_stickers">Ручно цртане налепнице</string>
     <string name="load_more">Učitaj više</string>
+    <string name="photo">Fotografija</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d снимака</item>
     </plurals>
