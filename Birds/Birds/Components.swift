@@ -101,7 +101,7 @@ struct SpeciesListRow: View {
         audio.play(NowPlaying(url: url, title: species.displayName,
                               subtitle: call.displayType,
                               speciesId: species.id, stickerURL: species.stickerURL,
-                              sonoURL: call.sonoURL,
+                              sonoURL: call.displaySonoURL,
                               licenseLine: call.licenseLine))
     }
 }
@@ -188,7 +188,7 @@ struct CallRow: View {
         ZStack {
             RoundedRectangle(cornerRadius: 6, style: .continuous)
                 .fill(Color.playerWell)
-            if let sono = call.sonoURL, let sonoURL = URL(string: sono) {
+            if let sono = call.displaySonoURL, let sonoURL = URL(string: sono) {
                 ZStack {
                     WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
                                  tinted: Color(hex: 0x74C69D), base: Color(hex: 0x3E4A3E))
@@ -254,7 +254,7 @@ struct CallRow: View {
         audio.play(NowPlaying(url: url, title: speciesName,
                               subtitle: call.displayType,
                               speciesId: call.speciesId, stickerURL: stickerURL,
-                              sonoURL: call.sonoURL,
+                              sonoURL: call.displaySonoURL,
                               licenseLine: call.licenseLine))
         if openPlayer {
             NotificationCenter.default.post(name: .openFullPlayer, object: nil)

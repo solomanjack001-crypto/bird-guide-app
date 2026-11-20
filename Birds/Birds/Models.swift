@@ -93,9 +93,34 @@ struct BirdCall: Identifiable {
         )
     }
 
-    /// The URL playback should actually use: our mirror when present,
-    /// else the source file.
-    var playURL: String? { mirrorURL ?? fileURL }
+    /// The URL playback should actually use (泉 2026-11-20: always
+    /// via our own server): the static mirror when present, else our
+    /// pull-through cache endpoint, which serves the file from
+    /// tangoai.club once cached and only falls back to the source
+    /// while xeno-canto's bot wall blocks server-side fetches.
+    var playURL: String? {
+        if let mirrorURL { return mirrorURL }
+        if source == "xeno-canto", !sourceRecordingId.isEmpty,
+           sourceRecordingId.allSatisfy({ $0.isNumber }) {
+            return "https://tangoai.club/v1/xc/\(sourceRecordingId).mp3"
+        }
+        return fileURL
+    }
+
+    /// Sonogram to display: our hosted copy when mirrored, else the
+    /// pull-through endpoint for xeno-canto images, else the raw URL.
+    var displaySonoURL: String? {
+        if isMirror, !sourceRecordingId.isEmpty {
+            return "https://tangoai.club/birds/sono/\(sourceRecordingId).png"
+        }
+        if let sonoURL, sonoURL.contains("xeno-canto.org"),
+           !sourceRecordingId.isEmpty,
+           let encoded = sonoURL.addingPercentEncoding(
+               withAllowedCharacters: .urlQueryAllowed) {
+            return "https://tangoai.club/v1/sono/\(sourceRecordingId).png?u=\(encoded)"
+        }
+        return sonoURL
+    }
 
     /// Short reference shown in recording rows: 「XC7499」.
     var shortRef: String {

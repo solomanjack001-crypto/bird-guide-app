@@ -102,23 +102,44 @@ data class BirdCall(
      * resolve to our server here too — 泉 2026-11-20: playback always goes
      * through our own server, never a third-party stream.
      */
-    val playUrl: String? get() = PlayUrls.resolve(mirrorUrl, fileUrl)
+    val playUrl: String? get() = PlayUrls.resolve(mirrorUrl, fileUrl, pageUrl)
 
     val isMirrored: Boolean get() = !mirrorUrl.isNullOrBlank()
 
-    /** Sonogram to show: our mirror's when mirrored, else the stored URL. */
+    /** Sonogram to show: our mirror's when mirrored; xeno-canto
+     * images route through our pull-through endpoint (泉
+     * 2026-11-20: everything via our own server). */
     val displaySonoUrl: String?
-        get() = if (isMirrored) {
+        get() {
             val xcId = pageUrl?.trimEnd('/')?.substringAfterLast('/')
-            if (!xcId.isNullOrBlank() && xcId.all { it.isDigit() }) {
-                "https://tangoai.club/birds/sono/$xcId.png"
-            } else sonoUrl
-        } else sonoUrl
+            val idOk = !xcId.isNullOrBlank() && xcId.all { it.isDigit() }
+            if (isMirrored) {
+                return if (idOk) "https://tangoai.club/birds/sono/$xcId.png" else sonoUrl
+            }
+            val sono = sonoUrl
+            return if (idOk && sono != null && sono.contains("xeno-canto.org")) {
+                "https://tangoai.club/v1/sono/$xcId.png?u=" +
+                    java.net.URLEncoder.encode(sono, "UTF-8")
+            } else sono
+        }
 }
 
 object PlayUrls {
-    fun resolve(mirrorUrl: String?, fileUrl: String?): String? =
-        mirrorUrl?.takeIf { it.isNotBlank() } ?: fileUrl?.takeIf { it.isNotBlank() }
+    /**
+     * Mirror first; otherwise our pull-through cache endpoint
+     * (泉 2026-11-20: playback always goes through our own server —
+     * the endpoint 302s to the cached file once it has it, and only
+     * falls back to the source while xeno-canto's bot wall blocks
+     * server-side fetches); non-XC rows keep their file URL.
+     */
+    fun resolve(mirrorUrl: String?, fileUrl: String?, pageUrl: String?): String? {
+        mirrorUrl?.takeIf { it.isNotBlank() }?.let { return it }
+        val xcId = pageUrl?.trimEnd('/')?.substringAfterLast('/')
+        if (!xcId.isNullOrBlank() && xcId.all { it.isDigit() }) {
+            return "https://tangoai.club/v1/xc/$xcId.mp3"
+        }
+        return fileUrl?.takeIf { it.isNotBlank() }
+    }
 }
 
 /** Chinese field-ID notes (shown only in Chinese UI, as on iOS). */

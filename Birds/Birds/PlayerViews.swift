@@ -114,7 +114,7 @@ struct PlayerView: View {
                 WaveformView(seed: np.url, progress: progress, barCount: 56)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 18)
-                if let sono = np.sonoURL, let url = URL(string: sono) {
+                if let sono = np.displaySonoURL, let url = URL(string: sono) {
                     KFImage(url)
                         .setProcessor(DownsamplingImageProcessor(
                             size: CGSize(width: 800, height: 300)))

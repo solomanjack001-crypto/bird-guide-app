@@ -61,7 +61,7 @@ struct SpeciesDetailView: View {
         }
         BirdsAPI.prefetchCalls(speciesId: id)
         if let calls = detail?.calls {
-            let sonos = calls.prefix(10).compactMap { $0.sonoURL }
+            let sonos = calls.prefix(10).compactMap { $0.displaySonoURL }
                 .compactMap { URL(string: $0) }
             if !sonos.isEmpty {
                 ImagePrefetcher(urls: sonos).start()
@@ -142,11 +142,13 @@ struct SpeciesDetailView: View {
                     }
                 }
                 .padding(.top, 10)
-                Text(creditLine(d))
-                    .font(.system(size: 10))
-                    .foregroundStyle(Color.inkSub.opacity(0.75))
-                    .lineLimit(1)
-                    .padding(.top, 10)
+                if !creditLine(d).isEmpty {
+                    Text(creditLine(d))
+                        .font(.system(size: 10))
+                        .foregroundStyle(Color.inkSub.opacity(0.75))
+                        .lineLimit(1)
+                        .padding(.top, 10)
+                }
             }
             .padding(.horizontal, 20)
             .padding(.top, 16)
@@ -237,7 +239,10 @@ struct SpeciesDetailView: View {
         if !d.photos.isEmpty, d.photos.indices.contains(photoIndex) {
             return d.photos[photoIndex].creditLine
         }
-        return String(localized: "贴纸 © huashu-bird-sticker（花叔） · CC BY 4.0")
+        // Sticker slide carries no credit line (泉 2026-11-20:
+        // stickers become our own; photo slides keep their
+        // photographer credits above).
+        return ""
     }
 
     /// The datapack stores China's protection class in English
@@ -443,7 +448,7 @@ struct SpeciesDetailView: View {
             Text("数据与许可")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Color.inkSub)
-            Text("分类与分布：AviList v2026（CC BY 4.0）；形态生态：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；贴纸插图：huashu-bird-sticker ©花叔（CC BY 4.0）；照片：见画廊标注；录音：xeno-canto / iNaturalist 录音者，许可见每条录音标注。")
+            Text("分类与分布：AviList v2026（CC BY 4.0）；形态生态：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；照片：见画廊标注；录音：xeno-canto / iNaturalist 录音者，许可见每条录音标注。")
                 .font(.caption2)
                 .foregroundStyle(Color.inkSub)
         }

@@ -204,13 +204,6 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
                                 TintPill(protectionLabel(it), BirdsColors.mossDeep(dark))
                             }
                         }
-                        Text(
-                            stringResource(R.string.sticker_credit),
-                            fontSize = 10.sp,
-                            color = BirdsColors.inkSub(dark).copy(alpha = 0.75f),
-                            maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 10.dp),
-                        )
                     }
                 }
             }
@@ -246,11 +239,11 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
                         Column(
                             modifier = Modifier
                                 .weight(1f)
-                                .padding(horizontal = 10.dp, vertical = 11.dp),
+                                .padding(horizontal = 6.dp, vertical = 11.dp),
                         ) {
                             Text(
                                 value,
-                                fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp, fontWeight = FontWeight.Bold,
                                 color = BirdsColors.ink(dark),
                                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                             )
@@ -376,10 +369,6 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
                         .padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
-                    Text(
-                        stringResource(R.string.sticker_credit),
-                        fontSize = 12.sp, color = BirdsColors.inkSub(dark), lineHeight = 17.sp,
-                    )
                     Text(
                         stringResource(R.string.license_calls),
                         fontSize = 12.sp, color = BirdsColors.inkSub(dark), lineHeight = 17.sp,
