@@ -21,6 +21,8 @@ struct QuizView: View {
         NavigationStack {
             content
         }
+        // Page-scoped playback （泉 2026-11-20).
+        .onDisappear { audio.pause() }
     }
 
     private var content: some View {

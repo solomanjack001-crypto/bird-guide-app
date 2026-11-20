@@ -29,6 +29,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -62,6 +63,10 @@ import kotlinx.coroutines.withContext
  *  /v1/quiz, options resolved against the local pack's names. */
 @Composable
 fun QuizScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
+    // Page-scoped playback （泉 2026-11-20).
+    DisposableEffect(Unit) {
+        onDispose { app.audioPlayer.pause() }
+    }
     val dark = isSystemInDarkTheme()
     val scope = rememberCoroutineScope()
     var quiz by remember { mutableStateOf<Quiz?>(null) }

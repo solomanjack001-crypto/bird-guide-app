@@ -27,6 +27,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -71,6 +72,11 @@ fun PlayerScreen(app: BirdsApp, onBack: () -> Unit) {
         return
     }
     val player = app.audioPlayer
+    // Page-scoped playback （泉 2026-11-20): backing out of the
+    // full player pauses the recording it was playing.
+    DisposableEffect(Unit) {
+        onDispose { player.pause() }
+    }
     val favorites = remember { FavoritesStore(context) }
     var isFav by remember { mutableStateOf(favorites.contains(species.id)) }
     val nowPlaying by player.nowPlaying.collectAsState()

@@ -52,6 +52,8 @@ struct DiscoverView: View {
             .paperBackground()
             .toolbar(.hidden, for: .navigationBar)
             .task { await load() }
+            // Page-scoped playback （泉 2026-11-20).
+            .onDisappear { audio.pause() }
         }
     }
 

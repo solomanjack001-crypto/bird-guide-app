@@ -141,6 +141,15 @@ final class AudioPlayer: ObservableObject {
         }
     }
 
+    /// Page-scoped playback （泉 2026-11-20): leaving the page that
+    /// started a recording pauses it — position and state are kept,
+    /// so returning to the page can resume where it left off.
+    func pause() {
+        guard isPlaying else { return }
+        player?.pause()
+        isPlaying = false
+    }
+
     func seek(toFraction fraction: Double) {
         guard duration > 0 else { return }
         seek(toSeconds: duration * min(max(fraction, 0), 1))

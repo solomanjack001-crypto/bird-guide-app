@@ -11,6 +11,7 @@ struct SpeciesDetailView: View {
     let db: BirdDatabase
     let speciesId: String
     @EnvironmentObject var favorites: FavoritesStore
+    @EnvironmentObject var audio: AudioPlayer
     @Environment(\.dismiss) private var dismiss
     @State private var detail: SpeciesDetail?
     @State private var rangeExpanded = false
@@ -49,6 +50,14 @@ struct SpeciesDetailView: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { activate(speciesId) }
         .onChange(of: speciesId) { _, newId in activate(newId) }
+        // Page-scoped playback （泉 2026-11-20): leaving this
+        // species page pauses its recording. The photo viewer is
+        // a cover over this page, not a page exit — skip then.
+        .onDisappear {
+            if !showViewer, audio.nowPlaying?.speciesId == speciesId {
+                audio.pause()
+            }
+        }
     }
 
     /// Load this species' data and proactively warm everything the

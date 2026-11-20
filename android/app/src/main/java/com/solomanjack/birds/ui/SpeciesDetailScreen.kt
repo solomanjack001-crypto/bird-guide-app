@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.getValue
@@ -88,6 +89,19 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
     // Full-screen photo viewer (泉 2026-11-20): tap a gallery
     // slide to open it large; null = closed.
     var viewerIndex by remember { mutableStateOf<Int?>(null) }
+    // Page-scoped playback （泉 2026-11-20): leaving this species
+    // page pauses its recording — except when heading into the
+    // full player, which is the same playback session continued.
+    var leavingForPlayer by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) {
+        onDispose {
+            if (!leavingForPlayer &&
+                player.nowPlaying.value?.speciesId == speciesId
+            ) {
+                player.pause()
+            }
+        }
+    }
 
     suspend fun loadAllCalls() {
         loadingAll = true
@@ -404,7 +418,10 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
             CallRow(
                 call, player, sp.displayName,
                 onPlay = { player.playCall(it, sp.displayName) },
-                onOpenPlayer = { onOpenPlayer(it, sp) },
+                onOpenPlayer = {
+                    leavingForPlayer = true
+                    onOpenPlayer(it, sp)
+                },
             )
         }
 

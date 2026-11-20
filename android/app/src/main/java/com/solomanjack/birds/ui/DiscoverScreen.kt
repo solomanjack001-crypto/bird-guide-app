@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -75,6 +76,11 @@ private val HabitatBuckets = listOf(
 
 @Composable
 fun DiscoverScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit, onGoGuide: () -> Unit) {
+    // Page-scoped playback （泉 2026-11-20): leaving Discover
+    // (tab switch or opening a species) pauses what it started.
+    DisposableEffect(Unit) {
+        onDispose { app.audioPlayer.pause() }
+    }
     val repo = remember { app.repository() }
     val dark = isSystemInDarkTheme()
     var daily by remember { mutableStateOf<SpeciesSummary?>(null) }

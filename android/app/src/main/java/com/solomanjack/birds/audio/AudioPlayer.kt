@@ -107,6 +107,12 @@ class AudioPlayer(context: Context) {
         }
     }
 
+    /** Page-scoped playback （泉 2026-11-20): leaving the page that
+     *  started a recording pauses it; state and position are kept. */
+    fun pause() {
+        if (player.isPlaying) player.pause()
+    }
+
     fun stop() {
         player.stop()
         _nowPlaying.value = null
