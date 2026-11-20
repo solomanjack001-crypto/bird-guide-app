@@ -42,8 +42,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
+import android.widget.ImageView
+import androidx.compose.ui.viewinterop.AndroidView
+import com.bumptech.glide.Glide
 import com.solomanjack.birds.R
 import com.solomanjack.birds.audio.AudioPlayer
 import com.solomanjack.birds.data.AppLanguage
@@ -118,7 +119,44 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 
 /** Sticker in its white "pressed sticker" container (iOS StickerView):
  *  corner radius = size x 0.28, hairline rim, image inset 8%. */
-@OptIn(ExperimentalGlideComposeApi::class)
+/**
+ * Image loading via Glide (泉 2026-11-20: third-party loader for its
+ * memory + disk cache). Glide's official Compose artifact only ships
+ * against Glide 5.x, which our pinned toolchain (AGP 8.8) cannot take,
+ * so this is a thin wrapper over the classic view target: Glide sizes,
+ * downsamples, caches and cancels per ImageView natively.
+ * [errorModel] is loaded if [model] fails (thumbnail -> full image).
+ */
+@Composable
+fun GlideImage(
+    model: String?,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Fit,
+    errorModel: String? = null,
+) {
+    AndroidView(
+        factory = { ctx ->
+            ImageView(ctx).apply {
+                scaleType = when (contentScale) {
+                    ContentScale.Crop -> ImageView.ScaleType.CENTER_CROP
+                    ContentScale.FillBounds -> ImageView.ScaleType.FIT_XY
+                    else -> ImageView.ScaleType.FIT_CENTER
+                }
+            }
+        },
+        update = { view ->
+            view.contentDescription = contentDescription
+            var request = Glide.with(view).load(model)
+            if (errorModel != null && errorModel != model) {
+                request = request.error(Glide.with(view).load(errorModel))
+            }
+            request.into(view)
+        },
+        modifier = modifier,
+    )
+}
+
 @Composable
 fun StickerView(url: String?, size: Int = 56) {
     val dark = isSystemInDarkTheme()
@@ -134,7 +172,7 @@ fun StickerView(url: String?, size: Int = 56) {
         if (url != null) {
             GlideImage(
                 model = url.replace("/birds/stickers/", "/birds/stickers-thumb/"),
-                requestBuilderTransform = { error(clone().load(url)) },
+                errorModel = url,
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -147,7 +185,6 @@ fun StickerView(url: String?, size: Int = 56) {
 }
 
 /** Raw sticker cutout, no container (iOS CutoutView). */
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun CutoutImage(url: String?, height: Int, modifier: Modifier = Modifier) {
     if (url != null) {
@@ -323,7 +360,6 @@ fun iucnLabelText(code: String?): String {
  * row: active row is tinted, its button fills moss, and an amber
  * progress line runs under the sonogram. No bottom player bar.
  */
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun CallRow(
     call: BirdCall,
