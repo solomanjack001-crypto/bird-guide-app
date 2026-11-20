@@ -8,18 +8,28 @@ prefers our own server's mirrors.
 
 - **Stack**: Kotlin + Jetpack Compose (Material 3), Media3 ExoPlayer,
   Coil 3, OkHttp. Raw SQLite reads over the downloaded pack, like iOS.
-- **Targets**: compile/target SDK 37 (Android 17), min SDK 29 (Android 10).
+- **Targets**: the product target is Android 17 (API 37). The project
+  TEMPORARILY builds on the AGP 8.8 generation (compile/target SDK 36)
+  because the current Android Studio install supports at most AGP 8.8
+  （泉 2026-11-20: 先跑起来，以后再升）. Min SDK 29 (Android 10).
 - **Package**: `com.solomanjack.birds` (same id as iOS).
 
 ## Open & run
 
 1. Android Studio → Open → select this `android/` folder.
-2. Let Gradle sync. If Studio offers an AGP / Gradle upgrade, accept it —
-   the pinned versions (AGP 9.0.0, Gradle 9.1.0, Kotlin 2.2.21,
-   Compose BOM 2025.11.00) are best-effort pins for the Android 17 era;
-   the app code does not depend on them.
+2. Let Gradle sync (AGP 8.8.0, Gradle 8.11.1, Kotlin 2.1.0,
+   Compose BOM 2025.11.00; repositories include Aliyun mirrors first —
+   direct access to dl.google.com is flaky from China).
 3. Run on a device/emulator (API 29+). First launch downloads the
    ~21 MB datapack from tangoai.club and verifies its SHA-256.
+
+## Upgrade path back to Android 17
+
+When Android Studio is upgraded to a version that supports AGP 9:
+AGP 9.0.0 + Gradle 9.1.0 + Kotlin 2.2.21, remove the
+`org.jetbrains.kotlin.android` plugin and the `kotlinOptions` block
+(AGP 9 has built-in Kotlin), raise compile/target SDK to 37, and drop
+`android.suppressUnsupportedCompileSdk` from gradle.properties.
 
 ## Milestones
 

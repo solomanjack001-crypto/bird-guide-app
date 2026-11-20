@@ -1,9 +1,11 @@
-// Top-level build file. Versions are pinned for Android 17 (API 37);
-// if Android Studio offers an AGP/Gradle upgrade on first open, take it —
-// the app code does not depend on exact tool versions.
+// Top-level build file.
+// TEMPORARY DOWNGRADE (泉 2026-11-20): his Android Studio supports at most
+// AGP 8.8, so the project runs on the AGP 8.8 generation for now. When
+// Studio is upgraded, return to AGP 9.0.0 + Gradle 9.1.0 + Kotlin 2.2.21,
+// drop the kotlin.android plugin again (AGP 9 has built-in Kotlin), and
+// raise compile/target SDK back to 37 (Android 17).
 plugins {
-    id("com.android.application") version "9.0.0" apply false
-    // No org.jetbrains.kotlin.android declaration: AGP 9 carries built-in
-    // Kotlin support and rejects the standalone plugin.
-    id("org.jetbrains.kotlin.plugin.compose") version "2.2.21" apply false
+    id("com.android.application") version "8.8.0" apply false
+    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.1.0" apply false
 }

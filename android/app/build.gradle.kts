@@ -1,19 +1,19 @@
 plugins {
     id("com.android.application")
-    // AGP 9 has built-in Kotlin support; the kotlin.android plugin must
-    // NOT be applied anymore. The Compose compiler plugin stays.
+    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
     namespace = "com.solomanjack.birds"
-    // Android 17
-    compileSdk = 37
+    // Temporary: AGP 8.8 generation caps at SDK 36 (Android 16); back to
+    // 37 (Android 17) together with the AGP 9 upgrade. See root build file.
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.solomanjack.birds"
         minSdk = 29          // Android 10+
-        targetSdk = 37       // Android 17
+        targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
     }
@@ -31,8 +31,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    // With AGP 9 built-in Kotlin, the Kotlin JVM target follows
-    // compileOptions above; there is no kotlinOptions block anymore.
+    kotlinOptions {
+        jvmTarget = "17"
+    }
     buildFeatures {
         compose = true
     }
