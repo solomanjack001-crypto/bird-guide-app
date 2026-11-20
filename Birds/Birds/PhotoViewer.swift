@@ -7,12 +7,12 @@ import SwiftUI
 /// gallery), pinch or double-tap to zoom, drag to pan while zoomed.
 struct PhotoViewerView: View {
     let photos: [BirdPhoto]
-    let stickerURL: String
+    let stickerURL: String?
     let startIndex: Int
     @Environment(\.dismiss) private var dismiss
     @State private var index: Int
 
-    init(photos: [BirdPhoto], stickerURL: String, startIndex: Int) {
+    init(photos: [BirdPhoto], stickerURL: String?, startIndex: Int) {
         self.photos = photos
         self.stickerURL = stickerURL
         self.startIndex = startIndex
