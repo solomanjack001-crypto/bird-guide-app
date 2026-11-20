@@ -387,6 +387,15 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                                 )
                             }
                         }
+                        if (hitCount > 0) {
+                            item(key = "search-hint") {
+                                Text(
+                                    stringResource(R.string.search_hint),
+                                    fontSize = 11.sp, color = BirdsColors.inkSub(dark),
+                                    modifier = Modifier.padding(horizontal = 2.dp),
+                                )
+                            }
+                        }
                         items(orderHits, key = { "o-${it.en}" }) { order ->
                             GuideHitRow(
                                 tag = stringResource(R.string.tag_order),
@@ -400,7 +409,11 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                         items(familyHits, key = { "f-${it.second.en}" }) { (order, family) ->
                             GuideHitRow(
                                 tag = stringResource(R.string.tag_family),
-                                title = family.display, sub = family.en, stickerUrl = null,
+                                title = family.display,
+                                sub = "${family.en} · " + stringResource(
+                                    R.string.count_species, family.speciesCount
+                                ),
+                                stickerUrl = null,
                                 dark = dark,
                             ) {
                                 query = ""

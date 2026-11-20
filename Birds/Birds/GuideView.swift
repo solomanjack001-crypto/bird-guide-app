@@ -411,10 +411,19 @@ struct GuideView: View {
             .frame(maxWidth: .infinity)
             .padding(.top, 40)
         } else {
+            Text("匹配中文名 / 学名 / 科目，点结果可跳到对应目")
+                .font(.system(size: 11))
+                .foregroundStyle(Color.inkSub)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 2)
             ForEach(hits) { hit in
                 hitRow(hit)
             }
         }
+    }
+
+    private func countSpeciesText(_ n: Int) -> String {
+        String(format: NSLocalizedString("%lld 种", comment: ""), n)
     }
 
     private func hitRow(_ hit: GuideHit) -> some View {
@@ -435,7 +444,8 @@ struct GuideView: View {
                     select(order: order, expandFamily: family.nameEn, scrollRail: true)
                 } label: {
                     hitContent(tagKey: "tag.family", title: family.displayName,
-                               sub: family.nameEn, sticker: nil)
+                               sub: "\(family.nameEn) · \(countSpeciesText(family.count))",
+                               sticker: nil)
                 }
                 .buttonStyle(.plain)
             case .species(let sp):

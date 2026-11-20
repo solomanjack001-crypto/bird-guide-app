@@ -53,6 +53,7 @@
     <string name="search_results">Search results</string>
     <string name="search_count">%d results</string>
     <string name="search_no_results">No matching birds</string>
+    <string name="search_hint">Matches Chinese names / scientific names / orders &amp; families — tap a result to jump to its order</string>
     <string name="tag_order">Order</string>
     <string name="tag_family">Family</string>
     <string name="tag_species">Species</string>

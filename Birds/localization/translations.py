@@ -239,6 +239,7 @@ EN = {
     "tag.order": "Order",
     "tag.family": "Family",
     "tag.species": "Species",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Matches Chinese names / scientific names / orders & families — tap a result to jump to its order",
 }
 
 ZH_HANT = {
@@ -436,6 +437,7 @@ ZH_HANT = {
     "tag.order": "目",
     "tag.family": "科",
     "tag.species": "種",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "匹配中文名 / 學名 / 科目，點結果可跳到對應目",
 }
 
 JA = {
@@ -633,6 +635,7 @@ JA = {
     "tag.order": "目",
     "tag.family": "科",
     "tag.species": "種",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "中国語名 / 学名 / 目・科に一致、タップで該当の目へ移動",
 }
 
 KO = {
@@ -830,6 +833,7 @@ KO = {
     "tag.order": "목",
     "tag.family": "과",
     "tag.species": "종",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "중국어 이름 / 학명 / 목·과 매칭, 누르면 해당 목으로 이동",
 }
 
 ES = {
@@ -1027,6 +1031,7 @@ ES = {
     "tag.order": "Orden",
     "tag.family": "Familia",
     "tag.species": "Especie",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Coincide con nombres chinos / científicos / órdenes y familias; toca un resultado para ir a su orden",
 }
 
 FR = {
@@ -1224,6 +1229,7 @@ FR = {
     "tag.order": "Ordre",
     "tag.family": "Famille",
     "tag.species": "Espèce",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Correspond aux noms chinois / scientifiques / ordres et familles — touchez un résultat pour aller à son ordre",
 }
 
 DE = {
@@ -1421,6 +1427,7 @@ DE = {
     "tag.order": "Ordnung",
     "tag.family": "Familie",
     "tag.species": "Art",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Treffer in chinesischen Namen / wissenschaftlichen Namen / Ordnungen & Familien — antippen, um zur Ordnung zu springen",
 }
 
 PT = {
@@ -1618,6 +1625,7 @@ PT = {
     "tag.order": "Ordem",
     "tag.family": "Família",
     "tag.species": "Espécie",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Corresponde a nomes chineses / científicos / ordens e famílias — toque num resultado para ir à sua ordem",
 }
 
 RU = {
@@ -1815,6 +1823,7 @@ RU = {
     "tag.order": "Отряд",
     "tag.family": "Семейство",
     "tag.species": "Вид",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Совпадения по китайским названиям / научным названиям / отрядам и семействам — нажмите, чтобы перейти к отряду",
 }
 
 IT = {
@@ -2012,6 +2021,7 @@ IT = {
     "tag.order": "Ordine",
     "tag.family": "Famiglia",
     "tag.species": "Specie",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Corrisponde a nomi cinesi / scientifici / ordini e famiglie — tocca un risultato per andare al suo ordine",
 }
 
 LANGS = {
@@ -2222,6 +2232,7 @@ NL = {
     "tag.order": "Orde",
     "tag.family": "Familie",
     "tag.species": "Soort",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Komt overeen met Chinese namen / wetenschappelijke namen / orden en families — tik op een resultaat om naar de orde te gaan",
 }
 
 SV = {
@@ -2419,6 +2430,7 @@ SV = {
     "tag.order": "Ordning",
     "tag.family": "Familj",
     "tag.species": "Art",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Matchar kinesiska namn / vetenskapliga namn / ordningar & familjer — tryck på ett resultat för att gå till dess ordning",
 }
 
 NB = {
@@ -2616,6 +2628,7 @@ NB = {
     "tag.order": "Orden",
     "tag.family": "Familie",
     "tag.species": "Art",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Treff på kinesiske navn / vitenskapelige navn / ordener og familier — trykk på et resultat for å gå til ordenen",
 }
 
 DA = {
@@ -2813,6 +2826,7 @@ DA = {
     "tag.order": "Orden",
     "tag.family": "Familie",
     "tag.species": "Art",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Matcher kinesiske navne / videnskabelige navne / ordener og familier — tryk på et resultat for at gå til dets orden",
 }
 
 PL = {
@@ -3010,6 +3024,7 @@ PL = {
     "tag.order": "Rząd",
     "tag.family": "Rodzina",
     "tag.species": "Gatunek",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Dopasowania w nazwach chińskich / naukowych / rzędach i rodzinach — dotknij wyniku, aby przejść do rzędu",
 }
 
 UK = {
@@ -3207,6 +3222,7 @@ UK = {
     "tag.order": "Ряд",
     "tag.family": "Родина",
     "tag.species": "Вид",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Збіги за китайськими назвами / науковими назвами / рядами й родинами — натисніть результат, щоб перейти до ряду",
 }
 
 HR = {
@@ -3404,6 +3420,7 @@ HR = {
     "tag.order": "Red",
     "tag.family": "Porodica",
     "tag.species": "Vrsta",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Podudaranja u kineskim nazivima / znanstvenim nazivima / redovima i porodicama — dodirnite rezultat za skok na red",
 }
 
 TR = {
@@ -3601,6 +3618,7 @@ TR = {
     "tag.order": "Takım",
     "tag.family": "Familya",
     "tag.species": "Tür",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Çince adlar / bilimsel adlar / takımlar ve familyalarda eşleşir — takımına gitmek için sonuca dokunun",
 }
 
 CS = {
@@ -3798,6 +3816,7 @@ CS = {
     "tag.order": "Řád",
     "tag.family": "Čeleď",
     "tag.species": "Druh",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Shody v čínských názvech / vědeckých názvech / řádech a čeledích — klepnutím na výsledek přejdete na jeho řád",
 }
 
 SK = {
@@ -3995,6 +4014,7 @@ SK = {
     "tag.order": "Rad",
     "tag.family": "Čeľaď",
     "tag.species": "Druh",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Zhody v čínskych názvoch / vedeckých názvoch / radoch a čeľadiach — ťuknutím na výsledok prejdete na jeho rad",
 }
 
 CA = {
@@ -4192,6 +4212,7 @@ CA = {
     "tag.order": "Ordre",
     "tag.family": "Família",
     "tag.species": "Espècie",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Coincidències en noms xinesos / científics / ordres i famílies — toca un resultat per anar al seu ordre",
 }
 
 FI = {
@@ -4389,6 +4410,7 @@ FI = {
     "tag.order": "Lahko",
     "tag.family": "Heimo",
     "tag.species": "Laji",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Vastaa kiinalaisia nimiä / tieteellisiä nimiä / lahkoja ja heimoja — siirry lahkoon napauttamalla tulosta",
 }
 
 LT = {
@@ -4586,6 +4608,7 @@ LT = {
     "tag.order": "Būrys",
     "tag.family": "Šeima",
     "tag.species": "Rūšis",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Atitikmenys kinų pavadinimuose / moksliniuose pavadinimuose / būriuose ir šeimose — palieskite rezultatą, kad pereitumėte į būrį",
 }
 
 SR = {
@@ -4783,6 +4806,7 @@ SR = {
     "tag.order": "Ред",
     "tag.family": "Породица",
     "tag.species": "Врста",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Поклапања у кинеским називима / научним називима / редовима и породицама — додирните резултат за прелазак на ред",
 }
 
 HU = {
@@ -4980,6 +5004,7 @@ HU = {
     "tag.order": "Rend",
     "tag.family": "Család",
     "tag.species": "Faj",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Egyezés kínai nevekben / tudományos nevekben / rendekben és családokban — érintsen meg egy találatot a rendjéhez ugráshoz",
 }
 
 ET = {
@@ -5177,6 +5202,7 @@ ET = {
     "tag.order": "Selts",
     "tag.family": "Sugukond",
     "tag.species": "Liik",
+    "匹配中文名 / 学名 / 科目，点结果可跳到对应目": "Vastab hiina nimedele / teaduslikele nimedele / seltsidele ja sugukondadele — puuduta tulemust, et minna selle seltsi juurde",
 }
 
 # Batch 2 (2026-11-19): every remaining names-table language with >=50%

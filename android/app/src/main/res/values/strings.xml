@@ -55,6 +55,7 @@
     <string name="search_results">搜索结果</string>
     <string name="search_count">%d 条</string>
     <string name="search_no_results">没找到相关鸟种</string>
+    <string name="search_hint">匹配中文名 / 学名 / 科目，点结果可跳到对应目</string>
     <string name="tag_order">目</string>
     <string name="tag_family">科</string>
     <string name="tag_species">种</string>
