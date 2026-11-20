@@ -16,6 +16,7 @@ struct SpeciesDetailView: View {
     @State private var rangeExpanded = false
     @State private var photoIndex = 0
     @State private var galleryTouched = false
+    @State private var showViewer = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -227,11 +228,21 @@ struct SpeciesDetailView: View {
             }
             .frame(height: 236)
             .clipped()
+            .onTapGesture { showViewer = true }
+            .fullScreenCover(isPresented: $showViewer) {
+                PhotoViewerView(photos: d.photos, stickerURL: d.stickerURL,
+                                startIndex: photoIndex)
+            }
         } else {
             // No photos in the pack yet: the sticker is the single slide.
             CutoutView(urlString: d.stickerURL, height: 190)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)
+                .onTapGesture { showViewer = true }
+                .fullScreenCover(isPresented: $showViewer) {
+                    PhotoViewerView(photos: d.photos, stickerURL: d.stickerURL,
+                                    startIndex: 0)
+                }
         }
     }
 

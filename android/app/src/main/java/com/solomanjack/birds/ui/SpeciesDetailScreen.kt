@@ -85,6 +85,9 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
     // then reveal 50 more per "load more" tap — species with
     // thousands of recordings never dump the whole list.
     var displayCount by remember(speciesId) { mutableIntStateOf(10) }
+    // Full-screen photo viewer (泉 2026-11-20): tap a gallery
+    // slide to open it large; null = closed.
+    var viewerIndex by remember { mutableStateOf<Int?>(null) }
 
     suspend fun loadAllCalls() {
         loadingAll = true
@@ -181,7 +184,8 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 18.dp),
+                                .padding(vertical = 18.dp)
+                                .clickable { viewerIndex = 0 },
                             contentAlignment = Alignment.Center,
                         ) {
                             CutoutImage(sp.stickerUrl, height = 190)
@@ -202,7 +206,9 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                                     GlideImage(
                                         model = photos[page].url,
                                         contentDescription = null,
-                                        modifier = Modifier.fillMaxSize(),
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .clickable { viewerIndex = page },
                                         contentScale = ContentScale.Crop,
                                         seed = photos[page].url,
                                         placeholderRatio = 0.70f,
@@ -210,7 +216,9 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                                     )
                                 } else {
                                     Box(
-                                        modifier = Modifier.fillMaxSize(),
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .clickable { viewerIndex = page },
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         CutoutImage(sp.stickerUrl, height = 190)
@@ -451,6 +459,14 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                 }
             }
         }
+    }
+    viewerIndex?.let { start ->
+        PhotoViewerDialog(
+            photos = photos,
+            stickerUrl = detail?.summary?.stickerUrl ?: "",
+            startIndex = start,
+            onClose = { viewerIndex = null },
+        )
     }
 }
 
