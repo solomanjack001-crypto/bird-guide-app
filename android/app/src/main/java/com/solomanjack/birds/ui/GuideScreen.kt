@@ -38,6 +38,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -78,14 +79,16 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
     val dark = isSystemInDarkTheme()
 
     var orders by remember { mutableStateOf<List<OrderInfo>>(emptyList()) }
-    var selectedOrder by remember { mutableStateOf<OrderInfo?>(null) }
+    var selectedOrderEn by rememberSaveable { mutableStateOf<String?>(null) }
     var families by remember { mutableStateOf<List<FamilyInfo>>(emptyList()) }
-    var expanded by remember { mutableStateOf<String?>(null) }
+    val selectedOrder: OrderInfo? =
+        orders.firstOrNull { it.en == selectedOrderEn } ?: orders.firstOrNull()
+    var expanded by rememberSaveable { mutableStateOf<String?>(null) }
     val familySpecies = remember { mutableStateMapOf<String, List<SpeciesSummary>>() }
     val showAll = remember { mutableStateMapOf<String, Boolean>() }
     var allFamilies by remember { mutableStateOf<List<Pair<OrderInfo, FamilyInfo>>>(emptyList()) }
 
-    var query by remember { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     var orderHits by remember { mutableStateOf<List<OrderInfo>>(emptyList()) }
     var familyHits by remember { mutableStateOf<List<Pair<OrderInfo, FamilyInfo>>>(emptyList()) }
     var speciesHits by remember { mutableStateOf<List<SpeciesSummary>>(emptyList()) }
@@ -109,24 +112,29 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
     }
 
     fun selectOrder(order: OrderInfo, expandFamily: String? = null, scrollRail: Boolean = false) {
-        selectedOrder = order
+        selectedOrderEn = order.en
+        expanded = expandFamily
         if (scrollRail) {
             val idx = orders.indexOfFirst { it.en == order.en }
             if (idx >= 0) scope.launch { railState.animateScrollToItem(idx) }
         }
-        scope.launch {
-            val fams = withContext(Dispatchers.IO) { repo.families(order.en) }
-            families = fams
-            val open = expandFamily ?: fams.firstOrNull()?.en
-            expanded = open
-            if (open != null) loadSpecies(open)
-        }
     }
 
     LaunchedEffect(Unit) {
-        val list = withContext(Dispatchers.IO) { repo.orders() }
-        orders = list
-        list.firstOrNull()?.let { selectOrder(it) }
+        orders = withContext(Dispatchers.IO) { repo.orders() }
+    }
+
+    // Load the selected order's families whenever the selection (or its
+    // restoration after navigation) changes. A restored expansion is kept
+    // when it belongs to this order; otherwise the first family opens.
+    LaunchedEffect(selectedOrder?.en) {
+        val order = selectedOrder ?: return@LaunchedEffect
+        val fams = withContext(Dispatchers.IO) { repo.families(order.en) }
+        families = fams
+        val open = expanded?.takeIf { en -> fams.any { it.en == en } }
+            ?: fams.firstOrNull()?.en
+        expanded = open
+        if (open != null) loadSpecies(open)
     }
 
     LaunchedEffect(query) {
