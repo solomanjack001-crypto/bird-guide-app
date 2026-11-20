@@ -85,8 +85,8 @@
     <string name="profile_history">Recently heard</string>
     <string name="profile_empty_favorites">No favorites yet — tap the heart on a species page</string>
     <string name="profile_empty_history">Nothing heard yet — go listen to some birdsong</string>
-    <string name="profile_about_title">About & data sources</string>
-    <string name="profile_about_body">Taxonomy & distribution: AviList v2026 (CC BY 4.0); bird names: IOC World Bird List v15.2 (CC BY 3.0); measurements & ecology: AVONET (CC BY 4.0); recordings: xeno-canto and iNaturalist contributors (CC licenses as shown per recording); photos: Wikimedia Commons and iNaturalist (CC licenses as shown); stickers: huashu-bird-sticker by Huashu (CC BY 4.0).</string>
+    <string name="profile_about_title">About &amp; data sources</string>
+    <string name="profile_about_body">Taxonomy &amp; distribution: AviList v2026 (CC BY 4.0); bird names: IOC World Bird List v15.2 (CC BY 3.0); measurements &amp; ecology: AVONET (CC BY 4.0); recordings: xeno-canto and iNaturalist contributors (CC licenses as shown per recording); photos: Wikimedia Commons and iNaturalist (CC licenses as shown); stickers: huashu-bird-sticker by Huashu (CC BY 4.0).</string>
     <string name="profile_feedback">Feedback</string>
     <string name="profile_feedback_hint">Tell us what you think or what went wrong</string>
     <string name="profile_send">Send</string>
