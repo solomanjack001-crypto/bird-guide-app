@@ -35,6 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -185,7 +186,7 @@ fun SpeciesGridCard(species: SpeciesSummary, modifier: Modifier = Modifier, onCl
             )
             if (species.displayCallCount > 0) {
                 Text(
-                    stringResource(R.string.recordings_count, species.displayCallCount),
+                    pluralStringResource(R.plurals.recordings_count, species.displayCallCount, species.displayCallCount),
                     fontSize = 10.sp, fontWeight = FontWeight.Bold,
                     color = BirdsColors.mossDeep(dark),
                     modifier = Modifier

@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -352,7 +353,7 @@ private fun HotCard(species: SpeciesSummary, onClick: () -> Unit) {
             )
             Text(
                 if (species.displayCallCount > 0) {
-                    stringResource(R.string.recordings_count, species.displayCallCount)
+                    pluralStringResource(R.plurals.recordings_count, species.displayCallCount, species.displayCallCount)
                 } else {
                     stringResource(R.string.no_recordings)
                 },

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Source language: Simplified Chinese (mirrors the iOS String Catalog).
-     Full 27-language generation lands in M4 from the same translation data. -->
+     The other 25 languages are generated from the same data by scripts/gen_android_strings.py. -->
 <resources>
     <string name="app_name">Birds</string>
     <string name="tab_discover">发现</string>
@@ -19,7 +19,7 @@
     <string name="greet_evening">晚上好，观鸟人</string>
     <string name="sound_of_the_day">今日之声</string>
     <string name="popular_sounds">热门鸟鸣</string>
-    <string name="recordings_count">%1$d 条录音</string>
+    <plurals name="recordings_count"><item quantity="other">%1$d 条录音</item></plurals>
     <string name="no_recordings">暂无录音</string>
     <string name="search_pill">搜索鸟名 / 学名 / 科目</string>
     <string name="explore_by_habitat">按生境探索</string>
@@ -31,8 +31,6 @@
     <string name="notes_title">辨识笔记</string>
     <string name="license_title">许可信息</string>
     <string name="license_calls">录音 © 各录音人，经 xeno-canto 分享（CC 许可）</string>
-
-    <string name="search_hint">搜索中文名 / 学名</string>
     <string name="weight">体重</string>
     <string name="wing_length">翼长</string>
     <string name="habitat">栖息地</string>
@@ -49,9 +47,9 @@
     <string name="guide_scroll_tip">上下滑动查看全部 %d 目</string>
     <string name="guide_fam_species">%1$d 科 · %2$d 种</string>
     <string name="guide_endcap">本目共 %1$d 科 · %2$d 种，已全部列出</string>
-    <string name="guide_recordings">%d 条录音</string>
+    <plurals name="guide_recordings"><item quantity="other">%d 条录音</item></plurals>
     <string name="guide_more">还有 %d 种 · 查看全部</string>
-    <string name="count_species">%d 种</string>
+    <plurals name="count_species"><item quantity="other">%d 种</item></plurals>
     <string name="search_results">搜索结果</string>
     <string name="search_count">%d 条</string>
     <string name="search_no_results">没找到相关鸟种</string>

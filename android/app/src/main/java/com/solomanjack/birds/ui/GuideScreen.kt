@@ -45,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
@@ -301,7 +302,7 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    stringResource(R.string.count_species, order.speciesCount),
+                                    pluralStringResource(R.plurals.count_species, order.speciesCount, order.speciesCount),
                                     fontSize = 10.sp,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                                     color = if (selected) BirdsColors.moss(dark)
@@ -410,9 +411,7 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                             GuideHitRow(
                                 tag = stringResource(R.string.tag_family),
                                 title = family.display,
-                                sub = "${family.en} · " + stringResource(
-                                    R.string.count_species, family.speciesCount
-                                ),
+                                sub = "${family.en} · " + pluralStringResource(R.plurals.count_species, family.speciesCount, family.speciesCount),
                                 stickerUrl = null,
                                 dark = dark,
                             ) {
@@ -465,9 +464,7 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                                             maxLines = 1, overflow = TextOverflow.Ellipsis,
                                         )
                                         Text(
-                                            "${family.en} · " + stringResource(
-                                                R.string.count_species, family.speciesCount
-                                            ),
+                                            "${family.en} · " + pluralStringResource(R.plurals.count_species, family.speciesCount, family.speciesCount),
                                             fontSize = 10.5.sp, color = BirdsColors.inkSub(dark),
                                             maxLines = 1, overflow = TextOverflow.Ellipsis,
                                             modifier = Modifier.padding(top = 3.dp),
@@ -578,7 +575,7 @@ private fun GuideSpeciesRow(sp: SpeciesSummary, dark: Boolean, onClick: () -> Un
         }
         if (sp.displayCallCount > 0) {
             Text(
-                stringResource(R.string.guide_recordings, sp.displayCallCount),
+                pluralStringResource(R.plurals.guide_recordings, sp.displayCallCount, sp.displayCallCount),
                 fontSize = 9.5.sp, color = BirdsColors.inkSub(dark),
             )
         }

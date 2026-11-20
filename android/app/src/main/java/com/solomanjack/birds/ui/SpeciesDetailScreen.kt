@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -279,7 +280,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit) {
             ) {
                 SectionTitle(stringResource(R.string.recordings), Modifier.weight(1f))
                 Text(
-                    stringResource(R.string.recordings_count, sp.displayCallCount),
+                    pluralStringResource(R.plurals.recordings_count, sp.displayCallCount, sp.displayCallCount),
                     fontSize = 12.sp, color = BirdsColors.inkSub(dark),
                 )
             }
