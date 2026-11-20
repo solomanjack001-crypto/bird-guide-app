@@ -32,6 +32,8 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import com.bumptech.glide.Glide
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -102,11 +104,23 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
         }
     }
 
+    val context = LocalContext.current
     fun loadSpecies(familyEn: String) {
         if (familySpecies[familyEn] != null) return
         scope.launch {
-            familySpecies[familyEn] = withContext(Dispatchers.IO) {
+            val list = withContext(Dispatchers.IO) {
                 repo.speciesByFamily(familyEn, 5000)
+            }
+            familySpecies[familyEn] = list
+            // Proactively warm the image cache for this family (泉
+            // 2026-11-20): switching category should not leave rows
+            // blank while their stickers trickle in one by one.
+            val glide = Glide.with(context.applicationContext)
+            list.take(60).forEach { sp ->
+                sp.stickerUrl?.let {
+                    glide.load(it.replace("/birds/stickers/", "/birds/stickers-thumb/"))
+                        .preload(168, 168)
+                }
             }
         }
     }

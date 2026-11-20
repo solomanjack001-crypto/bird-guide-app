@@ -1,3 +1,4 @@
+import Kingfisher
 import SwiftUI
 
 /// Tab 2 图鉴 (sidebar redesign, 2026-11-20, per 泉's spec mock):
@@ -527,7 +528,19 @@ struct GuideView: View {
 
     private func loadSpecies(familyEn: String) {
         if familySpecies[familyEn] == nil {
-            familySpecies[familyEn] = db.species(inFamily: familyEn)
+            let list = db.species(inFamily: familyEn)
+            familySpecies[familyEn] = list
+            // Proactively warm the image cache for this family (泉
+            // 2026-11-20): switching category should not leave rows
+            // blank while their stickers trickle in one by one.
+            let urls = list.prefix(60).compactMap { sp -> URL? in
+                guard let u = sp.stickerURL else { return nil }
+                return URL(string: u.replacingOccurrences(
+                    of: "/birds/stickers/", with: "/birds/stickers-thumb/"))
+            }
+            if !urls.isEmpty {
+                ImagePrefetcher(urls: urls).start()
+            }
         }
     }
 
