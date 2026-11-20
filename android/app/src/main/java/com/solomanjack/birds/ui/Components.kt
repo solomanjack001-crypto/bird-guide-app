@@ -1,5 +1,6 @@
 package com.solomanjack.birds.ui
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -605,6 +606,26 @@ fun CallRow(
                     .clip(RoundedCornerShape(6.dp))
                     .background(BirdsColors.PlayerWell),
             ) {
+                // Waveform base layer (as on iOS): if the sonogram
+                // image itself cannot load, the strip still reads as
+                // an audio thumbnail instead of a black box.
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val bars = 28
+                    val slot = size.width / bars
+                    var h = call.id.hashCode()
+                    for (i in 0 until bars) {
+                        h = h * 31 + i
+                        val frac = 0.25f + (kotlin.math.abs(h) % 70) / 100f
+                        val bh = size.height * frac
+                        drawRect(
+                            color = Color.White.copy(alpha = 0.20f),
+                            topLeft = androidx.compose.ui.geometry.Offset(
+                                i * slot + slot * 0.25f, (size.height - bh) / 2,
+                            ),
+                            size = androidx.compose.ui.geometry.Size(slot * 0.5f, bh),
+                        )
+                    }
+                }
                 call.displaySonoUrl?.let {
                     GlideImage(
                         model = it,

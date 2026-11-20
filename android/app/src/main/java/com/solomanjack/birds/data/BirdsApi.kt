@@ -67,18 +67,23 @@ object BirdsApi {
                 id = "remote-$xcId",
                 speciesId = speciesId,
                 source = "xeno-canto",
-                recordist = r.optString("recordist").takeIf { it.isNotBlank() },
-                license = r.optString("license").takeIf { it.isNotBlank() },
-                quality = r.optString("quality").takeIf { it.isNotBlank() },
-                callType = r.optString("type").takeIf { it.isNotBlank() },
+                recordist = r.clean("recordist"),
+                license = r.clean("license"),
+                quality = r.clean("quality"),
+                callType = r.clean("type"),
                 lengthSec = if (r.has("length_sec") && !r.isNull("length_sec")) r.getDouble("length_sec") else null,
-                country = r.optString("country").takeIf { it.isNotBlank() },
-                fileUrl = r.optString("file_url").takeIf { it.isNotBlank() },
-                mirrorUrl = r.optString("mirror_url").takeIf { it.isNotBlank() },
-                sonoUrl = r.optString("sono_url").takeIf { it.isNotBlank() },
-                pageUrl = r.optString("page_url").takeIf { it.isNotBlank() },
+                country = r.clean("country"),
+                fileUrl = r.clean("file_url"),
+                mirrorUrl = r.clean("mirror_url"),
+                sonoUrl = r.clean("sono_url"),
+                pageUrl = r.clean("page_url"),
             )
         }
         return out
     }
+
+    /// org.json turns JSON null into the literal string "null";
+    /// treat blank and "null" as absent.
+    private fun org.json.JSONObject.clean(key: String): String? =
+        optString(key).takeIf { it.isNotBlank() && !it.equals("null", ignoreCase = true) }
 }
