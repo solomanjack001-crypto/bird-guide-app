@@ -8,7 +8,7 @@
     <string name="tab_quiz">울음소리 퀴즈</string>
     <string name="tab_profile">내 정보</string>
     <string name="pack_preparing">도감 데이터를 준비하고 있어요…</string>
-    <string name="pack_downloading">데이터 팩 다운로드 중(약 21MB)…</string>
+    <string name="pack_downloading">데이터 팩 다운로드 중…</string>
     <string name="pack_failed">데이터 팩 준비 실패: %1$s</string>
     <string name="retry">다시 시도</string>
     <string name="greet_morning">좋은 아침이에요, 탐조인</string>

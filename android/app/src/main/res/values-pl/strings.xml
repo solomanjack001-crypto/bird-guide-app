@@ -8,7 +8,7 @@
     <string name="tab_quiz">Zgadnij głos</string>
     <string name="tab_profile">Profil</string>
     <string name="pack_preparing">Przygotowywanie danych przewodnika…</string>
-    <string name="pack_downloading">Pobieranie pakietu danych (ok. 21 MB)…</string>
+    <string name="pack_downloading">Pobieranie pakietu danych…</string>
     <string name="pack_failed">Pakiet danych nie jest gotowy: %1$s</string>
     <string name="retry">Ponów</string>
     <string name="greet_morning">Dzień dobry, ptasiarzu</string>

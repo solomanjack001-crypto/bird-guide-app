@@ -8,7 +8,7 @@
     <string name="tab_quiz">Вгадай голос</string>
     <string name="tab_profile">Профіль</string>
     <string name="pack_preparing">Підготовка даних визначника…</string>
-    <string name="pack_downloading">Завантаження пакета даних (близько 21 МБ)…</string>
+    <string name="pack_downloading">Завантаження пакета даних…</string>
     <string name="pack_failed">Пакет даних не готовий: %1$s</string>
     <string name="retry">Повторити</string>
     <string name="greet_morning">Доброго ранку, бьордвотчере</string>

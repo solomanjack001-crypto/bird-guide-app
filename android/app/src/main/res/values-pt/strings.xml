@@ -8,7 +8,7 @@
     <string name="tab_quiz">Adivinhe o canto</string>
     <string name="tab_profile">Perfil</string>
     <string name="pack_preparing">Preparando os dados do guia…</string>
-    <string name="pack_downloading">Baixando o pacote de dados (cerca de 21 MB)…</string>
+    <string name="pack_downloading">Baixando o pacote de dados…</string>
     <string name="pack_failed">O pacote de dados não está pronto: %1$s</string>
     <string name="retry">Tentar de novo</string>
     <string name="greet_morning">Bom dia, observador de aves</string>

@@ -8,7 +8,7 @@
     <string name="tab_quiz">猜叫聲</string>
     <string name="tab_profile">我的</string>
     <string name="pack_preparing">正在準備圖鑑資料…</string>
-    <string name="pack_downloading">正在下載資料包（約 21 MB）…</string>
+    <string name="pack_downloading">正在下載資料包…</string>
     <string name="pack_failed">資料包未就緒：%1$s</string>
     <string name="retry">重試</string>
     <string name="greet_morning">早安，賞鳥人</string>

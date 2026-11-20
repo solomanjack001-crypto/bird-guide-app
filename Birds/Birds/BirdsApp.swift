@@ -113,7 +113,7 @@ struct DataPackStatusView: View {
             case .checking:
                 ProgressView("正在检查数据包…")
             case .downloading:
-                ProgressView("正在下载鸟类数据包（约 19MB）…")
+                ProgressView("正在下载鸟类数据包…")
             case .unpacking:
                 ProgressView("正在解压数据包…")
             case .failed(let message):

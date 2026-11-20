@@ -17,10 +17,10 @@ struct OnboardingView: View {
     let onDone: () -> Void
     @State private var page = 0
 
-    /// The hero sticker loads from our own server's sticker tree:
-    /// the datapack (and with it the local sticker index) does not
-    /// exist yet on first launch.
-    private let heroURL = "https://tangoai.club/birds/stickers/Coraciiformes/Alcedinidae/Alcedo_atthis.webp"
+    /// The feature-page hero is the 普通翠鸟 (Alcedo atthis) sticker
+    /// BUNDLED in the asset catalog (OnboardHero) — 泉 2026-11-20:
+    /// onboarding must not wait on network images; the datapack (and
+    /// with it the sticker index) does not exist yet on first launch.
 
     private struct Page {
         let symbol: String
@@ -102,7 +102,7 @@ struct OnboardingView: View {
                         case .checking:
                             Label("正在检查数据包…", systemImage: "arrow.down.circle")
                         case .downloading:
-                            Label("正在下载鸟类数据包（约 19MB）…", systemImage: "arrow.down.circle")
+                            Label("正在下载鸟类数据包…", systemImage: "arrow.down.circle")
                         case .unpacking:
                             Label("正在解压数据包…", systemImage: "arrow.down.circle")
                         case .failed(let message):
@@ -170,7 +170,10 @@ struct OnboardingView: View {
 
             VStack(spacing: 0) {
                 Spacer()
-                CutoutView(urlString: heroURL, height: 150)
+                Image("OnboardHero")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 150)
                     .shadow(color: Color.mossDeep.opacity(0.22), radius: 14, y: 8)
                 Image(systemName: p.symbol)
                     .font(.system(size: 15, weight: .bold))

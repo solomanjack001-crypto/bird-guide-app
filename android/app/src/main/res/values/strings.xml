@@ -9,7 +9,7 @@
     <string name="tab_profile">我的</string>
 
     <string name="pack_preparing">正在准备图鉴数据…</string>
-    <string name="pack_downloading">正在下载数据包（约 21 MB）…</string>
+    <string name="pack_downloading">正在下载数据包…</string>
     <string name="pack_failed">数据包没准备好：%1$s</string>
     <string name="retry">重试</string>
 

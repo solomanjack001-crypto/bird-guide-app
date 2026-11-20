@@ -8,7 +8,7 @@
     <string name="tab_quiz">Találd ki a hangot</string>
     <string name="tab_profile">Profil</string>
     <string name="pack_preparing">A határozó adatainak előkészítése…</string>
-    <string name="pack_downloading">Adatcsomag letöltése (kb. 21 MB)…</string>
+    <string name="pack_downloading">Adatcsomag letöltése…</string>
     <string name="pack_failed">Az adatcsomag nem áll készen: %1$s</string>
     <string name="retry">Újra</string>
     <string name="greet_morning">Jó reggelt, madarász</string>

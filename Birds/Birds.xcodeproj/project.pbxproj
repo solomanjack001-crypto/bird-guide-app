@@ -63,6 +63,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1000000000000000000000C4 /* Build configuration list for PBXNativeTarget "Birds" */;
 			buildPhases = (
+				1000000000000000000000B5 /* Stage Bundled Datapack Seed */,
 				1000000000000000000000B2 /* Sources */,
 				1000000000000000000000B3 /* Frameworks */,
 				1000000000000000000000B4 /* Resources */,
@@ -153,6 +154,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		1000000000000000000000B5 /* Stage Bundled Datapack Seed */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Stage Bundled Datapack Seed";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Stage the bundled datapack seed (gitignored) into the target's\n# folder when missing — the iOS twin of Android's Gradle\n# fetchBundledPack task, so a fresh clone builds a self-contained\n# app with no manual step. The fetch script downloads the seed\n# from tangoai.club and verifies its SHA-256 against the server\n# manifest. Failure is non-fatal: the app keeps its first-launch\n# download fallback.\nif [ ! -f \"${SRCROOT}/Birds/birds.sqlite.gz\" ] || [ ! -f \"${SRCROOT}/Birds/bundled-pack.json\" ]; then\n  \"${SRCROOT}/../scripts/fetch-bundled-pack.sh\" ios || echo \"warning: bundled datapack seed fetch failed; first launch will download the pack\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1000000000000000000000B2 /* Sources */ = {

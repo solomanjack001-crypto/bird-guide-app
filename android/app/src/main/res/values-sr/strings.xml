@@ -8,7 +8,7 @@
     <string name="tab_quiz">Pogodi oglašavanje</string>
     <string name="tab_profile">Profil</string>
     <string name="pack_preparing">Припремање података водича…</string>
-    <string name="pack_downloading">Преузимање пакета података (око 21 MB)…</string>
+    <string name="pack_downloading">Преузимање пакета података…</string>
     <string name="pack_failed">Пакет података није спреман: %1$s</string>
     <string name="retry">Pokušaj ponovo</string>
     <string name="greet_morning">Dobro jutro, posmatraču ptica</string>

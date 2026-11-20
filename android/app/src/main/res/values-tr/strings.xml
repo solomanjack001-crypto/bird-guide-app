@@ -8,7 +8,7 @@
     <string name="tab_quiz">Sesi tahmin et</string>
     <string name="tab_profile">Profil</string>
     <string name="pack_preparing">Rehber verileri hazırlanıyor…</string>
-    <string name="pack_downloading">Veri paketi indiriliyor (yaklaşık 21 MB)…</string>
+    <string name="pack_downloading">Veri paketi indiriliyor…</string>
     <string name="pack_failed">Veri paketi hazır değil: %1$s</string>
     <string name="retry">Tekrar dene</string>
     <string name="greet_morning">Günaydın, kuş gözlemcisi</string>

@@ -8,7 +8,7 @@
     <string name="tab_quiz">Atspėk balsą</string>
     <string name="tab_profile">Profilis</string>
     <string name="pack_preparing">Ruošiami vadovo duomenys…</string>
-    <string name="pack_downloading">Atsisiunčiamas duomenų paketas (apie 21 MB)…</string>
+    <string name="pack_downloading">Atsisiunčiamas duomenų paketas…</string>
     <string name="pack_failed">Duomenų paketas neparuoštas: %1$s</string>
     <string name="retry">Bandyti dar kartą</string>
     <string name="greet_morning">Labas rytas, paukščių stebėtojau</string>

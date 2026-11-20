@@ -8,7 +8,7 @@
     <string name="tab_quiz">Arvaa ääni</string>
     <string name="tab_profile">Profiili</string>
     <string name="pack_preparing">Oppaan tietoja valmistellaan…</string>
-    <string name="pack_downloading">Ladataan datapakettia (noin 21 Mt)…</string>
+    <string name="pack_downloading">Ladataan datapakettia…</string>
     <string name="pack_failed">Datapaketti ei ole valmis: %1$s</string>
     <string name="retry">Yritä uudelleen</string>
     <string name="greet_morning">Huomenta, lintuharrastaja</string>

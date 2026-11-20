@@ -8,7 +8,7 @@
     <string name="tab_quiz">Gissa läten</string>
     <string name="tab_profile">Profil</string>
     <string name="pack_preparing">Förbereder fälthandbokens data…</string>
-    <string name="pack_downloading">Hämtar datapaketet (cirka 21 MB)…</string>
+    <string name="pack_downloading">Hämtar datapaketet…</string>
     <string name="pack_failed">Datapaketet är inte redo: %1$s</string>
     <string name="retry">Försök igen</string>
     <string name="greet_morning">God morgon, fågelskådare</string>

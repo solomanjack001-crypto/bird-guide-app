@@ -8,7 +8,7 @@
     <string name="tab_quiz">Devine le chant</string>
     <string name="tab_profile">Profil</string>
     <string name="pack_preparing">Préparation des données du guide…</string>
-    <string name="pack_downloading">Téléchargement du pack de données (environ 21 Mo)…</string>
+    <string name="pack_downloading">Téléchargement du pack de données…</string>
     <string name="pack_failed">Le pack de données n\'est pas prêt : %1$s</string>
     <string name="retry">Réessayer</string>
     <string name="greet_morning">Bonjour, ornithologue</string>

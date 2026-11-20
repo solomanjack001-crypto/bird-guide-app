@@ -8,7 +8,7 @@
     <string name="tab_quiz">Gæt kaldet</string>
     <string name="tab_profile">Profil</string>
     <string name="pack_preparing">Forbereder felthåndbogens data…</string>
-    <string name="pack_downloading">Downloader datapakken (ca. 21 MB)…</string>
+    <string name="pack_downloading">Downloader datapakken…</string>
     <string name="pack_failed">Datapakken er ikke klar: %1$s</string>
     <string name="retry">Prøv igen</string>
     <string name="greet_morning">Godmorgen, fuglekigger</string>

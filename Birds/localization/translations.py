@@ -5982,3 +5982,35 @@ _FOOTER = {
 }
 for _lang, _entries in _FOOTER.items():
     globals()[_lang].update(_entries)
+
+# 2026-11-20: 下载文案去掉包大小（大小随版本漂移，19MB 早已过时）
+_PACKDL = {
+    'CA': {'正在下载鸟类数据包…': 'Baixant el paquet de dades…'},
+    'CS': {'正在下载鸟类数据包…': 'Stahování datového balíčku…'},
+    'DA': {'正在下载鸟类数据包…': 'Downloader datapack…'},
+    'DE': {'正在下载鸟类数据包…': 'Vogel-Datenpaket wird geladen…'},
+    'EN': {'正在下载鸟类数据包…': 'Downloading bird data pack…'},
+    'ES': {'正在下载鸟类数据包…': 'Descargando el paquete de datos…'},
+    'ET': {'正在下载鸟类数据包…': 'Andmepaki allalaadimine…'},
+    'FI': {'正在下载鸟类数据包…': 'Ladataan datapakettia…'},
+    'FR': {'正在下载鸟类数据包…': 'Téléchargement du pack de données…'},
+    'HR': {'正在下载鸟类数据包…': 'Preuzimanje paketa podataka…'},
+    'HU': {'正在下载鸟类数据包…': 'Adatcsomag letöltése…'},
+    'IT': {'正在下载鸟类数据包…': 'Download del pacchetto dati…'},
+    'JA': {'正在下载鸟类数据包…': '鳥データパックをダウンロード中…'},
+    'KO': {'正在下载鸟类数据包…': '새 데이터 팩 다운로드 중…'},
+    'LT': {'正在下载鸟类数据包…': 'Atsisiunčiamas duomenų paketas…'},
+    'NB': {'正在下载鸟类数据包…': 'Laster ned datapakke…'},
+    'NL': {'正在下载鸟类数据包…': 'Datapakket downloaden…'},
+    'PL': {'正在下载鸟类数据包…': 'Pobieranie pakietu danych…'},
+    'PT': {'正在下载鸟类数据包…': 'Baixando o pacote de dados…'},
+    'RU': {'正在下载鸟类数据包…': 'Загрузка пакета данных…'},
+    'SK': {'正在下载鸟类数据包…': 'Sťahovanie dátového balíčka…'},
+    'SR': {'正在下载鸟类数据包…': 'Preuzimanje paketa podataka…'},
+    'SV': {'正在下载鸟类数据包…': 'Laddar ner datapaket…'},
+    'TR': {'正在下载鸟类数据包…': 'Veri paketi indiriliyor…'},
+    'UK': {'正在下载鸟类数据包…': 'Завантаження пакета даних…'},
+    'ZH_HANT': {'正在下载鸟类数据包…': '正在下載鳥類資料包…'},
+}
+for _lang, _entries in _PACKDL.items():
+    globals()[_lang].update(_entries)

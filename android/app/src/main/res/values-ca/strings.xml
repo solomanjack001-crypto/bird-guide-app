@@ -8,7 +8,7 @@
     <string name="tab_quiz">Endevina el cant</string>
     <string name="tab_profile">Perfil</string>
     <string name="pack_preparing">Preparant les dades de la guia…</string>
-    <string name="pack_downloading">Baixant el paquet de dades (uns 21 MB)…</string>
+    <string name="pack_downloading">Baixant el paquet de dades…</string>
     <string name="pack_failed">El paquet de dades no està preparat: %1$s</string>
     <string name="retry">Torna-ho a provar</string>
     <string name="greet_morning">Bon dia, observador d\'ocells</string>

@@ -8,7 +8,7 @@
     <string name="tab_quiz">鳴き声クイズ</string>
     <string name="tab_profile">マイページ</string>
     <string name="pack_preparing">図鑑データを準備しています…</string>
-    <string name="pack_downloading">データパックをダウンロード中（約21 MB）…</string>
+    <string name="pack_downloading">データパックをダウンロード中…</string>
     <string name="pack_failed">データパックの準備ができませんでした：%1$s</string>
     <string name="retry">再試行</string>
     <string name="greet_morning">おはよう、バードウォッチャー</string>

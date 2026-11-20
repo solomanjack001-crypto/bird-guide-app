@@ -8,7 +8,7 @@
     <string name="tab_quiz">Hádej hlas</string>
     <string name="tab_profile">Profil</string>
     <string name="pack_preparing">Příprava dat určovací příručky…</string>
-    <string name="pack_downloading">Stahování datového balíčku (asi 21 MB)…</string>
+    <string name="pack_downloading">Stahování datového balíčku…</string>
     <string name="pack_failed">Datový balíček není připraven: %1$s</string>
     <string name="retry">Zkusit znovu</string>
     <string name="greet_morning">Dobré ráno, pozorovateli ptáků</string>

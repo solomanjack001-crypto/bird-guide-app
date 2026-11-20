@@ -8,7 +8,7 @@
     <string name="tab_quiz">Gjett lyden</string>
     <string name="tab_profile">Profil</string>
     <string name="pack_preparing">Forbereder felthåndbokdata…</string>
-    <string name="pack_downloading">Laster ned datapakken (ca. 21 MB)…</string>
+    <string name="pack_downloading">Laster ned datapakken…</string>
     <string name="pack_failed">Datapakken er ikke klar: %1$s</string>
     <string name="retry">Prøv igjen</string>
     <string name="greet_morning">God morgen, fuglekikker</string>

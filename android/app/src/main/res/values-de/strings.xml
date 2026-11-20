@@ -8,7 +8,7 @@
     <string name="tab_quiz">Stimmen-Quiz</string>
     <string name="tab_profile">Profil</string>
     <string name="pack_preparing">Daten des Bestimmungsbuchs werden vorbereitet…</string>
-    <string name="pack_downloading">Datenpaket wird heruntergeladen (ca. 21 MB)…</string>
+    <string name="pack_downloading">Datenpaket wird heruntergeladen…</string>
     <string name="pack_failed">Datenpaket nicht bereit: %1$s</string>
     <string name="retry">Erneut versuchen</string>
     <string name="greet_morning">Guten Morgen, Vogelbeobachter</string>

@@ -8,7 +8,7 @@
     <string name="tab_quiz">Indovina il verso</string>
     <string name="tab_profile">Profilo</string>
     <string name="pack_preparing">Preparazione dei dati della guida…</string>
-    <string name="pack_downloading">Download del pacchetto dati (circa 21 MB)…</string>
+    <string name="pack_downloading">Download del pacchetto dati…</string>
     <string name="pack_failed">Pacchetto dati non pronto: %1$s</string>
     <string name="retry">Riprova</string>
     <string name="greet_morning">Buongiorno, birdwatcher</string>

@@ -8,7 +8,7 @@
     <string name="tab_quiz">Raad de roep</string>
     <string name="tab_profile">Profiel</string>
     <string name="pack_preparing">Gidsgegevens voorbereiden…</string>
-    <string name="pack_downloading">Datapakket downloaden (ongeveer 21 MB)…</string>
+    <string name="pack_downloading">Datapakket downloaden…</string>
     <string name="pack_failed">Datapakket niet gereed: %1$s</string>
     <string name="retry">Opnieuw</string>
     <string name="greet_morning">Goedemorgen, vogelaar</string>

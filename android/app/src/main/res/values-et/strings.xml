@@ -8,7 +8,7 @@
     <string name="tab_quiz">Arva hääl</string>
     <string name="tab_profile">Profiil</string>
     <string name="pack_preparing">Määraja andmete ettevalmistamine…</string>
-    <string name="pack_downloading">Andmepaketi allalaadimine (umbes 21 MB)…</string>
+    <string name="pack_downloading">Andmepaketi allalaadimine…</string>
     <string name="pack_failed">Andmepakett pole valmis: %1$s</string>
     <string name="retry">Proovi uuesti</string>
     <string name="greet_morning">Tere hommikust, linnuvaatleja</string>
