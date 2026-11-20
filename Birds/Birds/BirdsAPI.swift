@@ -102,33 +102,38 @@ enum BirdsAPI {
     // 2026-11-20: switching species should request its data
     // proactively), so the recordings page renders instantly
     // instead of fetching only after navigation.
-    private static var callsCache: [String: RemoteCalls] = [:]
-    private static let callsCacheLock = NSLock()
+    /// Lock-guarded cache; the lock lives in synchronous methods so
+    /// async callers stay clear of the Swift 6 NSLock diagnostics.
+    private final class CallsCache {
+        private var store: [String: RemoteCalls] = [:]
+        private let lock = NSLock()
+        func get(_ speciesId: String) -> RemoteCalls? {
+            lock.lock(); defer { lock.unlock() }
+            return store[speciesId]
+        }
+        func set(_ speciesId: String, _ value: RemoteCalls) {
+            lock.lock(); defer { lock.unlock() }
+            store[speciesId] = value
+        }
+    }
+    private static let callsCache = CallsCache()
 
     static func prefetchCalls(speciesId: String) {
-        callsCacheLock.lock()
-        let cached = callsCache[speciesId] != nil
-        callsCacheLock.unlock()
-        guard !cached else { return }
+        guard callsCache.get(speciesId) == nil else { return }
         Task { _ = try? await calls(speciesId: speciesId, page: 1) }
     }
 
     static func calls(speciesId: String, page: Int = 1) async throws -> RemoteCalls {
         // One static file per species carries the complete list, so
         // `page` is ignored (the payload always has page 1 of 1).
-        callsCacheLock.lock()
-        let hit = callsCache[speciesId]
-        callsCacheLock.unlock()
-        if let hit { return hit }
+        if let hit = callsCache.get(speciesId) { return hit }
         let url = URL(string: "https://tangoai.club/birds/calls/\(speciesId).json")!
         let (data, resp) = try await URLSession.shared.data(from: url)
         guard (resp as? HTTPURLResponse)?.statusCode == 200 else {
             throw URLError(.badServerResponse)
         }
         let decoded = try JSONDecoder().decode(RemoteCalls.self, from: data)
-        callsCacheLock.lock()
-        callsCache[speciesId] = decoded
-        callsCacheLock.unlock()
+        callsCache.set(speciesId, decoded)
         return decoded
     }
 

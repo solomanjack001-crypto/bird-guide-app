@@ -183,7 +183,7 @@ struct DiscoverView: View {
         audio.play(NowPlaying(url: url, title: sp.displayName,
                               subtitle: call.displayType,
                               speciesId: sp.id, stickerURL: sp.stickerURL,
-                              sonoURL: call.sonoURL,
+                              sonoURL: call.displaySonoURL,
                               licenseLine: call.licenseLine))
     }
 
