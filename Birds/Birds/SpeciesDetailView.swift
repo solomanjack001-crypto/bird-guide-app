@@ -148,7 +148,7 @@ struct SpeciesDetailView: View {
                         Group {
                             if let url = URL(string: photo.url) {
                                 KFImage(url)
-                                    .placeholder { Color.playerWell }
+                                    .placeholder { BirdPlaceholder(seed: url.absoluteString, ratio: 0.70) }
                                     .setProcessor(DownsamplingImageProcessor(
                                         size: CGSize(width: 420, height: 236)))
                                     .fade(duration: 0.2)

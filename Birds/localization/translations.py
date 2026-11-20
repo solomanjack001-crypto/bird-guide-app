@@ -45,6 +45,7 @@ ZH_HANS = {
 }
 
 EN = {
+    "重试": "Retry",
     "每一种鸟鸣，": "Every birdsong",
     "都值得被听见": "deserves to be heard",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11,011 species in the guide · 980K real recordings · Open the app and hear the whole wild",
@@ -247,6 +248,7 @@ EN = {
 }
 
 ZH_HANT = {
+    "重试": "重試",
     "每一种鸟鸣，": "每一種鳥鳴，",
     "都值得被听见": "都值得被聽見",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11,011 種圖鑑 · 98 萬條真實錄音 · 打開手機，聽見整個荒野",
@@ -449,6 +451,7 @@ ZH_HANT = {
 }
 
 JA = {
+    "重试": "再試行",
     "每一种鸟鸣，": "すべての鳥の歌は、",
     "都值得被听见": "聞かれる価値がある",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11,011種の図鑑 · 98万件の実録音 · 開けば、荒野の声が聞こえる",
@@ -651,6 +654,7 @@ JA = {
 }
 
 KO = {
+    "重试": "다시 시도",
     "每一种鸟鸣，": "모든 새의 노랫소리는",
     "都值得被听见": "들릴 가치가 있어요",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11,011종 도감 · 98만 개의 실제 녹음 · 열면 온 야생의 소리가 들려요",
@@ -853,6 +857,7 @@ KO = {
 }
 
 ES = {
+    "重试": "Reintentar",
     "每一种鸟鸣，": "Cada canto de ave",
     "都值得被听见": "merece ser escuchado",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11.011 especies · 980 mil grabaciones reales · Abre la app y escucha la naturaleza entera",
@@ -1055,6 +1060,7 @@ ES = {
 }
 
 FR = {
+    "重试": "Réessayer",
     "每一种鸟鸣，": "Chaque chant d'oiseau",
     "都值得被听见": "mérite d'être entendu",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 espèces · 980 000 enregistrements réels · Ouvrez l'app et écoutez toute la nature",
@@ -1257,6 +1263,7 @@ FR = {
 }
 
 DE = {
+    "重试": "Wiederholen",
     "每一种鸟鸣，": "Jeder Vogelgesang",
     "都值得被听见": "verdient es, gehört zu werden",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11.011 Arten · 980.000 echte Aufnahmen · Öffne die App und höre die ganze Wildnis",
@@ -1459,6 +1466,7 @@ DE = {
 }
 
 PT = {
+    "重试": "Tentar de novo",
     "每一种鸟鸣，": "Cada canto de ave",
     "都值得被听见": "merece ser ouvido",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11.011 espécies · 980 mil gravações reais · Abra o app e ouça toda a natureza",
@@ -1661,6 +1669,7 @@ PT = {
 }
 
 RU = {
+    "重试": "Повторить",
     "每一种鸟鸣，": "Каждая птичья песня",
     "都值得被听见": "заслуживает быть услышанной",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 видов · 980 тысяч настоящих записей · Откройте приложение и услышьте всю дикую природу",
@@ -1863,6 +1872,7 @@ RU = {
 }
 
 IT = {
+    "重试": "Riprova",
     "每一种鸟鸣，": "Ogni canto d'uccello",
     "都值得被听见": "merita di essere ascoltato",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11.011 specie · 980 mila registrazioni reali · Apri l'app e ascolta tutta la natura",
@@ -2078,6 +2088,7 @@ LANGS = {
 }
 
 NL = {
+    "重试": "Opnieuw proberen",
     "每一种鸟鸣，": "Elke vogelzang",
     "都值得被听见": "verdient het om gehoord te worden",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11.011 soorten · 980.000 echte opnamen · Open de app en hoor de hele wildernis",
@@ -2280,6 +2291,7 @@ NL = {
 }
 
 SV = {
+    "重试": "Försök igen",
     "每一种鸟鸣，": "Varje fågelsång",
     "都值得被听见": "förtjänar att höras",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 arter · 980 000 riktiga inspelningar · Öppna appen och hör hela vildmarken",
@@ -2482,6 +2494,7 @@ SV = {
 }
 
 NB = {
+    "重试": "Prøv på nytt",
     "每一种鸟鸣，": "Hver fuglesang",
     "都值得被听见": "fortjener å bli hørt",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 arter · 980 000 ekte opptak · Åpne appen og hør hele villmarken",
@@ -2684,6 +2697,7 @@ NB = {
 }
 
 DA = {
+    "重试": "Prøv igen",
     "每一种鸟鸣，": "Enhver fuglesang",
     "都值得被听见": "fortjener at blive hørt",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 arter · 980.000 ægte optagelser · Åbn appen og hør hele vildmarken",
@@ -2886,6 +2900,7 @@ DA = {
 }
 
 PL = {
+    "重试": "Spróbuj ponownie",
     "每一种鸟鸣，": "Każdy ptasi śpiew",
     "都值得被听见": "zasługuje, by go usłyszeć",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 gatunków · 980 tys. prawdziwych nagrań · Otwórz aplikację i usłysz całą dziką przyrodę",
@@ -3088,6 +3103,7 @@ PL = {
 }
 
 UK = {
+    "重试": "Повторити",
     "每一种鸟鸣，": "Кожна пташина пісня",
     "都值得被听见": "заслуговує бути почутою",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 видів · 980 тисяч справжніх записів · Відкрийте застосунок і почуйте всю дику природу",
@@ -3290,6 +3306,7 @@ UK = {
 }
 
 HR = {
+    "重试": "Pokušaj ponovo",
     "每一种鸟鸣，": "Svaki ptičji pjev",
     "都值得被听见": "zaslužuje da se čuje",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11.011 vrsta · 980 tisuća pravih snimaka · Otvori aplikaciju i slušaj cijelu divljinu",
@@ -3492,6 +3509,7 @@ HR = {
 }
 
 TR = {
+    "重试": "Tekrar dene",
     "每一种鸟鸣，": "Her kuş şarkısı",
     "都值得被听见": "duyulmayı hak eder",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11.011 tür · 980 bin gerçek kayıt · Uygulamayı aç ve tüm vahşi doğayı dinle",
@@ -3694,6 +3712,7 @@ TR = {
 }
 
 CS = {
+    "重试": "Zkusit znovu",
     "每一种鸟鸣，": "Každý ptačí zpěv",
     "都值得被听见": "si zaslouží být slyšen",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 druhů · 980 tisíc skutečných nahrávek · Otevřete aplikaci a uslyšíte celou divočinu",
@@ -3896,6 +3915,7 @@ CS = {
 }
 
 SK = {
+    "重试": "Skúsiť znova",
     "每一种鸟鸣，": "Každý vtáčí spev",
     "都值得被听见": "si zaslúži byť vypočutý",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 druhov · 980-tisíc skutočných nahrávok · Otvorte aplikáciu a počujte celú divočinu",
@@ -4098,6 +4118,7 @@ SK = {
 }
 
 CA = {
+    "重试": "Torna-ho a provar",
     "每一种鸟鸣，": "Cada cant d'ocell",
     "都值得被听见": "mereix ser escoltat",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11.011 espècies · 980 mil enregistraments reals · Obre l'app i escolta tota la natura",
@@ -4300,6 +4321,7 @@ CA = {
 }
 
 FI = {
+    "重试": "Yritä uudelleen",
     "每一种鸟鸣，": "Jokainen linnunlaulu",
     "都值得被听见": "ansaitsee tulla kuulluksi",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 lajia · 980 000 aitoa äänitettä · Avaa sovellus ja kuule koko erämaa",
@@ -4502,6 +4524,7 @@ FI = {
 }
 
 LT = {
+    "重试": "Bandyti dar kartą",
     "每一种鸟鸣，": "Kiekviena paukščio giesmė",
     "都值得被听见": "verta būti išgirsta",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 rūšių · 980 tūkst. tikrų įrašų · Atidarykite programėlę ir išgirskite visą laukinę gamtą",
@@ -4704,6 +4727,7 @@ LT = {
 }
 
 SR = {
+    "重试": "Покушај поново",
     "每一种鸟鸣，": "Svaka ptičja pesma",
     "都值得被听见": "zaslužuje da se čuje",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11.011 врста · 980 хиљада правих снимака · Отворите апликацију и чујте целу дивљину",
@@ -4906,6 +4930,7 @@ SR = {
 }
 
 HU = {
+    "重试": "Próbálja újra",
     "每一种鸟鸣，": "Minden madárének",
     "都值得被听见": "megérdemli, hogy meghallgassák",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 faj · 980 ezer valódi felvétel · Nyisd meg az appot, és halld az egész vadont",
@@ -5108,6 +5133,7 @@ HU = {
 }
 
 ET = {
+    "重试": "Proovi uuesti",
     "每一种鸟鸣，": "Iga linnulaul",
     "都值得被听见": "väärib kuulamist",
     "11,011 种图鉴 · 98 万条真实录音 · 打开手机，听见整个荒野": "11 011 liiki · 980 000 päris salvestist · Ava rakendus ja kuule kogu loodust",

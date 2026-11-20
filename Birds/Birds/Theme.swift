@@ -152,16 +152,76 @@ struct Badge: View {
 }
 
 /// Sticker illustration in its white "pressed sticker" container.
+
+/// Unified image placeholder (V1 雾青剪影, spec by 泉 2026-11-20):
+/// pale mist gradient + the icon kingfisher as a mist silhouette,
+/// breathing slowly, with a diagonal sheen sweeping across. The
+/// silhouette rotation and sheen phase vary per species (seeded by
+/// the image URL) so a grid of placeholders never looks stamped.
+struct BirdPlaceholder: View {
+    let seed: String
+    var ratio: CGFloat = 0.78
+    @State private var breathe = false
+    @State private var sweep = false
+
+    private var hash01: Double {
+        var h = 0
+        for u in seed.unicodeScalars {
+            h = (h &* 31 &+ Int(u.value)) & 0x7fffffff
+        }
+        return Double(h % 1000) / 1000.0
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            ZStack {
+                LinearGradient(
+                    stops: [
+                        .init(color: Color(red: 0.914, green: 0.965, blue: 0.945), location: 0),
+                        .init(color: Color(red: 0.847, green: 0.933, blue: 0.906), location: 0.48),
+                        .init(color: Color(red: 0.812, green: 0.918, blue: 0.886), location: 1),
+                    ],
+                    startPoint: UnitPoint(x: 0.33, y: 0),
+                    endPoint: UnitPoint(x: 0.67, y: 1))
+                Image("BirdSilhouette")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: side * ratio)
+                    .rotationEffect(.degrees((hash01 - 0.5) * 16))
+                    .opacity(breathe ? 0.60 : 0.42)
+                    .scaleEffect(breathe ? 1.03 : 1.0)
+                Rectangle()
+                    .fill(LinearGradient(
+                        colors: [.white.opacity(0), .white.opacity(0.55), .white.opacity(0)],
+                        startPoint: .leading, endPoint: .trailing))
+                    .frame(width: geo.size.width * 0.34, height: geo.size.height * 1.9)
+                    .transformEffect(CGAffineTransform(a: 1, b: 0, c: -0.32, d: 1, tx: 0, ty: 0))
+                    .offset(x: sweep ? geo.size.width * 0.95 : -geo.size.width * 0.55)
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+            .clipped()
+            .onAppear {
+                withAnimation(.easeInOut(duration: 1.8)
+                    .repeatForever(autoreverses: true)) { breathe = true }
+                withAnimation(.easeInOut(duration: 1.32)
+                    .repeatForever(autoreverses: false)
+                    .delay(0.1 + hash01 * 2.0)) { sweep = true }
+            }
+        }
+    }
+}
+
 struct StickerView: View {
     let urlString: String?
     var size: CGFloat = 56
+    @State private var failed = false
+    @State private var attempt = 0
+
+    private var ratio: CGFloat { size >= 90 ? 0.78 : 0.84 }
 
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-                .fill(Color.stickerBack)
-            RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-                .strokeBorder(Color.hairline, lineWidth: 1)
             if let urlString,
                let full = URL(string: urlString),
                let url = URL(string: urlString.replacingOccurrences(
@@ -170,58 +230,86 @@ struct StickerView: View {
                 // Kingfisher memory+disk cache, downsampled decode.
                 KFImage(url)
                     .alternativeSources([.network(full)])
-                    .placeholder { placeholder }
+                    .placeholder { BirdPlaceholder(seed: urlString, ratio: ratio) }
                     .setProcessor(DownsamplingImageProcessor(
                         size: CGSize(width: size, height: size)))
-                    .fade(duration: 0.15)
+                    .onFailure { _ in failed = true }
+                    .onSuccess { _ in failed = false }
+                    .fade(duration: 0.3)
                     .resizable()
                     .scaledToFit()
                     .padding(size * 0.08)
+                    .id(attempt)
+                if failed && size >= 90 {
+                    VStack {
+                        Spacer()
+                        Button("重试") {
+                            failed = false
+                            attempt += 1
+                        }
+                        .font(.system(size: 10.5, weight: .semibold))
+                        .foregroundStyle(Color.mossDeep)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 3.5)
+                        .background(Capsule().fill(Color.white.opacity(0.88)))
+                        .padding(.bottom, 6)
+                    }
+                }
             } else {
-                placeholder
+                BirdPlaceholder(seed: urlString ?? "none", ratio: ratio)
             }
         }
         .frame(width: size, height: size)
-    }
-
-    private var placeholder: some View {
-        // Default image (泉 2026-11-20): white kingfisher vector on the
-        // brand gradient — shown while loading and when a load fails.
-        Image("PlaceholderBird")
-            .resizable()
-            .scaledToFit()
-            .padding(size * 0.06)
+        .background(Color.stickerBack)
+        .clipShape(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
+                .strokeBorder(Color.hairline, lineWidth: 1))
     }
 }
 
-/// Raw sticker cutout with no container — the mock's cards show the
-/// cut-out bird floating directly on the glass surface.
 struct CutoutView: View {
     let urlString: String?
     var height: CGFloat = 64
+    @State private var failed = false
+    @State private var attempt = 0
 
     var body: some View {
-        Group {
+        ZStack {
             if let urlString, let url = URL(string: urlString) {
                 KFImage(url)
-                    .placeholder { placeholder }
+                    .placeholder { BirdPlaceholder(seed: urlString, ratio: 0.70) }
                     .setProcessor(DownsamplingImageProcessor(
                         size: CGSize(width: height * 2, height: height)))
-                    .fade(duration: 0.15)
+                    .onFailure { _ in failed = true }
+                    .onSuccess { _ in failed = false }
+                    .fade(duration: 0.3)
                     .resizable()
                     .scaledToFit()
+                    .id(attempt)
+                if failed {
+                    VStack {
+                        Spacer()
+                        HStack {
+                            Spacer()
+                            Button("重试") {
+                                failed = false
+                                attempt += 1
+                            }
+                            .font(.system(size: 10.5, weight: .semibold))
+                            .foregroundStyle(Color.mossDeep)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 3.5)
+                            .background(Capsule().fill(Color.white.opacity(0.88)))
+                            .padding(8)
+                        }
+                    }
+                }
             } else {
-                placeholder
+                BirdPlaceholder(seed: urlString ?? "none", ratio: 0.70)
             }
         }
         .frame(height: height)
-    }
-
-    private var placeholder: some View {
-        Image("PlaceholderBird")
-            .resizable()
-            .scaledToFit()
-            .frame(height: height * 0.82)
     }
 }
 

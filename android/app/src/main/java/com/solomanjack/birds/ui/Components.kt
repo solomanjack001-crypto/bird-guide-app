@@ -51,6 +51,35 @@ import com.solomanjack.birds.data.AppLanguage
 import com.solomanjack.birds.data.BirdCall
 import com.solomanjack.birds.data.SpeciesSummary
 import com.solomanjack.birds.theme.BirdsColors
+import android.graphics.drawable.Drawable
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Dp
+import com.bumptech.glide.load.DataSource
+import com.bumptech.glide.load.engine.GlideException
+import com.bumptech.glide.request.RequestListener
+import com.bumptech.glide.request.target.Target
+import com.bumptech.glide.signature.ObjectKey
+import kotlinx.coroutines.delay
 
 /**
  * Shared components, ported from iOS Components.swift / Theme.swift with
@@ -127,6 +156,98 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
  * downsamples, caches and cancels per ImageView natively.
  * [errorModel] is loaded if [model] fails (thumbnail -> full image).
  */
+/**
+ * Unified image placeholder (V1 mist silhouette, spec by 泉
+ * 2026-11-20): pale mist gradient + the icon kingfisher as a mist
+ * silhouette, breathing slowly, with a diagonal sheen sweeping
+ * across. Rotation and sheen phase vary per species (seeded) so a
+ * grid of placeholders never looks stamped.
+ */
+@Composable
+fun BirdPlaceholder(seed: String, ratio: Float, modifier: Modifier = Modifier) {
+    val hash01 = (kotlin.math.abs(seed.hashCode()) % 1000) / 1000f
+    val breathe = rememberInfiniteTransition(label = "ph-breathe")
+    val breatheAlpha by breathe.animateFloat(
+        initialValue = 0.42f, targetValue = 0.60f,
+        animationSpec = infiniteRepeatable(
+            tween(1800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "ph-alpha",
+    )
+    val breatheScale by breathe.animateFloat(
+        initialValue = 1f, targetValue = 1.03f,
+        animationSpec = infiniteRepeatable(
+            tween(1800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "ph-scale",
+    )
+    val sweep = remember(seed) { Animatable(-0.45f) }
+    LaunchedEffect(seed) {
+        delay((hash01 * 2000).toLong())
+        while (true) {
+            sweep.animateTo(1.30f, tween(1320, easing = FastOutSlowInEasing))
+            sweep.snapTo(-0.45f)
+            delay(1080)
+        }
+    }
+    val gradient = Brush.linearGradient(
+        colorStops = arrayOf(
+            0f to Color(0xFFE9F6F1),
+            0.48f to Color(0xFFD8EEE7),
+            1f to Color(0xFFCFEAE2),
+        ),
+    )
+    BoxWithConstraints(
+        modifier = modifier
+            .background(gradient)
+            .clipToBounds(),
+    ) {
+        val side = minOf(maxWidth, maxHeight)
+        Image(
+            painter = painterResource(R.drawable.bird_sil_mist),
+            contentDescription = null,
+            modifier = Modifier
+                .align(Alignment.Center)
+                .width(side * ratio)
+                .graphicsLayer {
+                    alpha = breatheAlpha
+                    scaleX = breatheScale
+                    scaleY = breatheScale
+                    rotationZ = (hash01 - 0.5f) * 16f
+                },
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .drawWithContent {
+                    drawContent()
+                    val bandW = size.width * 0.34f
+                    val bandLeft = sweep.value * size.width
+                    with(drawContext.canvas) {
+                        save()
+                        translate(bandLeft, -size.height * 0.45f)
+                        skew(-0.32f, 0f)
+                        drawRect(
+                            brush = Brush.horizontalGradient(
+                                listOf(
+                                    Color.Transparent,
+                                    Color.White.copy(alpha = 0.55f),
+                                    Color.Transparent,
+                                ),
+                            ),
+                            size = Size(bandW, size.height * 1.9f),
+                        )
+                        restore()
+                    }
+                },
+        )
+    }
+}
+
+/**
+ * Image loading via Glide (memory + disk cache, downsampling) with
+ * the unified BirdPlaceholder behind the image until it is ready.
+ * The classic view target handles sizing and cancel-on-recycle;
+ * [errorModel] is loaded if the primary model fails.
+ */
 @Composable
 fun GlideImage(
     model: String?,
@@ -134,35 +255,91 @@ fun GlideImage(
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Fit,
     errorModel: String? = null,
-    placeholderRes: Int? = null,
+    seed: String? = null,
+    placeholderRatio: Float = 0.78f,
+    showPlaceholder: Boolean = true,
+    showRetry: Boolean = false,
+    imagePadding: Dp = 0.dp,
 ) {
-    AndroidView(
-        factory = { ctx ->
-            ImageView(ctx).apply {
-                scaleType = when (contentScale) {
-                    ContentScale.Crop -> ImageView.ScaleType.CENTER_CROP
-                    ContentScale.FillBounds -> ImageView.ScaleType.FIT_XY
-                    else -> ImageView.ScaleType.FIT_CENTER
+    var loaded by remember(model, errorModel) { mutableStateOf(false) }
+    var failed by remember(model, errorModel) { mutableStateOf(false) }
+    var attempt by remember(model, errorModel) { mutableIntStateOf(0) }
+    val dark = isSystemInDarkTheme()
+    Box(modifier) {
+        if (showPlaceholder && !loaded) {
+            BirdPlaceholder(
+                seed = seed ?: model ?: "none",
+                ratio = placeholderRatio,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+        AndroidView(
+            factory = { ctx ->
+                ImageView(ctx).apply {
+                    scaleType = when (contentScale) {
+                        ContentScale.Crop -> ImageView.ScaleType.CENTER_CROP
+                        ContentScale.FillBounds -> ImageView.ScaleType.FIT_XY
+                        else -> ImageView.ScaleType.FIT_CENTER
+                    }
                 }
-            }
-        },
-        update = { view ->
-            view.contentDescription = contentDescription
-            var request = Glide.with(view).load(model)
-            if (placeholderRes != null) {
-                request = request.placeholder(placeholderRes).fallback(placeholderRes)
-            }
-            if (errorModel != null && errorModel != model) {
-                var fallback = Glide.with(view).load(errorModel)
-                if (placeholderRes != null) {
-                    fallback = fallback.placeholder(placeholderRes).error(placeholderRes)
+            },
+            update = { view ->
+                view.contentDescription = contentDescription
+                val key = "$model|$errorModel|$attempt"
+                if (view.tag != key) {
+                    view.tag = key
+                    fun listener(markFailed: Boolean) = object : RequestListener<Drawable> {
+                        override fun onResourceReady(
+                            resource: Drawable, m: Any, target: Target<Drawable>,
+                            dataSource: DataSource, isFirstResource: Boolean,
+                        ): Boolean {
+                            loaded = true
+                            failed = false
+                            return false
+                        }
+
+                        override fun onLoadFailed(
+                            e: GlideException?, m: Any?, target: Target<Drawable>,
+                            isFirstResource: Boolean,
+                        ): Boolean {
+                            if (markFailed) failed = true
+                            return false
+                        }
+                    }
+                    var request = Glide.with(view).load(model).listener(listener(errorModel == null))
+                    if (errorModel != null && errorModel != model) {
+                        val fallback = Glide.with(view).load(errorModel).listener(listener(true))
+                        request = request.error(fallback)
+                    }
+                    if (attempt > 0) {
+                        request = request.skipMemoryCache(true)
+                            .signature(ObjectKey(System.currentTimeMillis()))
+                    }
+                    request.into(view)
                 }
-                request = request.error(fallback)
+            },
+            modifier = Modifier.fillMaxSize().padding(imagePadding),
+        )
+        if (failed && showRetry) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 6.dp)
+                    .background(Color.White.copy(alpha = 0.88f), RoundedCornerShape(percent = 50))
+                    .clickable {
+                        failed = false
+                        attempt += 1
+                    }
+                    .padding(horizontal = 9.dp, vertical = 3.5.dp),
+            ) {
+                Text(
+                    stringResource(R.string.retry),
+                    fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold,
+                    color = BirdsColors.mossDeep(dark),
+                )
             }
-            request.into(view)
-        },
-        modifier = modifier,
-    )
+        }
+    }
 }
 
 @Composable
@@ -181,13 +358,19 @@ fun StickerView(url: String?, size: Int = 56) {
             GlideImage(
                 model = url.replace("/birds/stickers/", "/birds/stickers-thumb/"),
                 errorModel = url,
-                placeholderRes = R.drawable.ic_placeholder_bird,
+                seed = url,
+                placeholderRatio = if (size >= 90) 0.78f else 0.84f,
+                showRetry = size >= 90,
+                imagePadding = (size * 0.08).dp,
                 contentDescription = null,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight()
-                    .padding((size * 0.08).dp),
+                modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Fit,
+            )
+        } else {
+            BirdPlaceholder(
+                seed = "none",
+                ratio = if (size >= 90) 0.78f else 0.84f,
+                modifier = Modifier.fillMaxSize(),
             )
         }
     }
@@ -196,16 +379,19 @@ fun StickerView(url: String?, size: Int = 56) {
 /** Raw sticker cutout, no container (iOS CutoutView). */
 @Composable
 fun CutoutImage(url: String?, height: Int, modifier: Modifier = Modifier) {
+    val clipped = modifier.height(height.dp).clip(RoundedCornerShape(16.dp))
     if (url != null) {
         GlideImage(
             model = url,
             contentDescription = null,
-            modifier = modifier.height(height.dp),
+            modifier = clipped,
             contentScale = ContentScale.Fit,
-            placeholderRes = R.drawable.ic_placeholder_bird,
+            seed = url,
+            placeholderRatio = 0.70f,
+            showRetry = true,
         )
     } else {
-        Box(modifier.height(height.dp))
+        BirdPlaceholder(seed = "none", ratio = 0.70f, modifier = clipped)
     }
 }
 
@@ -425,6 +611,7 @@ fun CallRow(
                         contentDescription = null,
                         modifier = Modifier.fillMaxWidth().height(30.dp),
                         contentScale = ContentScale.Crop,
+                        showPlaceholder = false,
                     )
                 }
                 if (isActive && duration > 0) {
