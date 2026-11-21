@@ -148,20 +148,48 @@ struct CallRow: View {
             Button {
                 toggle()
             } label: {
-                Image(systemName: icon)
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(isActive ? .white : Color.moss)
-                    .frame(width: 36, height: 36)
-                    .background(isActive ? Color.moss : Color.card, in: Circle())
-                    .overlay {
-                        if !isActive {
-                            Circle().strokeBorder(Color.moss, lineWidth: 1.5)
-                        }
+                Group {
+                    if isActive && audio.isLoading {
+                        // Connecting/buffering: say so, instead of a
+                        // pause glyph over silence （泉 2026-11-21).
+                        ProgressView()
+                            .controlSize(.small)
+                            .tint(.white)
+                    } else {
+                        Image(systemName: icon)
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(isActive ? .white : Color.moss)
                     }
+                }
+                .frame(width: 36, height: 36)
+                .background(isActive ? Color.moss : Color.card, in: Circle())
+                .overlay {
+                    if !isActive {
+                        Circle().strokeBorder(Color.moss, lineWidth: 1.5)
+                    }
+                }
+                // 36pt visual on a 44pt touch target.
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .disabled(call.playURL == nil)
             .opacity(call.playURL == nil ? 0.35 : 1)
+            if call.playURL != nil {
+                // Full player lives behind this expand affordance now
+                // that the row itself toggles playback.
+                Button {
+                    toggle(openPlayer: true)
+                } label: {
+                    Image(systemName: "arrow.up.left.and.arrow.down.right")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Color.inkSub)
+                        .frame(width: 30, height: 30)
+                        .frame(width: 40, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
@@ -176,8 +204,10 @@ struct CallRow: View {
         .shadow(color: Color.glassShadow, radius: 15, x: 0, y: 5)
         .contentShape(Rectangle())
         .onTapGesture {
-            // Tapping the row body opens the full player for this call.
-            if call.playURL != nil { toggle(openPlayer: true) }
+            // Row tap toggles playback in place （泉 2026-11-21: 列表
+            // 点击就能播）; the full player opens from the expand
+            // button at the trailing edge.
+            toggle()
         }
     }
 

@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PauseCircleFilled
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlayCircleOutline
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -569,6 +570,7 @@ fun CallRow(
     val nowPlaying by player.nowPlaying.collectAsState()
     val isPlaying by player.isPlaying.collectAsState()
     val loadFailed by player.loadFailed.collectAsState()
+    val isLoading by player.isLoading.collectAsState()
     val currentTime by player.currentTime.collectAsState()
     val duration by player.duration.collectAsState()
     val dark = isSystemInDarkTheme()
@@ -688,44 +690,56 @@ fun CallRow(
                 )
             }
             Spacer(Modifier.width(4.dp))
-            // 36dp circular play button.
+            // 36dp circular play button on a 48dp touch target
+            // （泉 2026-11-21: the bare 36dp button was hard to hit).
             Box(
                 modifier = Modifier
-                    .size(36.dp)
+                    .size(48.dp)
                     .alpha(if (url == null) 0.35f else 1f)
-                    .background(
-                        if (isActive) BirdsColors.moss(dark) else BirdsColors.card(dark),
-                        CircleShape,
-                    )
-                    .then(
-                        if (isActive) Modifier
-                        else Modifier.border(1.5.dp, BirdsColors.moss(dark), CircleShape)
-                    )
                     .clip(CircleShape)
                     .clickable(enabled = url != null) { onPlay(call) },
                 contentAlignment = Alignment.Center,
             ) {
-                val tint = if (isActive) Color.White else BirdsColors.moss(dark)
-                when {
-                    isActive && loadFailed -> Icon(
-                        Icons.Filled.ErrorOutline, contentDescription = null,
-                        tint = tint, modifier = Modifier.size(18.dp),
-                    )
-                    isActive && isPlaying -> Icon(
-                        Icons.Filled.Pause, contentDescription = null,
-                        tint = tint, modifier = Modifier.size(18.dp),
-                    )
-                    else -> Icon(
-                        Icons.Filled.PlayArrow, contentDescription = null,
-                        tint = tint, modifier = Modifier.size(18.dp),
-                    )
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .background(
+                            if (isActive) BirdsColors.moss(dark) else BirdsColors.card(dark),
+                            CircleShape,
+                        )
+                        .then(
+                            if (isActive) Modifier
+                            else Modifier.border(1.5.dp, BirdsColors.moss(dark), CircleShape)
+                        )
+                        .clip(CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val tint = if (isActive) Color.White else BirdsColors.moss(dark)
+                    when {
+                        isActive && isLoading -> CircularProgressIndicator(
+                            color = tint, modifier = Modifier.size(18.dp),
+                            strokeWidth = 2.dp,
+                        )
+                        isActive && loadFailed -> Icon(
+                            Icons.Filled.ErrorOutline, contentDescription = null,
+                            tint = tint, modifier = Modifier.size(18.dp),
+                        )
+                        isActive && isPlaying -> Icon(
+                            Icons.Filled.Pause, contentDescription = null,
+                            tint = tint, modifier = Modifier.size(18.dp),
+                        )
+                        else -> Icon(
+                            Icons.Filled.PlayArrow, contentDescription = null,
+                            tint = tint, modifier = Modifier.size(18.dp),
+                        )
+                    }
                 }
             }
             if (onOpenPlayer != null && url != null) {
-                Spacer(Modifier.width(2.dp))
+                // 15dp glyph on a 44dp touch target.
                 Box(
                     modifier = Modifier
-                        .size(30.dp)
+                        .size(44.dp)
                         .clip(CircleShape)
                         .clickable { onOpenPlayer(call) },
                     contentAlignment = Alignment.Center,

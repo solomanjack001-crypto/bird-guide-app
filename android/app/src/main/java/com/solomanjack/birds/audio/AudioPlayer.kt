@@ -44,6 +44,12 @@ class AudioPlayer(context: Context) {
     private val _loadFailed = MutableStateFlow(false)
     val loadFailed: StateFlow<Boolean> = _loadFailed
 
+    // True while a newly started item is still connecting/buffering,
+    // so rows can show a spinner instead of a misleading play glyph
+    // （泉 2026-11-21: tapped-but-silent reads as a missed tap).
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading
+
     private val _currentTime = MutableStateFlow(0.0)
     val currentTime: StateFlow<Double> = _currentTime
 
@@ -57,6 +63,7 @@ class AudioPlayer(context: Context) {
             }
 
             override fun onPlaybackStateChanged(state: Int) {
+                _isLoading.value = state == Player.STATE_BUFFERING
                 if (state == Player.STATE_READY) {
                     val d = player.duration
                     if (d > 0) _duration.value = d / 1000.0
@@ -69,6 +76,7 @@ class AudioPlayer(context: Context) {
             override fun onPlayerError(error: PlaybackException) {
                 _loadFailed.value = true
                 _isPlaying.value = false
+                _isLoading.value = false
             }
         })
     }
@@ -80,6 +88,7 @@ class AudioPlayer(context: Context) {
             return
         }
         _loadFailed.value = false
+        _isLoading.value = true
         _nowPlaying.value = item
         _currentTime.value = 0.0
         _duration.value = 0.0
@@ -117,6 +126,7 @@ class AudioPlayer(context: Context) {
         player.stop()
         _nowPlaying.value = null
         _isPlaying.value = false
+        _isLoading.value = false
         ticker?.cancel()
     }
 

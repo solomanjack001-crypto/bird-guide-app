@@ -43,6 +43,10 @@ final class AudioPlayer: ObservableObject {
     @Published var loop = false
     /// Set when a load fails so views can show a retry affordance.
     @Published var loadFailed = false
+    /// True while a newly started item is still connecting/buffering,
+    /// so rows can show a spinner instead of a misleading play/pause
+    /// glyph （泉 2026-11-21: tapped-but-silent reads as a missed tap).
+    @Published var isLoading = false
 
     /// Legacy surface kept for the quiz: the URL currently loaded.
     var playingURL: String? { nowPlaying?.url }
@@ -61,7 +65,8 @@ final class AudioPlayer: ObservableObject {
         }
         teardown()
         loadFailed = false
-        guard let url = URL(string: item.url) else { loadFailed = true; return }
+        isLoading = true
+        guard let url = URL(string: item.url) else { loadFailed = true; isLoading = false; return }
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
         try? AVAudioSession.sharedInstance().setActive(true)
 
@@ -89,11 +94,13 @@ final class AudioPlayer: ObservableObject {
             DispatchQueue.main.async {
                 guard let self else { return }
                 if it.status == .readyToPlay {
+                    self.isLoading = false
                     let d = it.duration.seconds
                     if d.isFinite { self.duration = d }
                 } else if it.status == .failed {
                     self.loadFailed = true
                     self.isPlaying = false
+                    self.isLoading = false
                 }
             }
         }
@@ -134,10 +141,14 @@ final class AudioPlayer: ObservableObject {
         if isPlaying {
             p.pause()
             isPlaying = false
+            isLoading = false
         } else {
             if duration > 0, currentTime >= duration - 0.05 { p.seek(to: .zero) }
             p.play()
             isPlaying = true
+            // Resuming an item that never became ready: it is still
+            // loading; the status observer clears this on ready/failed.
+            if duration == 0 && !loadFailed { isLoading = true }
         }
     }
 
@@ -148,6 +159,7 @@ final class AudioPlayer: ObservableObject {
         guard isPlaying else { return }
         player?.pause()
         isPlaying = false
+        isLoading = false
     }
 
     func seek(toFraction fraction: Double) {
@@ -185,5 +197,6 @@ final class AudioPlayer: ObservableObject {
         statusObservation = nil
         player?.pause()
         player = nil
+        isLoading = false
     }
 }
