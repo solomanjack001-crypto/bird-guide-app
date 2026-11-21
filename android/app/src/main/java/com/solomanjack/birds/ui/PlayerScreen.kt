@@ -129,57 +129,39 @@ fun PlayerScreen(app: BirdsApp, onBack: () -> Unit) {
         )
         Spacer(Modifier.height(18.dp))
 
-        // Sonogram panel: the dark well backs the sonogram image
-        // only; the frame animation gets NO background （泉
-        // 2026-11-21) — just green bars on the player surface.
+        // Waveform panel: native bars only （泉 2026-11-21) — no
+        // sonogram image, no background; the frame animation's
+        // initial frame at rest, bouncing while playing, played
+        // fraction in deep moss.
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(120.dp)
-                .background(
-                    if (call.displaySonoUrl != null) BirdsColors.PlayerWell
-                    else Color.Transparent,
-                    RoundedCornerShape(20.dp),
-                )
+                .background(Color.Transparent, RoundedCornerShape(20.dp))
                 .clip(RoundedCornerShape(20.dp)),
         ) {
-            val sono = call.displaySonoUrl
-            if (sono != null) {
-                GlideImage(
-                    model = sono,
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.FillBounds,
-                    seed = sono,
-                    showPlaceholder = false,
+            val barProgress = if (duration > 0) {
+                (currentTime / duration).toFloat().coerceIn(0f, 1f)
+            } else 0f
+            val barSeed = (call.playUrl ?: call.id.toString()).hashCode()
+            if (isPlaying) {
+                AnimatedSonoBars(
+                    seedKey = barSeed, barCount = 56,
+                    tinted = BirdsColors.moss(dark),
+                    base = Color(0xFF74C69D).copy(alpha = 0.35f),
+                    modifier = Modifier.fillMaxSize()
+                        .padding(horizontal = 14.dp, vertical = 18.dp),
+                    progress = barProgress,
                 )
             } else {
-                // Non-mirrored recording: native bars (bounce while
-                // playing, played fraction in ochre) instead of an
-                // image （泉 2026-11-21).
-                val barProgress = if (duration > 0) {
-                    (currentTime / duration).toFloat().coerceIn(0f, 1f)
-                } else 0f
-                val barSeed = (call.playUrl ?: call.id.toString()).hashCode()
-                if (isPlaying) {
-                    AnimatedSonoBars(
-                        seedKey = barSeed, barCount = 56,
-                        tinted = BirdsColors.moss(dark),
-                        base = Color(0xFF74C69D).copy(alpha = 0.35f),
-                        modifier = Modifier.fillMaxSize()
-                            .padding(horizontal = 14.dp, vertical = 18.dp),
-                        progress = barProgress,
-                    )
-                } else {
-                    SonoBars(
-                        seedKey = barSeed, barCount = 56,
-                        tinted = BirdsColors.moss(dark),
-                        base = Color(0xFF74C69D).copy(alpha = 0.35f),
-                        modifier = Modifier.fillMaxSize()
-                            .padding(horizontal = 14.dp, vertical = 18.dp),
-                        progress = barProgress,
-                    )
-                }
+                SonoBars(
+                    seedKey = barSeed, barCount = 56,
+                    tinted = BirdsColors.moss(dark),
+                    base = Color(0xFF74C69D).copy(alpha = 0.35f),
+                    modifier = Modifier.fillMaxSize()
+                        .padding(horizontal = 14.dp, vertical = 18.dp),
+                    progress = barProgress,
+                )
             }
             if (active && duration > 0) {
                 Box(

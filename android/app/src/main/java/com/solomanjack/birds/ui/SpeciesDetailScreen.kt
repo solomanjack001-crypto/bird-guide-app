@@ -134,12 +134,6 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
             det
         }
         detail = d
-        // Proactively warm this species' images (泉 2026-11-20):
-        // sonogram thumbnails for the picks.
-        val glide = Glide.with(context.applicationContext)
-        picks.take(10).forEach { c ->
-            c.displaySonoUrl?.let { glide.load(it).preload(288, 90) }
-        }
         // Proactively fetch the full recording list too, instead of
         // waiting for a tap on "all recordings".
         if (d != null && d.summary.xcCount > picks.size) {

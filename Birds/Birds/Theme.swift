@@ -372,9 +372,10 @@ struct WaveformView: View {
             let bars = Self.bars(seed: seed, count: barCount)
             HStack(alignment: .center, spacing: 2) {
                 ForEach(Array(bars.enumerated()), id: \.offset) { i, h in
-                    let level = animating
-                        ? Self.levels[(frame + i) % Self.levels.count]
-                        : 1.0
+                    // At rest the bars show the animation's initial
+                    // frame (frame 0), so pressing play never makes
+                    // the strip jump （泉 2026-11-21).
+                    let level = Self.levels[(frame + i) % Self.levels.count]
                     RoundedRectangle(cornerRadius: 1.5)
                         .fill(Double(i) / Double(max(barCount, 1)) <= progress ? tinted : base)
                         .frame(width: max(2, (geo.size.width - CGFloat(barCount) * 2) / CGFloat(barCount)),

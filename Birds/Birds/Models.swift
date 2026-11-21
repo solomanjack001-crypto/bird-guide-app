@@ -109,12 +109,11 @@ struct BirdCall: Identifiable {
         return fileURL
     }
 
-    /// Sonogram to display: our hosted copy when mirrored, else a
-    /// self-hosted sonogram URL when the pack carries one. XC-hosted
-    /// sonograms are deliberately NOT fetched: the pull-through just
-    /// 302s to xeno-canto (our server is walled) and stalls the list
-    /// （泉 2026-11-21). Non-mirrored rows return nil here and the UI
-    /// draws the unified native waveform instead (W10 palette).
+    /// Sonogram URL in the data (our hosted copy when mirrored).
+    /// NOTE: since 泉 2026-11-21 the app displays NO sonogram images
+    /// anywhere — every recording strip and the player panel draw
+    /// the native waveform bars instead. This stays as data plumbing
+    /// (and 6,990 of the hosted files are HTML error pages anyway).
     var displaySonoURL: String? {
         if isMirror, !sourceRecordingId.isEmpty {
             return "https://tangoai.club/birds/sono/\(sourceRecordingId).png"

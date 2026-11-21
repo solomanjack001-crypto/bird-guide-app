@@ -211,37 +211,17 @@ struct CallRow: View {
         }
     }
 
-    /// Sonogram strip (96×30, mock `.a-rec img`). While THIS row is
-    /// playing: the green frame animation, no background. Idle: the
-    /// real sonogram when self-hosted and loadable; in every other
-    /// case (no sonogram, still loading, or the file undecodable —
-    /// 6,990 hosted "PNGs" are actually HTML error pages) the resting
-    /// frame of the same bars shows through （泉 2026-11-21: the
-    /// default placeholder IS the animation's initial frame).
-    /// Thin amber progress line under the strip while active.
+    /// Waveform strip (96×30, mock `.a-rec img`): the native bars in
+    /// every state （泉 2026-11-21) — the frame animation's initial
+    /// frame at rest, bouncing while THIS row plays, no background,
+    /// no sonogram image anywhere in the app. Thin amber progress
+    /// line under the strip while active.
     private var thumb: some View {
         ZStack {
-            if isActive && audio.isPlaying {
-                WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
-                             tinted: Color(hex: 0x74C69D), base: Color(hex: 0x74C69D),
-                             animating: true)
-                    .padding(.horizontal, 6)
-            } else if let sono = call.displaySonoURL, let sonoURL = URL(string: sono) {
-                ZStack {
-                    WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
-                                 tinted: Color(hex: 0x74C69D), base: Color(hex: 0x74C69D))
-                        .padding(.horizontal, 6)
-                    KFImage(sonoURL)
-                        .setProcessor(DownsamplingImageProcessor(
-                            size: CGSize(width: 96, height: 30)))
-                        .resizable()
-                        .scaledToFill()
-                }
-            } else {
-                WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
-                             tinted: Color(hex: 0x74C69D), base: Color(hex: 0x74C69D))
-                    .padding(.horizontal, 6)
-            }
+            WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
+                         tinted: Color(hex: 0x74C69D), base: Color(hex: 0x74C69D),
+                         animating: isActive && audio.isPlaying)
+                .padding(.horizontal, 6)
         }
         .frame(width: 96, height: 30)
         .clipped()

@@ -118,11 +118,10 @@ data class BirdCall(
             if (isMirrored) {
                 return if (idOk) "https://tangoai.club/birds/sono/$xcId.png" else sonoUrl
             }
-            // XC-hosted sonograms are deliberately NOT fetched: the
-            // pull-through just 302s to xeno-canto (our server is
-            // walled) and stalls the list （泉 2026-11-21). Null here
-            // makes the UI draw the unified native waveform bars
-            // (SonoBars, W10 palette) instead.
+            // NOTE: since 泉 2026-11-21 the app displays NO
+            // sonogram images anywhere — every recording strip and
+            // the player panel draw the native waveform bars
+            // (SonoBars) instead. This stays as data plumbing.
             val sono = sonoUrl
             return if (sono != null && !sono.contains("xeno-canto.org")) sono else null
         }

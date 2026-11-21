@@ -109,30 +109,16 @@ struct PlayerView: View {
     private func sonoPanel(_ np: NowPlaying) -> some View {
         GeometryReader { geo in
             ZStack {
-                // The dark well backs the sonogram image only; the
-                // frame animation gets NO background （泉 2026-11-21)
-                // — just green bouncing bars on the player surface.
-                if np.sonoURL != nil {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(Color.playerWell)
-                }
+                // Native bars only （泉 2026-11-21): no sonogram
+                // image, no background well — the frame animation's
+                // initial frame at rest, bouncing while playing,
+                // played fraction in deep moss.
                 WaveformView(seed: np.url, progress: progress, barCount: 56,
-                             tinted: np.sonoURL == nil ? Color.moss : Color.ochre,
-                             base: np.sonoURL == nil
-                                 ? Color(hex: 0x74C69D).opacity(0.35)
-                                 : Color.white.opacity(0.28),
+                             tinted: Color.moss,
+                             base: Color(hex: 0x74C69D).opacity(0.35),
                              animating: audio.isPlaying)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 18)
-                if let sono = np.sonoURL, let url = URL(string: sono) {
-                    KFImage(url)
-                        .setProcessor(DownsamplingImageProcessor(
-                            size: CGSize(width: 800, height: 300)))
-                        .resizable()
-                        .scaledToFill()
-                        .colorInvert()
-                        .opacity(0.88)
-                }
                 // Played fraction wash + amber scan line (mock `.p-prog`).
                 HStack(spacing: 0) {
                     Rectangle()

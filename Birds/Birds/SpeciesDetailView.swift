@@ -62,9 +62,9 @@ struct SpeciesDetailView: View {
         }
     }
 
-    /// Load this species' data and proactively warm everything the
-    /// page (and the recordings page behind it) needs: the full
-    /// recording list and the picks' sonogram thumbnails.
+    /// Load this species' data and proactively warm what the page
+    /// (and the recordings page behind it) needs: the full
+    /// recording list.
     private func activate(_ id: String) {
         if detail?.summary.id != id {
             detail = db.detail(for: id)
@@ -72,13 +72,6 @@ struct SpeciesDetailView: View {
             galleryTouched = false
         }
         BirdsAPI.prefetchCalls(speciesId: id)
-        if let calls = detail?.calls {
-            let sonos = calls.prefix(10).compactMap { $0.displaySonoURL }
-                .compactMap { URL(string: $0) }
-            if !sonos.isEmpty {
-                ImagePrefetcher(urls: sonos).start()
-            }
-        }
     }
 
     // MARK: - Floating top bar (mock `.a-nav`)
