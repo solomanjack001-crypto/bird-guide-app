@@ -563,6 +563,11 @@ fun iucnLabelText(code: String?): String {
  * row: active row is tinted, its button fills moss, and an amber
  * progress line runs under the sonogram. No bottom player bar.
  */
+/** Discrete bar-height levels of the frame loop （泉 2026-11-21:
+ *  bouncing-music-note style FRAME animation — heights snap between
+ *  levels at 10 fps instead of morphing smoothly). */
+private val SONO_LEVELS = floatArrayOf(1f, 0.55f, 0.8f, 0.35f, 0.65f, 0.45f)
+
 /** One seeded bar of the native waveform, drawn identically by the
  *  static and animated variants below. */
 private fun DrawScope.drawSonoBars(
@@ -571,7 +576,7 @@ private fun DrawScope.drawSonoBars(
     tinted: Color,
     base: Color,
     progress: Float,
-    phase: Float,
+    frame: Int,
     animating: Boolean,
 ) {
     val slot = size.width / barCount
@@ -580,7 +585,7 @@ private fun DrawScope.drawSonoBars(
         h = h * 31 + i
         val frac = 0.25f + (kotlin.math.abs(h) % 70) / 100f
         val bounce = if (animating) {
-            0.35f + 0.65f * (0.5f + 0.5f * kotlin.math.sin(phase + i * 0.55f))
+            SONO_LEVELS[(frame + i) % SONO_LEVELS.size]
         } else 1f
         val bh = size.height * frac * bounce
         drawRoundRect(
@@ -605,11 +610,13 @@ fun SonoBars(
     progress: Float = 0f,
 ) {
     Canvas(modifier = modifier) {
-        drawSonoBars(seedKey, barCount, tinted, base, progress, 0f, false)
+        drawSonoBars(seedKey, barCount, tinted, base, progress, 0, false)
     }
 }
 
-/** Bouncing variant, shown while its recording is playing. */
+/** Frame-animated variant, shown while its recording is playing:
+ *  a frame counter advances every 100ms and bar heights snap
+ *  between SONO_LEVELS — no interpolation. */
 @Composable
 fun AnimatedSonoBars(
     seedKey: Int,
@@ -619,18 +626,15 @@ fun AnimatedSonoBars(
     modifier: Modifier = Modifier,
     progress: Float = 0f,
 ) {
-    val transition = rememberInfiniteTransition(label = "sonoBars")
-    val phase by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = (2 * Math.PI).toFloat(),
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1100, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "sonoBarsPhase",
-    )
+    var frame by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(100)
+            frame = (frame + 1) % SONO_LEVELS.size
+        }
+    }
     Canvas(modifier = modifier) {
-        drawSonoBars(seedKey, barCount, tinted, base, progress, phase, true)
+        drawSonoBars(seedKey, barCount, tinted, base, progress, frame, true)
     }
 }
 

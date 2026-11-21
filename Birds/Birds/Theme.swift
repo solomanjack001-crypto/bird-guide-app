@@ -341,9 +341,11 @@ struct EQBars: View {
 
 /// Deterministic pseudo-waveform (seeded by a string) — a decorative stand-in
 /// until real spectrograms ship; progress tints the played fraction amber.
-/// With `animating` the bars bounce on a shared phase clock — the playing
-/// state's live signal （泉 2026-11-21: native-drawn bars instead of an
-/// animated image; neither platform renders animated SVG natively).
+/// With `animating` the bars run a FRAME animation like the bouncing
+/// music-note equalizers （泉 2026-11-21): heights snap between the
+/// discrete `levels` at 10 fps instead of morphing smoothly. Native
+/// drawing, not an animated image — neither platform renders
+/// animated SVG natively.
 struct WaveformView: View {
     let seed: String
     var progress: Double = 0
@@ -352,28 +354,31 @@ struct WaveformView: View {
     var base: Color = Color.white.opacity(0.28)
     var animating: Bool = false
 
+    /// Discrete bar-height levels of the frame loop.
+    static let levels: [Double] = [1.0, 0.55, 0.8, 0.35, 0.65, 0.45]
+
     var body: some View {
         if animating {
-            TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { ctx in
-                barsView(at: ctx.date.timeIntervalSinceReferenceDate)
+            TimelineView(.periodic(from: .now, by: 0.1)) { ctx in
+                barsView(frame: Int(ctx.date.timeIntervalSinceReferenceDate / 0.1))
             }
         } else {
-            barsView(at: 0)
+            barsView(frame: 0)
         }
     }
 
-    private func barsView(at t: TimeInterval) -> some View {
+    private func barsView(frame: Int) -> some View {
         GeometryReader { geo in
             let bars = Self.bars(seed: seed, count: barCount)
             HStack(alignment: .center, spacing: 2) {
                 ForEach(Array(bars.enumerated()), id: \.offset) { i, h in
-                    let bounce = animating
-                        ? 0.35 + 0.65 * (0.5 + 0.5 * sin(t * 5.0 + Double(i) * 0.55))
+                    let level = animating
+                        ? Self.levels[(frame + i) % Self.levels.count]
                         : 1.0
                     RoundedRectangle(cornerRadius: 1.5)
                         .fill(Double(i) / Double(max(barCount, 1)) <= progress ? tinted : base)
                         .frame(width: max(2, (geo.size.width - CGFloat(barCount) * 2) / CGFloat(barCount)),
-                               height: max(3, h * bounce * geo.size.height))
+                               height: max(3, h * level * geo.size.height))
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
