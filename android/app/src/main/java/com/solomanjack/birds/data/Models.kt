@@ -119,8 +119,8 @@ data class BirdCall(
             // XC-hosted sonograms are deliberately NOT fetched: the
             // pull-through just 302s to xeno-canto (our server is
             // walled) and stalls the list （泉 2026-11-21). Null here
-            // makes the UI show the bundled unified waveform
-            // (R.drawable.sono_placeholder, W10).
+            // makes the UI draw the unified native waveform bars
+            // (SonoBars, W10 palette) instead.
             val sono = sonoUrl
             return if (sono != null && !sono.contains("xeno-canto.org")) sono else null
         }

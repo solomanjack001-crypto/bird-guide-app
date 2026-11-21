@@ -112,7 +112,7 @@ struct BirdCall: Identifiable {
     /// sonograms are deliberately NOT fetched: the pull-through just
     /// 302s to xeno-canto (our server is walled) and stalls the list
     /// （泉 2026-11-21). Non-mirrored rows return nil here and the UI
-    /// shows the bundled unified waveform (SonoPlaceholder, W10).
+    /// draws the unified native waveform instead (W10 palette).
     var displaySonoURL: String? {
         if isMirror, !sourceRecordingId.isEmpty {
             return "https://tangoai.club/birds/sono/\(sourceRecordingId).png"

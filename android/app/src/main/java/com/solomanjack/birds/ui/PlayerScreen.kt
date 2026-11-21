@@ -1,6 +1,5 @@
 package com.solomanjack.birds.ui
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -41,7 +40,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -150,14 +148,32 @@ fun PlayerScreen(app: BirdsApp, onBack: () -> Unit) {
                     showPlaceholder = false,
                 )
             } else {
-                // Non-mirrored recording: unified bundled waveform
-                // (W10, 泉 2026-11-21) instead of an XC fetch.
-                Image(
-                    painter = painterResource(R.drawable.sono_placeholder),
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.FillBounds,
-                )
+                // Non-mirrored recording: native bars (bounce while
+                // playing, played fraction in ochre) instead of an
+                // image （泉 2026-11-21).
+                val barProgress = if (duration > 0) {
+                    (currentTime / duration).toFloat().coerceIn(0f, 1f)
+                } else 0f
+                val barSeed = (call.playUrl ?: call.id.toString()).hashCode()
+                if (isPlaying) {
+                    AnimatedSonoBars(
+                        seedKey = barSeed, barCount = 56,
+                        tinted = BirdsColors.ochre(dark),
+                        base = Color.White.copy(alpha = 0.28f),
+                        modifier = Modifier.fillMaxSize()
+                            .padding(horizontal = 14.dp, vertical = 18.dp),
+                        progress = barProgress,
+                    )
+                } else {
+                    SonoBars(
+                        seedKey = barSeed, barCount = 56,
+                        tinted = BirdsColors.ochre(dark),
+                        base = Color.White.copy(alpha = 0.28f),
+                        modifier = Modifier.fillMaxSize()
+                            .padding(horizontal = 14.dp, vertical = 18.dp),
+                        progress = barProgress,
+                    )
+                }
             }
             if (active && duration > 0) {
                 Box(

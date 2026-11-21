@@ -57,6 +57,7 @@ import com.solomanjack.birds.theme.BirdsColors
 import android.graphics.drawable.Drawable
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -72,7 +73,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
@@ -559,6 +563,77 @@ fun iucnLabelText(code: String?): String {
  * row: active row is tinted, its button fills moss, and an amber
  * progress line runs under the sonogram. No bottom player bar.
  */
+/** One seeded bar of the native waveform, drawn identically by the
+ *  static and animated variants below. */
+private fun DrawScope.drawSonoBars(
+    seedKey: Int,
+    barCount: Int,
+    tinted: Color,
+    base: Color,
+    progress: Float,
+    phase: Float,
+    animating: Boolean,
+) {
+    val slot = size.width / barCount
+    var h = seedKey
+    for (i in 0 until barCount) {
+        h = h * 31 + i
+        val frac = 0.25f + (kotlin.math.abs(h) % 70) / 100f
+        val bounce = if (animating) {
+            0.35f + 0.65f * (0.5f + 0.5f * kotlin.math.sin(phase + i * 0.55f))
+        } else 1f
+        val bh = size.height * frac * bounce
+        drawRoundRect(
+            color = if (i.toFloat() / barCount <= progress) tinted else base,
+            topLeft = Offset(i * slot + slot * 0.25f, (size.height - bh) / 2),
+            size = Size(slot * 0.5f, bh),
+            cornerRadius = CornerRadius(slot * 0.25f, slot * 0.25f),
+        )
+    }
+}
+
+/** Native-drawn waveform bars — the unified sonogram stand-in (W10
+ *  lineage, 泉 2026-11-21: code-drawn instead of an image file, so
+ *  the playing state can bounce). Static variant. */
+@Composable
+fun SonoBars(
+    seedKey: Int,
+    barCount: Int,
+    tinted: Color,
+    base: Color,
+    modifier: Modifier = Modifier,
+    progress: Float = 0f,
+) {
+    Canvas(modifier = modifier) {
+        drawSonoBars(seedKey, barCount, tinted, base, progress, 0f, false)
+    }
+}
+
+/** Bouncing variant, shown while its recording is playing. */
+@Composable
+fun AnimatedSonoBars(
+    seedKey: Int,
+    barCount: Int,
+    tinted: Color,
+    base: Color,
+    modifier: Modifier = Modifier,
+    progress: Float = 0f,
+) {
+    val transition = rememberInfiniteTransition(label = "sonoBars")
+    val phase by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = (2 * Math.PI).toFloat(),
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1100, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "sonoBarsPhase",
+    )
+    Canvas(modifier = modifier) {
+        drawSonoBars(seedKey, barCount, tinted, base, progress, phase, true)
+    }
+}
+
 @Composable
 fun CallRow(
     call: BirdCall,
@@ -603,51 +678,47 @@ fun CallRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Sonogram strip 96x30 with the amber progress line.
+            // While THIS row plays: bouncing native bars on the dark
+            // well. Idle: the real sonogram when self-hosted (over a
+            // faint bar underlay), else static bars in the W10 palette
+            // (mist + soft teal) — all code-drawn （泉 2026-11-21).
+            val sonoModel = call.displaySonoUrl
+            val stripPlaying = isActive && isPlaying
             Box(
                 modifier = Modifier
                     .width(96.dp)
                     .height(30.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(BirdsColors.PlayerWell),
+                    .background(
+                        if (!stripPlaying && sonoModel == null) Color(0xFFF2F7F5)
+                        else BirdsColors.PlayerWell
+                    ),
             ) {
-                // Waveform base layer (as on iOS): if the sonogram
-                // image itself cannot load, the strip still reads as
-                // an audio thumbnail instead of a black box.
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val bars = 28
-                    val slot = size.width / bars
-                    var h = call.id.hashCode()
-                    for (i in 0 until bars) {
-                        h = h * 31 + i
-                        val frac = 0.25f + (kotlin.math.abs(h) % 70) / 100f
-                        val bh = size.height * frac
-                        drawRect(
-                            color = Color.White.copy(alpha = 0.20f),
-                            topLeft = androidx.compose.ui.geometry.Offset(
-                                i * slot + slot * 0.25f, (size.height - bh) / 2,
-                            ),
-                            size = androidx.compose.ui.geometry.Size(slot * 0.5f, bh),
+                when {
+                    stripPlaying -> AnimatedSonoBars(
+                        seedKey = call.id.hashCode(), barCount = 20,
+                        tinted = Color(0xFF74C69D), base = Color(0xFF74C69D),
+                        modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
+                    )
+                    sonoModel != null -> {
+                        SonoBars(
+                            seedKey = call.id.hashCode(), barCount = 28,
+                            tinted = Color.White.copy(alpha = 0.20f),
+                            base = Color.White.copy(alpha = 0.20f),
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                        GlideImage(
+                            model = sonoModel,
+                            contentDescription = null,
+                            modifier = Modifier.fillMaxWidth().height(30.dp),
+                            contentScale = ContentScale.Crop,
+                            showPlaceholder = false,
                         )
                     }
-                }
-                val sonoModel = call.displaySonoUrl
-                if (sonoModel != null) {
-                    GlideImage(
-                        model = sonoModel,
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().height(30.dp),
-                        contentScale = ContentScale.Crop,
-                        showPlaceholder = false,
-                    )
-                } else {
-                    // No self-hosted sonogram (not mirrored): unified
-                    // bundled waveform (W10, 泉 2026-11-21) — local,
-                    // identical for every such row, zero network.
-                    Image(
-                        painter = painterResource(R.drawable.sono_placeholder),
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().height(30.dp),
-                        contentScale = ContentScale.Crop,
+                    else -> SonoBars(
+                        seedKey = call.id.hashCode(), barCount = 20,
+                        tinted = Color(0xFF349E90), base = Color(0xFF349E90),
+                        modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
                     )
                 }
                 if (isActive && duration > 0) {

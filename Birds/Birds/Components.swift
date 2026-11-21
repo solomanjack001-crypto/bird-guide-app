@@ -211,14 +211,24 @@ struct CallRow: View {
         }
     }
 
-    /// Sonogram strip (96×30, mock `.a-rec img`): the real XC sonogram
-    /// when present, else a pseudo-waveform on the dark well. Thin
-    /// amber progress line while playing.
+    /// Sonogram strip (96×30, mock `.a-rec img`). While THIS row is
+    /// playing: bouncing native-drawn bars on the dark well （泉
+    /// 2026-11-21). Idle: the real sonogram when self-hosted, else
+    /// static bars in the W10 palette (mist + soft teal) — code-drawn,
+    /// no image file, no network. Thin amber progress line under the
+    /// strip while active.
     private var thumb: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                .fill(Color.playerWell)
-            if let sono = call.displaySonoURL, let sonoURL = URL(string: sono) {
+            if isActive && audio.isPlaying {
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .fill(Color.playerWell)
+                WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
+                             tinted: Color(hex: 0x74C69D), base: Color(hex: 0x74C69D),
+                             animating: true)
+                    .padding(.horizontal, 6)
+            } else if let sono = call.displaySonoURL, let sonoURL = URL(string: sono) {
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .fill(Color.playerWell)
                 ZStack {
                     WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
                                  tinted: Color(hex: 0x74C69D), base: Color(hex: 0x3E4A3E))
@@ -230,12 +240,11 @@ struct CallRow: View {
                         .scaledToFill()
                 }
             } else {
-                // No self-hosted sonogram (not mirrored): the unified
-                // bundled waveform （泉 picked W10, 2026-11-21) — local,
-                // identical for every such row, zero network.
-                Image("SonoPlaceholder")
-                    .resizable()
-                    .scaledToFill()
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .fill(Color(hex: 0xF2F7F5))
+                WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
+                             tinted: Color(hex: 0x349E90), base: Color(hex: 0x349E90))
+                    .padding(.horizontal, 6)
             }
         }
         .frame(width: 96, height: 30)

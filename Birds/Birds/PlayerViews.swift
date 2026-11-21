@@ -111,7 +111,12 @@ struct PlayerView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(Color.playerWell)
-                WaveformView(seed: np.url, progress: progress, barCount: 56)
+                // Bars bounce while playing （泉 2026-11-21); for a
+                // non-mirrored recording (no sonogram) they ARE the
+                // panel visual, for a mirrored one they sit under the
+                // sonogram as before.
+                WaveformView(seed: np.url, progress: progress, barCount: 56,
+                             animating: audio.isPlaying)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 18)
                 if let sono = np.sonoURL, let url = URL(string: sono) {
@@ -122,13 +127,6 @@ struct PlayerView: View {
                         .scaledToFill()
                         .colorInvert()
                         .opacity(0.88)
-                } else {
-                    // Non-mirrored recording: unified bundled waveform
-                    // (SonoPlaceholder, W10) instead of an XC fetch.
-                    Image("SonoPlaceholder")
-                        .resizable()
-                        .scaledToFill()
-                        .opacity(0.95)
                 }
                 // Played fraction wash + amber scan line (mock `.p-prog`).
                 HStack(spacing: 0) {
