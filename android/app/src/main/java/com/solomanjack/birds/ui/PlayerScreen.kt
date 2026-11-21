@@ -1,5 +1,6 @@
 package com.solomanjack.birds.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -40,6 +41,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -146,6 +148,15 @@ fun PlayerScreen(app: BirdsApp, onBack: () -> Unit) {
                     contentScale = ContentScale.FillBounds,
                     seed = sono,
                     showPlaceholder = false,
+                )
+            } else {
+                // Non-mirrored recording: unified bundled waveform
+                // (W10, 泉 2026-11-21) instead of an XC fetch.
+                Image(
+                    painter = painterResource(R.drawable.sono_placeholder),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.FillBounds,
                 )
             }
             if (active && duration > 0) {

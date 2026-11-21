@@ -107,19 +107,20 @@ struct BirdCall: Identifiable {
         return fileURL
     }
 
-    /// Sonogram to display: our hosted copy when mirrored, else the
-    /// pull-through endpoint for xeno-canto images, else the raw URL.
+    /// Sonogram to display: our hosted copy when mirrored, else a
+    /// self-hosted sonogram URL when the pack carries one. XC-hosted
+    /// sonograms are deliberately NOT fetched: the pull-through just
+    /// 302s to xeno-canto (our server is walled) and stalls the list
+    /// （泉 2026-11-21). Non-mirrored rows return nil here and the UI
+    /// shows the bundled unified waveform (SonoPlaceholder, W10).
     var displaySonoURL: String? {
         if isMirror, !sourceRecordingId.isEmpty {
             return "https://tangoai.club/birds/sono/\(sourceRecordingId).png"
         }
-        if let sonoURL, sonoURL.contains("xeno-canto.org"),
-           !sourceRecordingId.isEmpty,
-           let encoded = sonoURL.addingPercentEncoding(
-               withAllowedCharacters: .urlQueryAllowed) {
-            return "https://tangoai.club/v1/sono/\(sourceRecordingId).png?u=\(encoded)"
+        if let sonoURL, !sonoURL.contains("xeno-canto.org") {
+            return sonoURL
         }
-        return sonoURL
+        return nil
     }
 
     /// Short reference shown in recording rows: 「XC7499」.

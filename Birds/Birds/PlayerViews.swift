@@ -122,6 +122,13 @@ struct PlayerView: View {
                         .scaledToFill()
                         .colorInvert()
                         .opacity(0.88)
+                } else {
+                    // Non-mirrored recording: unified bundled waveform
+                    // (SonoPlaceholder, W10) instead of an XC fetch.
+                    Image("SonoPlaceholder")
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(0.95)
                 }
                 // Played fraction wash + amber scan line (mock `.p-prog`).
                 HStack(spacing: 0) {

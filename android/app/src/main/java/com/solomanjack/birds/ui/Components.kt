@@ -628,13 +628,24 @@ fun CallRow(
                         )
                     }
                 }
-                call.displaySonoUrl?.let {
+                val sonoModel = call.displaySonoUrl
+                if (sonoModel != null) {
                     GlideImage(
-                        model = it,
+                        model = sonoModel,
                         contentDescription = null,
                         modifier = Modifier.fillMaxWidth().height(30.dp),
                         contentScale = ContentScale.Crop,
                         showPlaceholder = false,
+                    )
+                } else {
+                    // No self-hosted sonogram (not mirrored): unified
+                    // bundled waveform (W10, 泉 2026-11-21) — local,
+                    // identical for every such row, zero network.
+                    Image(
+                        painter = painterResource(R.drawable.sono_placeholder),
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxWidth().height(30.dp),
+                        contentScale = ContentScale.Crop,
                     )
                 }
                 if (isActive && duration > 0) {

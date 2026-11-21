@@ -116,11 +116,13 @@ data class BirdCall(
             if (isMirrored) {
                 return if (idOk) "https://tangoai.club/birds/sono/$xcId.png" else sonoUrl
             }
+            // XC-hosted sonograms are deliberately NOT fetched: the
+            // pull-through just 302s to xeno-canto (our server is
+            // walled) and stalls the list （泉 2026-11-21). Null here
+            // makes the UI show the bundled unified waveform
+            // (R.drawable.sono_placeholder, W10).
             val sono = sonoUrl
-            return if (idOk && sono != null && sono.contains("xeno-canto.org")) {
-                "https://tangoai.club/v1/sono/$xcId.png?u=" +
-                    java.net.URLEncoder.encode(sono, "UTF-8")
-            } else sono
+            return if (sono != null && !sono.contains("xeno-canto.org")) sono else null
         }
 }
 

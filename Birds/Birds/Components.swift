@@ -200,9 +200,12 @@ struct CallRow: View {
                         .scaledToFill()
                 }
             } else {
-                WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
-                             tinted: Color(hex: 0x74C69D), base: Color(hex: 0x3E4A3E))
-                    .padding(.horizontal, 6)
+                // No self-hosted sonogram (not mirrored): the unified
+                // bundled waveform （泉 picked W10, 2026-11-21) — local,
+                // identical for every such row, zero network.
+                Image("SonoPlaceholder")
+                    .resizable()
+                    .scaledToFill()
             }
         }
         .frame(width: 96, height: 30)
