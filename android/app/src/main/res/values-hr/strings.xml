@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Planine</string>
     <string name="habitat_wetland">Močvare</string>
     <string name="notes_title">Bilješke za prepoznavanje</string>
+    <string name="eco_title">Ekološki profil</string>
+    <string name="eco_diet">Prehrana</string>
+    <string name="eco_lifestyle">Način života</string>
+    <string name="eco_range">Areal</string>
+    <string name="eco_spread">Obrazac rasprostranjenosti</string>
     <string name="license_title">Licence</string>
     <string name="license_calls">Snimke © njihovih snimatelja, podijeljene putem xeno-canto (CC licenca)</string>
     <string name="weight">Masa</string>

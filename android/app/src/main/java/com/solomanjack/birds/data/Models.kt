@@ -76,9 +76,256 @@ data class SpeciesDetail(
     val iucn: String?,
     val chinaProtection: String?,
     val hasNotesZh: Boolean,
+    val trophicLevel: String?,
+    val trophicNiche: String?,
+    val primaryLifestyle: String?,
+    val rangeBreedingRegion: String?,
 ) {
     val rangeDisplay: String?
         get() = if (AppLanguage.isChinese) (rangeZh ?: rangeText) else (rangeText ?: rangeZh)
+
+    // MARK: Eco profile （生态名片， mirrors iOS SpeciesDetail eco helpers)
+
+    /** Realm codes from the pack's range_breeding_region ("PAL, OR"). */
+    val realmCodes: List<String>
+        get() = rangeBreedingRegion?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }
+            ?: emptyList()
+
+    val realmText: String?
+        get() = realmCodes.takeIf { it.isNotEmpty() }
+            ?.joinToString(if (AppLanguage.isChinese) "、" else ", ") { ecoRealmLabel(it) }
+
+    val dietText: String?
+        get() {
+            val niche = ecoDietLabel(trophicNiche)
+            if (trophicNiche == "Omnivore") return niche
+            return listOfNotNull(ecoLevelLabel(trophicLevel), niche)
+                .takeIf { it.isNotEmpty() }?.joinToString(" · ")
+        }
+
+    val lifestyleText: String?
+        get() = ecoLifestyleLabel(primaryLifestyle)
+
+    /** Spread note （分布特点）: widespread / restricted to one named
+     *  place, derived conservatively from the range text (as iOS). */
+    val spreadNote: String?
+        get() {
+            val zh = AppLanguage.isChinese
+            if (zh && !rangeZh.isNullOrBlank()) {
+                val rz = rangeZh
+                val colon = rz.indexOf('：')
+                if (colon >= 0) {
+                    val spec = rz.substring(colon + 1).trim()
+                    if (spec.contains("广泛分布") || realmCodes.size >= 4) return "广布种"
+                    val directionalOnly = Regex("^[东南西北中]+[部区]?$").matches(spec)
+                    val hasSeparator = spec.any { it in "、至和，,；;（）()" }
+                    if (spec.length <= 12 && spec.isNotEmpty() && !spec.contains("分布")
+                        && !hasSeparator && !directionalOnly
+                    ) return "仅分布于$spec"
+                    return null
+                }
+            }
+            if (!rangeText.isNullOrBlank()) {
+                val m = Regex("endemic to ([^;,.(]+)", RegexOption.IGNORE_CASE)
+                    .find(rangeText)
+                val place = m?.groupValues?.get(1)?.trim()
+                if (!place.isNullOrEmpty()) {
+                    return if (zh) "仅分布于$place" else "Only found in $place"
+                }
+            }
+            if (realmCodes.size >= 4) return if (zh) "广布种" else "Widespread"
+            return null
+        }
+
+    /** One-sentence templated intro (zh / en only, as iOS). */
+    val ecoIntro: String?
+        get() {
+            if (AppLanguage.isChinese) {
+                val clauses = mutableListOf<String>()
+                ecoHabitatLabelZh(habitat)?.let { clauses += "主要栖息于$it" }
+                when (trophicNiche) {
+                    "Omnivore" -> clauses += "食性广泛"
+                    else -> ecoFoodZh(trophicNiche)?.let { clauses += "以${it}为食" }
+                }
+                when (primaryLifestyle) {
+                    "Insessorial" -> clauses += "多在枝头活动"
+                    "Terrestrial" -> clauses += "多在地面活动"
+                    "Aerial" -> clauses += "多在空中活动"
+                    "Aquatic" -> clauses += "多在水域活动"
+                }
+                when (migration) {
+                    "sedentary" -> clauses += "为留鸟"
+                    "migratory" -> clauses += "为迁徙性候鸟"
+                    "partially migratory" -> clauses += "部分种群会迁徙"
+                }
+                return if (clauses.size >= 2) clauses.joinToString("，") + "。" else null
+            }
+            if (java.util.Locale.getDefault().language == "en") {
+                val clauses = mutableListOf<String>()
+                ecoHabitatPhraseEn(habitat)?.let { clauses += "Mainly inhabits $it" }
+                when (trophicNiche) {
+                    "Omnivore" -> clauses += "feeds on a wide variety of food"
+                    else -> ecoFoodEn(trophicNiche)?.let { clauses += "feeds on $it" }
+                }
+                when (primaryLifestyle) {
+                    "Insessorial" -> clauses += "mostly active among branches"
+                    "Terrestrial" -> clauses += "mostly active on the ground"
+                    "Aerial" -> clauses += "mostly active in the air"
+                    "Aquatic" -> clauses += "mostly active on water"
+                }
+                when (migration) {
+                    "sedentary" -> clauses += "a resident species"
+                    "migratory" -> clauses += "a migratory species"
+                    "partially migratory" -> clauses += "partially migratory"
+                }
+                return if (clauses.size >= 2) clauses.joinToString("; ") + "." else null
+            }
+            return null
+        }
+}
+
+// Eco vocab labels (zh / en), mirroring the iOS string-catalog values.
+private fun ecoDietLabel(raw: String?): String? {
+    if (raw.isNullOrBlank()) return null
+    if (!AppLanguage.isChinese) return when (raw) {
+        "Invertivore" -> "Mainly invertebrates"
+        "Omnivore" -> "Omnivore"
+        "Frugivore" -> "Mainly fruit"
+        "Aquatic predator" -> "Aquatic prey"
+        "Granivore" -> "Mainly seeds"
+        "Nectarivore" -> "Mainly nectar"
+        "Vertivore" -> "Vertebrate prey"
+        "Herbivore terrestrial" -> "Terrestrial plants"
+        "Herbivore aquatic" -> "Aquatic plants"
+        "Scavenger" -> "Carrion"
+        else -> raw
+    }
+    return when (raw) {
+        "Invertivore" -> "主食无脊椎动物"
+        "Omnivore" -> "杂食"
+        "Frugivore" -> "主食果实"
+        "Aquatic predator" -> "捕食水生动物"
+        "Granivore" -> "主食种子"
+        "Nectarivore" -> "主食花蜜"
+        "Vertivore" -> "捕食脊椎动物"
+        "Herbivore terrestrial" -> "陆生植食"
+        "Herbivore aquatic" -> "水生植食"
+        "Scavenger" -> "食腐"
+        else -> raw
+    }
+}
+
+private fun ecoLevelLabel(raw: String?): String? {
+    if (raw.isNullOrBlank()) return null
+    if (!AppLanguage.isChinese) return raw
+    return when (raw) {
+        "Carnivore" -> "食肉"
+        "Herbivore" -> "植食"
+        "Omnivore" -> "杂食"
+        "Scavenger" -> "食腐"
+        else -> raw
+    }
+}
+
+private fun ecoLifestyleLabel(raw: String?): String? {
+    if (raw.isNullOrBlank()) return null
+    if (!AppLanguage.isChinese) return when (raw) {
+        "Insessorial" -> "Perching"
+        "Terrestrial" -> "Ground-dwelling"
+        "Generalist" -> "Generalist"
+        "Aerial" -> "Aerial"
+        "Aquatic" -> "Aquatic"
+        else -> raw
+    }
+    return when (raw) {
+        "Insessorial" -> "栖枝"
+        "Terrestrial" -> "地栖"
+        "Generalist" -> "多样"
+        "Aerial" -> "空栖"
+        "Aquatic" -> "水栖"
+        else -> raw
+    }
+}
+
+private fun ecoRealmLabel(code: String): String {
+    if (!AppLanguage.isChinese) return when (code) {
+        "PAL" -> "Palearctic"
+        "OR" -> "Oriental"
+        "AF" -> "Africa"
+        "NA" -> "North America"
+        "MA" -> "Middle America"
+        "SA" -> "South America"
+        "AU" -> "Australasia"
+        "PO" -> "Pacific islands"
+        else -> code
+    }
+    return when (code) {
+        "PAL" -> "古北界"
+        "OR" -> "东洋界"
+        "AF" -> "非洲"
+        "NA" -> "北美洲"
+        "MA" -> "中美洲"
+        "SA" -> "南美洲"
+        "AU" -> "澳大拉西亚"
+        "PO" -> "太平洋岛屿"
+        else -> code
+    }
+}
+
+private fun ecoHabitatLabelZh(raw: String?): String? = when (raw) {
+    "Forest" -> "森林"
+    "Woodland" -> "疏林"
+    "Shrubland" -> "灌丛"
+    "Grassland" -> "草原"
+    "Wetland" -> "湿地"
+    "Riverine" -> "河流溪畔"
+    "Coastal" -> "海岸"
+    "Marine" -> "海洋"
+    "Rock" -> "岩壁山地"
+    "Desert" -> "荒漠"
+    "Human Modified" -> "城乡农田"
+    else -> null
+}
+
+private fun ecoFoodZh(raw: String?): String? = when (raw) {
+    "Invertivore" -> "昆虫等无脊椎动物"
+    "Frugivore" -> "果实"
+    "Granivore" -> "种子和谷物"
+    "Nectarivore" -> "花蜜"
+    "Aquatic predator" -> "鱼虾等水生动物"
+    "Vertivore" -> "小型脊椎动物"
+    "Herbivore terrestrial" -> "植物茎叶"
+    "Herbivore aquatic" -> "水生植物"
+    "Scavenger" -> "动物残体"
+    else -> null
+}
+
+private fun ecoHabitatPhraseEn(raw: String?): String? = when (raw) {
+    "Forest" -> "forests"
+    "Woodland" -> "woodlands"
+    "Shrubland" -> "shrubland"
+    "Grassland" -> "grasslands"
+    "Wetland" -> "wetlands"
+    "Riverine" -> "riverbanks"
+    "Coastal" -> "coasts"
+    "Marine" -> "open seas"
+    "Rock" -> "rocky terrain"
+    "Desert" -> "deserts"
+    "Human Modified" -> "farmland and settlements"
+    else -> null
+}
+
+private fun ecoFoodEn(raw: String?): String? = when (raw) {
+    "Invertivore" -> "insects and other invertebrates"
+    "Frugivore" -> "fruit"
+    "Granivore" -> "seeds and grain"
+    "Nectarivore" -> "nectar"
+    "Aquatic predator" -> "fish and other aquatic animals"
+    "Vertivore" -> "small vertebrates"
+    "Herbivore terrestrial" -> "leaves and stems"
+    "Herbivore aquatic" -> "aquatic plants"
+    "Scavenger" -> "carrion"
+    else -> null
 }
 
 data class BirdCall(

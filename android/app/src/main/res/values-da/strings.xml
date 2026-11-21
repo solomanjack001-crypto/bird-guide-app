@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Bjerge</string>
     <string name="habitat_wetland">Vådområder</string>
     <string name="notes_title">Bestemmelsesnoter</string>
+    <string name="eco_title">Økoprofil</string>
+    <string name="eco_diet">Føde</string>
+    <string name="eco_lifestyle">Levevis</string>
+    <string name="eco_range">Udbredelsesområde</string>
+    <string name="eco_spread">Udbredelsesmønster</string>
     <string name="license_title">Licenser</string>
     <string name="license_calls">Optagelser © de respektive optagere, delt via xeno-canto (CC-licens)</string>
     <string name="weight">Vægt</string>

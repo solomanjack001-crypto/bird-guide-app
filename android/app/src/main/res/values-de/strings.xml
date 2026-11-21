@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Gebirge</string>
     <string name="habitat_wetland">Feuchtgebiete</string>
     <string name="notes_title">Bestimmungsnotizen</string>
+    <string name="eco_title">Ökoprofil</string>
+    <string name="eco_diet">Ernährung</string>
+    <string name="eco_lifestyle">Lebensweise</string>
+    <string name="eco_range">Verbreitungsgebiet</string>
+    <string name="eco_spread">Verbreitungsmuster</string>
     <string name="license_title">Lizenzinfo</string>
     <string name="license_calls">Aufnahmen © die jeweiligen Aufnehmenden, geteilt über xeno-canto (CC-Lizenz)</string>
     <string name="weight">Gewicht</string>

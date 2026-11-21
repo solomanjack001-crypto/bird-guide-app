@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Bergen</string>
     <string name="habitat_wetland">Wetlands</string>
     <string name="notes_title">Herkenningsnotities</string>
+    <string name="eco_title">Ecoprofiel</string>
+    <string name="eco_diet">Dieet</string>
+    <string name="eco_lifestyle">Leefwijze</string>
+    <string name="eco_range">Verspreidingsgebied</string>
+    <string name="eco_spread">Verspreidingspatroon</string>
     <string name="license_title">Licenties</string>
     <string name="license_calls">Opnamen © de respectieve makers, gedeeld via xeno-canto (CC-licentie)</string>
     <string name="weight">Gewicht</string>

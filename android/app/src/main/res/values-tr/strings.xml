@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Dağlar</string>
     <string name="habitat_wetland">Sulak alanlar</string>
     <string name="notes_title">Tanıma notları</string>
+    <string name="eco_title">Ekolojik profil</string>
+    <string name="eco_diet">Beslenme</string>
+    <string name="eco_lifestyle">Yaşam tarzı</string>
+    <string name="eco_range">Yayılış alanı</string>
+    <string name="eco_spread">Dağılım özelliği</string>
     <string name="license_title">Lisanslar</string>
     <string name="license_calls">Kayıtlar © kayıt sahipleri, xeno-canto aracılığıyla paylaşıldı (CC lisansı)</string>
     <string name="weight">Ağırlık</string>

@@ -376,6 +376,42 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
             }
         }
 
+        // Eco profile （生态名片）: templated intro + fact rows (iOS parity).
+        val ecoRows = listOfNotNull(
+            d.dietText?.let { stringResource(R.string.eco_diet) to it },
+            d.lifestyleText?.let { stringResource(R.string.eco_lifestyle) to it },
+            d.realmText?.let { stringResource(R.string.eco_range) to it },
+            d.spreadNote?.let { stringResource(R.string.eco_spread) to it },
+        )
+        if (d.ecoIntro != null || ecoRows.isNotEmpty()) {
+            item {
+                SectionTitle(stringResource(R.string.eco_title), Modifier.padding(top = 12.dp))
+            }
+            item {
+                GlassCard(Modifier.fillMaxWidth(), radius = 20) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        d.ecoIntro?.let {
+                            Text(it, fontSize = 13.5.sp, color = BirdsColors.ink(dark), lineHeight = 20.sp)
+                        }
+                        ecoRows.forEach { (label, value) ->
+                            Row {
+                                Text(
+                                    label, fontSize = 12.5.sp, color = BirdsColors.inkSub(dark),
+                                    modifier = Modifier.width(64.dp),
+                                )
+                                Text(value, fontSize = 12.5.sp, color = BirdsColors.ink(dark), lineHeight = 18.sp)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         d.rangeDisplay?.takeIf { it.isNotBlank() }?.let { range ->
             item {
                 SectionTitle(stringResource(R.string.range_title), Modifier.padding(top = 12.dp))

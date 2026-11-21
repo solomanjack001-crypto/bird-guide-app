@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Гори</string>
     <string name="habitat_wetland">Водно-болотні угіддя</string>
     <string name="notes_title">Нотатки з визначення</string>
+    <string name="eco_title">Екологічний профіль</string>
+    <string name="eco_diet">Живлення</string>
+    <string name="eco_lifestyle">Спосіб життя</string>
+    <string name="eco_range">Ареал</string>
+    <string name="eco_spread">Характер поширення</string>
     <string name="license_title">Ліцензії</string>
     <string name="license_calls">Записи © їхніх авторів, надані через xeno-canto (ліцензія CC)</string>
     <string name="weight">Маса</string>

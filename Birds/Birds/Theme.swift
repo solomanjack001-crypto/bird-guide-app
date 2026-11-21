@@ -135,6 +135,178 @@ func migrationLabel(_ raw: String?) -> String? {
     return value == key ? raw : value
 }
 
+/// AVONET trophic niche → localized label (catalog diet.* keys).
+func dietLabel(_ raw: String?) -> String? {
+    guard let raw, !raw.isEmpty else { return nil }
+    let key = "diet.\(raw)"
+    let value = NSLocalizedString(key, comment: "")
+    return value == key ? raw : value
+}
+
+/// AVONET trophic level → localized label (catalog level.* keys).
+func levelLabel(_ raw: String?) -> String? {
+    guard let raw, !raw.isEmpty else { return nil }
+    let key = "level.\(raw)"
+    let value = NSLocalizedString(key, comment: "")
+    return value == key ? raw : value
+}
+
+/// AVONET primary lifestyle → localized label (catalog lifestyle.* keys).
+func lifestyleLabel(_ raw: String?) -> String? {
+    guard let raw, !raw.isEmpty else { return nil }
+    let key = "lifestyle.\(raw)"
+    let value = NSLocalizedString(key, comment: "")
+    return value == key ? raw : value
+}
+
+/// AviList breeding-region code → localized label (catalog realm.* keys).
+func realmLabel(_ code: String) -> String {
+    let key = "realm.\(code)"
+    let value = NSLocalizedString(key, comment: "")
+    return value == key ? code : value
+}
+
+// MARK: - Eco profile （生态名片， 泉 2026-11-21)
+
+extension SpeciesDetail {
+    /// Realm codes from the pack's range_breeding_region ("PAL, OR").
+    var realmCodes: [String] {
+        guard let raw = rangeBreedingRegion else { return [] }
+        return raw.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+    }
+
+    /// Localized realm list for the 活动范围 row.
+    var realmText: String? {
+        let codes = realmCodes
+        guard !codes.isEmpty else { return nil }
+        return codes.map { realmLabel($0) }.joined(separator: AppLanguage.isChinese ? "、" : ", ")
+    }
+
+    /// Diet row: trophic level + niche ("食肉 · 主食无脊椎动物").
+    /// An omnivore niche already says it all, so the level is dropped.
+    var dietText: String? {
+        let niche = dietLabel(trophicNiche)
+        if trophicNiche == "Omnivore" { return niche }
+        let parts = [levelLabel(trophicLevel), niche].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    /// Spread note （分布特点）: "广布种" or "仅分布于 X", derived
+    /// conservatively from the range text — never an endemic claim the
+    /// data cannot back. Chinese derives from range_zh (single named
+    /// place after the realm prefix); other languages mirror the
+    /// English range text ("endemic to …" / realm count).
+    var spreadNote: String? {
+        if AppLanguage.isChinese, let rz = rangeZh, let colon = rz.firstIndex(of: "：") {
+            let spec = String(rz[rz.index(after: colon)...]).trimmingCharacters(in: .whitespaces)
+            if spec.contains("广泛分布") || realmCodes.count >= 4 {
+                return String(localized: "广布种")
+            }
+            let separators = CharacterSet(charactersIn: "、至和，,；;（）()")
+            let directionalOnly = spec.range(of: "^[东南西北中]+[部区]?$",
+                                              options: .regularExpression) != nil
+            if spec.count <= 12, !spec.isEmpty, !spec.contains("分布"),
+               spec.rangeOfCharacter(from: separators) == nil, !directionalOnly {
+                return String(format: String(localized: "仅分布于%@"), spec)
+            }
+            return nil
+        }
+        if let rt = rangeText,
+           let m = rt.range(of: "endemic to ([^;,.(]+)",
+                             options: [.regularExpression, .caseInsensitive]) {
+            let place = String(rt[m]).dropFirst("endemic to ".count)
+                .trimmingCharacters(in: .whitespaces)
+            if !place.isEmpty {
+                return String(format: String(localized: "仅分布于%@"), place)
+            }
+        }
+        if realmCodes.count >= 4 {
+            return String(localized: "广布种")
+        }
+        return nil
+    }
+
+    /// One-sentence templated intro composed from the AVONET fields.
+    /// Chinese and English only; other languages show the fact rows.
+    var ecoIntro: String? {
+        if AppLanguage.isChinese {
+            var clauses: [String] = []
+            if let h = habitatLabel(habitat) { clauses.append("主要栖息于\(h)") }
+            switch trophicNiche {
+            case "Omnivore": clauses.append("食性广泛")
+            case let n?:
+                let food: [String: String] = [
+                    "Invertivore": "昆虫等无脊椎动物", "Frugivore": "果实",
+                    "Granivore": "种子和谷物", "Nectarivore": "花蜜",
+                    "Aquatic predator": "鱼虾等水生动物", "Vertivore": "小型脊椎动物",
+                    "Herbivore terrestrial": "植物茎叶", "Herbivore aquatic": "水生植物",
+                    "Scavenger": "动物残体",
+                ]
+                if let f = food[n] { clauses.append("以\(f)为食") }
+            default: break
+            }
+            switch primaryLifestyle {
+            case "Insessorial": clauses.append("多在枝头活动")
+            case "Terrestrial": clauses.append("多在地面活动")
+            case "Aerial": clauses.append("多在空中活动")
+            case "Aquatic": clauses.append("多在水域活动")
+            default: break
+            }
+            switch migration {
+            case "sedentary": clauses.append("为留鸟")
+            case "migratory": clauses.append("为迁徙性候鸟")
+            case "partially migratory": clauses.append("部分种群会迁徙")
+            default: break
+            }
+            guard clauses.count >= 2 else { return nil }
+            return clauses.joined(separator: "，") + "。"
+        }
+        if AppLanguage.uiCode.hasPrefix("en") {
+            var clauses: [String] = []
+            let habitatPhrase: [String: String] = [
+                "Forest": "forests", "Woodland": "woodlands", "Shrubland": "shrubland",
+                "Grassland": "grasslands", "Wetland": "wetlands", "Riverine": "riverbanks",
+                "Coastal": "coasts", "Marine": "open seas", "Rock": "rocky terrain",
+                "Desert": "deserts", "Human Modified": "farmland and settlements",
+            ]
+            if let raw = habitat, let p = habitatPhrase[raw] {
+                clauses.append("Mainly inhabits \(p)")
+            }
+            switch trophicNiche {
+            case "Omnivore": clauses.append("feeds on a wide variety of food")
+            case let n?:
+                let food: [String: String] = [
+                    "Invertivore": "insects and other invertebrates", "Frugivore": "fruit",
+                    "Granivore": "seeds and grain", "Nectarivore": "nectar",
+                    "Aquatic predator": "fish and other aquatic animals",
+                    "Vertivore": "small vertebrates",
+                    "Herbivore terrestrial": "leaves and stems",
+                    "Herbivore aquatic": "aquatic plants", "Scavenger": "carrion",
+                ]
+                if let f = food[n] { clauses.append("feeds on \(f)") }
+            default: break
+            }
+            switch primaryLifestyle {
+            case "Insessorial": clauses.append("mostly active among branches")
+            case "Terrestrial": clauses.append("mostly active on the ground")
+            case "Aerial": clauses.append("mostly active in the air")
+            case "Aquatic": clauses.append("mostly active on water")
+            default: break
+            }
+            switch migration {
+            case "sedentary": clauses.append("a resident species")
+            case "migratory": clauses.append("a migratory species")
+            case "partially migratory": clauses.append("partially migratory")
+            default: break
+            }
+            guard clauses.count >= 2 else { return nil }
+            return clauses.joined(separator: "; ") + "."
+        }
+        return nil
+    }
+}
+
 /// Small capsule badge (11pt medium).
 struct Badge: View {
     let text: String

@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Montanhas</string>
     <string name="habitat_wetland">Áreas úmidas</string>
     <string name="notes_title">Notas de identificação</string>
+    <string name="eco_title">Perfil ecológico</string>
+    <string name="eco_diet">Dieta</string>
+    <string name="eco_lifestyle">Estilo de vida</string>
+    <string name="eco_range">Área de ocorrência</string>
+    <string name="eco_spread">Padrão de distribuição</string>
     <string name="license_title">Licenças</string>
     <string name="license_calls">Gravações © seus autores, compartilhadas via xeno-canto (licença CC)</string>
     <string name="weight">Peso</string>

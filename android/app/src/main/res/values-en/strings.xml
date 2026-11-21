@@ -27,6 +27,11 @@
     <string name="habitat_mountain">Mountains</string>
     <string name="habitat_wetland">Wetlands</string>
     <string name="notes_title">Field Notes</string>
+    <string name="eco_title">Eco Profile</string>
+    <string name="eco_diet">Diet</string>
+    <string name="eco_lifestyle">Lifestyle</string>
+    <string name="eco_range">Range</string>
+    <string name="eco_spread">Distribution</string>
     <string name="license_title">Licenses</string>
     <string name="license_calls">Recordings © their recordists, via xeno-canto (CC licenses)</string>
     <string name="weight">Weight</string>

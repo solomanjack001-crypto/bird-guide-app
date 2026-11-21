@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Hory</string>
     <string name="habitat_wetland">Mokrade</string>
     <string name="notes_title">Poznámky k určovaniu</string>
+    <string name="eco_title">Ekologický profil</string>
+    <string name="eco_diet">Potrava</string>
+    <string name="eco_lifestyle">Spôsob života</string>
+    <string name="eco_range">Areál výskytu</string>
+    <string name="eco_spread">Charakter rozšírenia</string>
     <string name="license_title">Licencie</string>
     <string name="license_calls">Nahrávky © ich autorov, zdieľané cez xeno-canto (licencia CC)</string>
     <string name="weight">Hmotnosť</string>

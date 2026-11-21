@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Góry</string>
     <string name="habitat_wetland">Mokradła</string>
     <string name="notes_title">Notatki identyfikacyjne</string>
+    <string name="eco_title">Profil ekologiczny</string>
+    <string name="eco_diet">Dieta</string>
+    <string name="eco_lifestyle">Tryb życia</string>
+    <string name="eco_range">Zasięg</string>
+    <string name="eco_spread">Charakter zasięgu</string>
     <string name="license_title">Licencje</string>
     <string name="license_calls">Nagrania © ich autorzy, udostępnione przez xeno-canto (licencja CC)</string>
     <string name="weight">Masa</string>

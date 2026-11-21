@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Montagnes</string>
     <string name="habitat_wetland">Zones humides</string>
     <string name="notes_title">Notes d\'identification</string>
+    <string name="eco_title">Profil écologique</string>
+    <string name="eco_diet">Régime alimentaire</string>
+    <string name="eco_lifestyle">Mode de vie</string>
+    <string name="eco_range">Aire d\'activité</string>
+    <string name="eco_spread">Type de répartition</string>
     <string name="license_title">Licences</string>
     <string name="license_calls">Enregistrements © leurs auteurs, partagés via xeno-canto (licence CC)</string>
     <string name="weight">Poids</string>

@@ -29,6 +29,11 @@
     <string name="habitat_mountain">山地</string>
     <string name="habitat_wetland">湿地</string>
     <string name="notes_title">辨识笔记</string>
+    <string name="eco_title">生态名片</string>
+    <string name="eco_diet">食性</string>
+    <string name="eco_lifestyle">生活方式</string>
+    <string name="eco_range">活动范围</string>
+    <string name="eco_spread">分布特点</string>
     <string name="license_title">许可信息</string>
     <string name="license_calls">录音 © 各录音人，经 xeno-canto 分享（CC 许可）</string>
     <string name="weight">体重</string>

@@ -123,7 +123,9 @@ class BirdRepository(private val db: SQLiteDatabase) {
     fun detail(id: String): SpeciesDetail? {
         val head = speciesById(id) ?: return null
         db.rawQuery(
-            """SELECT s.range_zh, s.range_text, t.mass_g, t.wing_mm, t.habitat, t.migration,
+            """SELECT s.range_zh, s.range_text, s.range_breeding_region,
+                      t.mass_g, t.wing_mm, t.habitat, t.migration,
+                      t.trophic_level, t.trophic_niche, t.primary_lifestyle,
                       c.iucn, c.china_protection,
                       EXISTS(SELECT 1 FROM notes_zh n WHERE n.species_id = s.id) AS has_notes
                FROM species s
@@ -144,6 +146,10 @@ class BirdRepository(private val db: SQLiteDatabase) {
                 iucn = c.str("iucn"),
                 chinaProtection = c.str("china_protection"),
                 hasNotesZh = (c.dbl("has_notes") ?: 0.0) > 0.5,
+                trophicLevel = c.str("trophic_level"),
+                trophicNiche = c.str("trophic_niche"),
+                primaryLifestyle = c.str("primary_lifestyle"),
+                rangeBreedingRegion = c.str("range_breeding_region"),
             )
         }
     }

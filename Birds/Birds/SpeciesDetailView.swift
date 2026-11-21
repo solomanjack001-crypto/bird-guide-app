@@ -32,6 +32,7 @@ struct SpeciesDetailView: View {
                             // (notes_zh); other languages skip the
                             // section instead of showing Chinese text.
                             if let note = d.note, AppLanguage.isChinese { noteSection(note) }
+                            ecoSection(d)
                             rangeSection(d)
                             callsSection(d)
                             if !d.calls.isEmpty { licenseInfoSection(d) }
@@ -325,6 +326,45 @@ struct SpeciesDetailView: View {
             }
             if let fun = note.funFact {
                 Text("冷知识：\(fun)").font(.subheadline).foregroundStyle(Color.ink)
+            }
+        }
+    }
+
+    // MARK: - Eco profile （生态名片）
+
+    /// 科普 card （泉 2026-11-21): a templated intro sentence plus
+    /// fact rows — diet, lifestyle, realm-level range and the spread
+    /// note (widespread / restricted to one named place). All data
+    /// comes from the pack (AVONET traits + AviList range fields);
+    /// rows without data are hidden.
+    private func ecoSection(_ d: SpeciesDetail) -> some View {
+        let rawRows: [(label: LocalizedStringKey, value: String?)] = [
+            ("食性", d.dietText),
+            ("生活方式", lifestyleLabel(d.primaryLifestyle)),
+            ("活动范围", d.realmText),
+            ("分布特点", d.spreadNote),
+        ]
+        let rows: [(label: LocalizedStringKey, value: String)] =
+            rawRows.compactMap { pair in pair.value.map { (label: pair.label, value: $0) } }
+        return Group {
+            if d.ecoIntro != nil || !rows.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    SectionTitle(text: "生态名片")
+                    if let intro = d.ecoIntro {
+                        Text(intro).font(.subheadline).foregroundStyle(Color.ink)
+                    }
+                    ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                        HStack(alignment: .top, spacing: 10) {
+                            Text(row.label)
+                                .font(.subheadline)
+                                .foregroundStyle(Color.inkSub)
+                                .frame(minWidth: 60, alignment: .leading)
+                            Text(row.value)
+                                .font(.subheadline)
+                                .foregroundStyle(Color.ink)
+                        }
+                    }
+                }
             }
         }
     }

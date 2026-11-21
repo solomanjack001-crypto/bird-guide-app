@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Muntanyes</string>
     <string name="habitat_wetland">Aiguamolls</string>
     <string name="notes_title">Notes d\'identificació</string>
+    <string name="eco_title">Perfil ecològic</string>
+    <string name="eco_diet">Dieta</string>
+    <string name="eco_lifestyle">Estil de vida</string>
+    <string name="eco_range">Àrea de distribució</string>
+    <string name="eco_spread">Patró de distribució</string>
     <string name="license_title">Llicències</string>
     <string name="license_calls">Enregistraments © els seus autors, compartits via xeno-canto (llicència CC)</string>
     <string name="weight">Pes</string>

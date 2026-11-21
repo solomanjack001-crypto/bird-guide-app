@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Hory</string>
     <string name="habitat_wetland">Mokřady</string>
     <string name="notes_title">Poznámky k určování</string>
+    <string name="eco_title">Ekologický profil</string>
+    <string name="eco_diet">Potrava</string>
+    <string name="eco_lifestyle">Způsob života</string>
+    <string name="eco_range">Areál výskytu</string>
+    <string name="eco_spread">Charakter rozšíření</string>
     <string name="license_title">Licence</string>
     <string name="license_calls">Nahrávky © jejich autorů, sdíleno přes xeno-canto (licence CC)</string>
     <string name="weight">Hmotnost</string>

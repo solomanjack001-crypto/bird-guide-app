@@ -26,6 +26,11 @@
     <string name="habitat_mountain">산지</string>
     <string name="habitat_wetland">습지</string>
     <string name="notes_title">식별 노트</string>
+    <string name="eco_title">생태 프로필</string>
+    <string name="eco_diet">식성</string>
+    <string name="eco_lifestyle">생활 방식</string>
+    <string name="eco_range">활동 범위</string>
+    <string name="eco_spread">분포 특징</string>
     <string name="license_title">라이선스 정보</string>
     <string name="license_calls">녹음 © 각 녹음자, xeno-canto를 통해 공유(CC 라이선스)</string>
     <string name="weight">몸무게</string>

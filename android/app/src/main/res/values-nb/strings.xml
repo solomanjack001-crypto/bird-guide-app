@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Fjell</string>
     <string name="habitat_wetland">Våtmarker</string>
     <string name="notes_title">Bestemmelsesnotater</string>
+    <string name="eco_title">Økoprofil</string>
+    <string name="eco_diet">Kosthold</string>
+    <string name="eco_lifestyle">Levevis</string>
+    <string name="eco_range">Utbredelsesområde</string>
+    <string name="eco_spread">Utbredelsesmønster</string>
     <string name="license_title">Lisenser</string>
     <string name="license_calls">Opptak © de respektive opptakerne, delt via xeno-canto (CC-lisens)</string>
     <string name="weight">Vekt</string>

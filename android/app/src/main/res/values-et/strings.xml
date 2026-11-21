@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Mäed</string>
     <string name="habitat_wetland">Märgalad</string>
     <string name="notes_title">Määramismärkmed</string>
+    <string name="eco_title">Ökoprofiil</string>
+    <string name="eco_diet">Toitumine</string>
+    <string name="eco_lifestyle">Eluviis</string>
+    <string name="eco_range">Levila</string>
+    <string name="eco_spread">Leviku iseloom</string>
     <string name="license_title">Litsentsid</string>
     <string name="license_calls">Salvestised © nende autorid, jagatud xeno-canto kaudu (CC litsents)</string>
     <string name="weight">Kaal</string>

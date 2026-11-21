@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Kalnai</string>
     <string name="habitat_wetland">Pelkės</string>
     <string name="notes_title">Atpažinimo pastabos</string>
+    <string name="eco_title">Ekologinis profilis</string>
+    <string name="eco_diet">Mityba</string>
+    <string name="eco_lifestyle">Gyvenimo būdas</string>
+    <string name="eco_range">Arealas</string>
+    <string name="eco_spread">Paplitimo pobūdis</string>
     <string name="license_title">Licencijos</string>
     <string name="license_calls">Įrašai © jų autorių, bendrinama per xeno-canto (CC licencija)</string>
     <string name="weight">Masė</string>

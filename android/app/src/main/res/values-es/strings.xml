@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Montañas</string>
     <string name="habitat_wetland">Humedales</string>
     <string name="notes_title">Notas de identificación</string>
+    <string name="eco_title">Perfil ecológico</string>
+    <string name="eco_diet">Dieta</string>
+    <string name="eco_lifestyle">Estilo de vida</string>
+    <string name="eco_range">Área de distribución</string>
+    <string name="eco_spread">Patrón de distribución</string>
     <string name="license_title">Licencias</string>
     <string name="license_calls">Grabaciones © sus autores, compartidas vía xeno-canto (licencia CC)</string>
     <string name="weight">Peso</string>

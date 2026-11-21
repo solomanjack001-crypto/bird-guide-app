@@ -26,6 +26,11 @@
     <string name="habitat_mountain">Hegyek</string>
     <string name="habitat_wetland">Vizes élőhelyek</string>
     <string name="notes_title">Határozási jegyzetek</string>
+    <string name="eco_title">Ökológiai profil</string>
+    <string name="eco_diet">Táplálkozás</string>
+    <string name="eco_lifestyle">Életmód</string>
+    <string name="eco_range">Elterjedési terület</string>
+    <string name="eco_spread">Elterjedési jelleg</string>
     <string name="license_title">Licencek</string>
     <string name="license_calls">Felvételek © a felvételkészítők, megosztva a xeno-canto útján (CC licenc)</string>
     <string name="weight">Tömeg</string>

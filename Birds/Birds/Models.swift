@@ -213,6 +213,7 @@ struct SpeciesDetail {
     let pinyin: String?
     let rangeZh: String?
     let rangeText: String?
+    let rangeBreedingRegion: String?
     let wikipediaZh: String?
     // traits (AVONET)
     let massG: Double?
@@ -222,6 +223,8 @@ struct SpeciesDetail {
     let habitat: String?
     let migration: String?
     let trophicNiche: String?
+    let trophicLevel: String?
+    let primaryLifestyle: String?
     // conservation
     let iucn: String?
     let cites: String?
