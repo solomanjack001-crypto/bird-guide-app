@@ -110,9 +110,7 @@ fun PhotoViewerDialog(
                                             } else {
                                                 Offset.Zero
                                             }
-                                            event.changes.forEach {
-                                                if (it.positionChanged()) it.consume()
-                                            }
+                                            event.changes.forEach { it.consume() }
                                         }
                                         event = awaitPointerEvent()
                                     }
