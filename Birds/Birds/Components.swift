@@ -212,27 +212,24 @@ struct CallRow: View {
     }
 
     /// Sonogram strip (96×30, mock `.a-rec img`). While THIS row is
-    /// playing: bouncing native-drawn bars on the dark well （泉
-    /// 2026-11-21). Idle: the real sonogram when self-hosted, else
-    /// static bars in the W10 palette (mist + soft teal) — code-drawn,
-    /// no image file, no network. Thin amber progress line under the
-    /// strip while active.
+    /// playing: the green frame animation, no background. Idle: the
+    /// real sonogram when self-hosted and loadable; in every other
+    /// case (no sonogram, still loading, or the file undecodable —
+    /// 6,990 hosted "PNGs" are actually HTML error pages) the resting
+    /// frame of the same bars shows through （泉 2026-11-21: the
+    /// default placeholder IS the animation's initial frame).
+    /// Thin amber progress line under the strip while active.
     private var thumb: some View {
         ZStack {
             if isActive && audio.isPlaying {
-                // No background behind the frame animation （泉
-                // 2026-11-21): just the green bouncing bars, floating
-                // on the row's own surface.
                 WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
                              tinted: Color(hex: 0x74C69D), base: Color(hex: 0x74C69D),
                              animating: true)
                     .padding(.horizontal, 6)
             } else if let sono = call.displaySonoURL, let sonoURL = URL(string: sono) {
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(Color.playerWell)
                 ZStack {
                     WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
-                                 tinted: Color(hex: 0x74C69D), base: Color(hex: 0x3E4A3E))
+                                 tinted: Color(hex: 0x74C69D), base: Color(hex: 0x74C69D))
                         .padding(.horizontal, 6)
                     KFImage(sonoURL)
                         .setProcessor(DownsamplingImageProcessor(
@@ -241,10 +238,8 @@ struct CallRow: View {
                         .scaledToFill()
                 }
             } else {
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(Color(hex: 0xF2F7F5))
                 WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
-                             tinted: Color(hex: 0x349E90), base: Color(hex: 0x349E90))
+                             tinted: Color(hex: 0x74C69D), base: Color(hex: 0x74C69D))
                     .padding(.horizontal, 6)
             }
         }

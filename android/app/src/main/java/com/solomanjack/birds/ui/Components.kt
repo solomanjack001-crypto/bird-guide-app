@@ -682,10 +682,11 @@ fun CallRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Sonogram strip 96x30 with the amber progress line.
-            // While THIS row plays: bouncing native bars on the dark
-            // well. Idle: the real sonogram when self-hosted (over a
-            // faint bar underlay), else static bars in the W10 palette
-            // (mist + soft teal) — all code-drawn （泉 2026-11-21).
+            // While THIS row plays: the green frame animation, no
+            // background. Idle: the real sonogram when self-hosted
+            // and loadable, over the resting green bars — which are
+            // also the whole visual when there is no sonogram or
+            // the file cannot decode （泉 2026-11-21).
             val sonoModel = call.displaySonoUrl
             val stripPlaying = isActive && isPlaying
             Box(
@@ -693,16 +694,11 @@ fun CallRow(
                     .width(96.dp)
                     .height(30.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(
-                        when {
-                            // No background behind the frame
-                            // animation （泉 2026-11-21): just the
-                            // green bouncing bars on the row surface.
-                            stripPlaying -> Color.Transparent
-                            sonoModel == null -> Color(0xFFF2F7F5)
-                            else -> BirdsColors.PlayerWell
-                        }
-                    ),
+                    // No background in any state （泉 2026-11-21):
+                    // playing = the green frame animation; idle =
+                    // the sonogram image itself, or the resting
+                    // green bars showing through under it.
+                    .background(Color.Transparent),
             ) {
                 when {
                     stripPlaying -> AnimatedSonoBars(
@@ -711,11 +707,15 @@ fun CallRow(
                         modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
                     )
                     sonoModel != null -> {
+                        // Resting green bars under the sonogram:
+                        // visible while it loads and if the file
+                        // cannot decode (6,990 hosted "PNGs" are
+                        // actually HTML error pages).
                         SonoBars(
-                            seedKey = call.id.hashCode(), barCount = 28,
-                            tinted = Color.White.copy(alpha = 0.20f),
-                            base = Color.White.copy(alpha = 0.20f),
-                            modifier = Modifier.fillMaxSize(),
+                            seedKey = call.id.hashCode(), barCount = 20,
+                            tinted = Color(0xFF74C69D),
+                            base = Color(0xFF74C69D),
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
                         )
                         GlideImage(
                             model = sonoModel,
@@ -727,7 +727,7 @@ fun CallRow(
                     }
                     else -> SonoBars(
                         seedKey = call.id.hashCode(), barCount = 20,
-                        tinted = Color(0xFF349E90), base = Color(0xFF349E90),
+                        tinted = Color(0xFF74C69D), base = Color(0xFF74C69D),
                         modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
                     )
                 }
