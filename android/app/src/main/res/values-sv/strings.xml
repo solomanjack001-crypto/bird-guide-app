@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Levnadssätt</string>
     <string name="eco_range">Utbredningsområde</string>
     <string name="eco_spread">Utbredningsmönster</string>
+    <string name="morph_title">Morfometri</string>
+    <string name="beak_length">Näbblängd</string>
+    <string name="beak_width">Näbbredd</string>
+    <string name="beak_depth">Näbbdjup</string>
+    <string name="tail_length">Stjärtlängd</string>
+    <string name="tarsus_length">Tarslängd</string>
+    <string name="hand_wing_index">Handvingeindex</string>
+    <string name="subspecies_title">Underarter</string>
+    <string name="show_all_subspecies">Visa alla %1$d underarter</string>
     <string name="license_title">Licenser</string>
     <string name="license_calls">Inspelningar © respektive inspelare, delade via xeno-canto (CC-licens)</string>
     <string name="weight">Vikt</string>

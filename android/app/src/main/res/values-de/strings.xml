@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Lebensweise</string>
     <string name="eco_range">Verbreitungsgebiet</string>
     <string name="eco_spread">Verbreitungsmuster</string>
+    <string name="morph_title">Morphometrie</string>
+    <string name="beak_length">Schnabellänge</string>
+    <string name="beak_width">Schnabelbreite</string>
+    <string name="beak_depth">Schnabelhöhe</string>
+    <string name="tail_length">Schwanzlänge</string>
+    <string name="tarsus_length">Tarsuslänge</string>
+    <string name="hand_wing_index">Handflügelindex</string>
+    <string name="subspecies_title">Unterarten</string>
+    <string name="show_all_subspecies">Alle %1$d Unterarten anzeigen</string>
     <string name="license_title">Lizenzinfo</string>
     <string name="license_calls">Aufnahmen © die jeweiligen Aufnehmenden, geteilt über xeno-canto (CC-Lizenz)</string>
     <string name="weight">Gewicht</string>

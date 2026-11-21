@@ -345,6 +345,46 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
             }
         }
 
+        // Morphometrics （形态数据）: beak / tail / tarsus / hand-wing index.
+        val morphCells = listOfNotNull(
+            d.beakCulmenMm?.let { "%.0f mm".format(it) to stringResource(R.string.beak_length) },
+            d.beakWidthMm?.let { "%.1f mm".format(it) to stringResource(R.string.beak_width) },
+            d.beakDepthMm?.let { "%.1f mm".format(it) to stringResource(R.string.beak_depth) },
+            d.tailMm?.let { "%.0f mm".format(it) to stringResource(R.string.tail_length) },
+            d.tarsusMm?.let { "%.0f mm".format(it) to stringResource(R.string.tarsus_length) },
+            d.handWingIndex?.let { "%.1f".format(it) to stringResource(R.string.hand_wing_index) },
+        )
+        if (morphCells.size >= 2) {
+            item {
+                SectionTitle(stringResource(R.string.morph_title), Modifier.padding(top = 12.dp))
+            }
+            item {
+                GlassCard(Modifier.fillMaxWidth(), radius = 20) {
+                    Column(Modifier.fillMaxWidth()) {
+                        morphCells.chunked(3).forEach { rowCells ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                rowCells.forEachIndexed { i, (value, label) ->
+                                    if (i > 0) {
+                                        Box(
+                                            Modifier
+                                                .width(1.dp)
+                                                .height(26.dp)
+                                                .background(BirdsColors.hairline(dark))
+                                        )
+                                    }
+                                    MorphCell(value, label, dark, Modifier.weight(1f))
+                                }
+                                repeat(3 - rowCells.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // Field-ID notes, Chinese UI only (as on iOS).
         val n = notes
         if (AppLanguage.isChinese && d.hasNotesZh && n != null) {
@@ -379,6 +419,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
         // Eco profile （生态名片）: templated intro + fact rows (iOS parity).
         val ecoRows = listOfNotNull(
             d.dietText?.let { stringResource(R.string.eco_diet) to it },
+            d.habitatText?.let { stringResource(R.string.habitat) to it },
             d.lifestyleText?.let { stringResource(R.string.eco_lifestyle) to it },
             d.realmText?.let { stringResource(R.string.eco_range) to it },
             d.spreadNote?.let { stringResource(R.string.eco_spread) to it },
@@ -425,6 +466,52 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                             .fillMaxWidth()
                             .padding(14.dp),
                     )
+                }
+            }
+        }
+
+        // Subspecies （亚种）: trinomial + authority + range prose.
+        if (d.subspecies.isNotEmpty()) {
+            item {
+                SectionTitle(stringResource(R.string.subspecies_title), Modifier.padding(top = 12.dp))
+            }
+            item {
+                var showAllSub by remember(d.summary.id) { mutableStateOf(false) }
+                val shownSub = if (showAllSub) d.subspecies else d.subspecies.take(8)
+                GlassCard(Modifier.fillMaxWidth(), radius = 20) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        shownSub.forEach { sub ->
+                            Column {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        sub.name, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                                        color = BirdsColors.ink(dark),
+                                    )
+                                    sub.authority?.let {
+                                        Text(
+                                            it, fontSize = 11.sp, color = BirdsColors.inkSub(dark),
+                                            modifier = Modifier.padding(start = 6.dp),
+                                        )
+                                    }
+                                }
+                                sub.rangeText?.let {
+                                    Text(it, fontSize = 11.5.sp, color = BirdsColors.inkSub(dark), lineHeight = 16.sp)
+                                }
+                            }
+                        }
+                        if (d.subspecies.size > 8 && !showAllSub) {
+                            Text(
+                                stringResource(R.string.show_all_subspecies, d.subspecies.size),
+                                fontSize = 12.5.sp, color = BirdsColors.mossDeep(dark),
+                                modifier = Modifier.clickable { showAllSub = true },
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -530,6 +617,26 @@ fun GlassCircleButton(onClick: () -> Unit, content: @Composable () -> Unit) {
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { content() }
+}
+
+/** One morphometrics cell (value over label), mirroring the trait row. */
+@Composable
+private fun MorphCell(value: String, label: String, dark: Boolean, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.padding(horizontal = 6.dp, vertical = 11.dp),
+    ) {
+        Text(
+            value,
+            fontSize = 14.sp, fontWeight = FontWeight.Bold,
+            color = BirdsColors.ink(dark),
+            maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            label,
+            fontSize = 10.5.sp, color = BirdsColors.inkSub(dark),
+            modifier = Modifier.padding(top = 2.dp),
+        )
+    }
 }
 
 private fun formatMass(massG: Double?): String = when {

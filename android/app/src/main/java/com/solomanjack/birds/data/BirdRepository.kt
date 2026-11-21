@@ -122,10 +122,12 @@ class BirdRepository(private val db: SQLiteDatabase) {
 
     fun detail(id: String): SpeciesDetail? {
         val head = speciesById(id) ?: return null
-        db.rawQuery(
+        val base = db.rawQuery(
             """SELECT s.range_zh, s.range_text, s.range_breeding_region,
                       t.mass_g, t.wing_mm, t.habitat, t.migration,
                       t.trophic_level, t.trophic_niche, t.primary_lifestyle,
+                      t.beak_culmen_mm, t.beak_width_mm, t.beak_depth_mm,
+                      t.hand_wing_index, t.tail_mm, t.tarsus_mm, t.habitat_density,
                       c.iucn, c.china_protection,
                       EXISTS(SELECT 1 FROM notes_zh n WHERE n.species_id = s.id) AS has_notes
                FROM species s
@@ -134,8 +136,8 @@ class BirdRepository(private val db: SQLiteDatabase) {
                WHERE s.id = ?""",
             arrayOf(id)
         ).use { c ->
-            if (!c.moveToFirst()) return null
-            return SpeciesDetail(
+            if (!c.moveToFirst()) return@use null
+            SpeciesDetail(
                 summary = head,
                 rangeZh = c.str("range_zh"),
                 rangeText = c.str("range_text"),
@@ -150,8 +152,30 @@ class BirdRepository(private val db: SQLiteDatabase) {
                 trophicNiche = c.str("trophic_niche"),
                 primaryLifestyle = c.str("primary_lifestyle"),
                 rangeBreedingRegion = c.str("range_breeding_region"),
+                beakCulmenMm = c.dbl("beak_culmen_mm"),
+                beakWidthMm = c.dbl("beak_width_mm"),
+                beakDepthMm = c.dbl("beak_depth_mm"),
+                handWingIndex = c.dbl("hand_wing_index"),
+                tailMm = c.dbl("tail_mm"),
+                tarsusMm = c.dbl("tarsus_mm"),
+                habitatDensity = c.dbl("habitat_density")?.toInt(),
             )
+        } ?: return null
+        val subs = mutableListOf<SubspeciesEntry>()
+        db.rawQuery(
+            "SELECT name, authority, range_text FROM subspecies WHERE species_id = ? ORDER BY name",
+            arrayOf(id)
+        ).use { c ->
+            while (c.moveToNext()) {
+                val epithet = c.str("name") ?: continue
+                subs += SubspeciesEntry(
+                    name = "${head.scientificName} $epithet",
+                    authority = c.str("authority"),
+                    rangeText = c.str("range_text"),
+                )
+            }
         }
+        return base.copy(subspecies = subs)
     }
 
     private val hasPhotos: Boolean by lazy {

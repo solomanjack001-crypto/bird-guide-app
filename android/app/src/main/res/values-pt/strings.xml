@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Estilo de vida</string>
     <string name="eco_range">Área de ocorrência</string>
     <string name="eco_spread">Padrão de distribuição</string>
+    <string name="morph_title">Morfometria</string>
+    <string name="beak_length">Comprimento do bico</string>
+    <string name="beak_width">Largura do bico</string>
+    <string name="beak_depth">Profundidade do bico</string>
+    <string name="tail_length">Comprimento da cauda</string>
+    <string name="tarsus_length">Comprimento do tarso</string>
+    <string name="hand_wing_index">Índice mão-asa</string>
+    <string name="subspecies_title">Subespécies</string>
+    <string name="show_all_subspecies">Mostrar as %1$d subespécies</string>
     <string name="license_title">Licenças</string>
     <string name="license_calls">Gravações © seus autores, compartilhadas via xeno-canto (licença CC)</string>
     <string name="weight">Peso</string>

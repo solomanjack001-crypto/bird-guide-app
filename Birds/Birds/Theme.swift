@@ -159,6 +159,15 @@ func lifestyleLabel(_ raw: String?) -> String? {
     return value == key ? raw : value
 }
 
+/// AVONET habitat density (1 open / 2 semi-open / 3 dense) → label
+/// (catalog density.* keys).
+func densityLabel(_ raw: Int?) -> String? {
+    guard let raw, (1...3).contains(raw) else { return nil }
+    let key = "density.\(raw)"
+    let value = NSLocalizedString(key, comment: "")
+    return value == key ? nil : value
+}
+
 /// AviList breeding-region code → localized label (catalog realm.* keys).
 func realmLabel(_ code: String) -> String {
     let key = "realm.\(code)"
@@ -181,6 +190,12 @@ extension SpeciesDetail {
         let codes = realmCodes
         guard !codes.isEmpty else { return nil }
         return codes.map { realmLabel($0) }.joined(separator: AppLanguage.isChinese ? "、" : ", ")
+    }
+
+    /// Habitat row: habitat + density qualifier ("森林 · 郁闭").
+    var habitatText: String? {
+        let parts = [habitatLabel(habitat), densityLabel(habitatDensity)].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
     /// Diet row: trophic level + niche ("食肉 · 主食无脊椎动物").

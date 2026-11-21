@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Estilo de vida</string>
     <string name="eco_range">Área de distribución</string>
     <string name="eco_spread">Patrón de distribución</string>
+    <string name="morph_title">Morfometría</string>
+    <string name="beak_length">Longitud del pico</string>
+    <string name="beak_width">Ancho del pico</string>
+    <string name="beak_depth">Profundidad del pico</string>
+    <string name="tail_length">Longitud de la cola</string>
+    <string name="tarsus_length">Longitud del tarso</string>
+    <string name="hand_wing_index">Índice mano-ala</string>
+    <string name="subspecies_title">Subespecies</string>
+    <string name="show_all_subspecies">Mostrar las %1$d subespecies</string>
     <string name="license_title">Licencias</string>
     <string name="license_calls">Grabaciones © sus autores, compartidas vía xeno-canto (licencia CC)</string>
     <string name="weight">Peso</string>

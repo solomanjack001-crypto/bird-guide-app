@@ -195,6 +195,14 @@ struct BirdPhoto: Identifiable {
     }
 }
 
+/// One subspecies row (AviList): trinomial name, authority, range prose.
+struct Subspecies: Identifiable {
+    let name: String
+    let authority: String?
+    let rangeText: String?
+    var id: String { name }
+}
+
 struct FieldNote {
     let impression: String?
     let marks: [String]
@@ -220,7 +228,12 @@ struct SpeciesDetail {
     let wingMM: Double?
     let tailMM: Double?
     let tarsusMM: Double?
+    let beakCulmenMM: Double?
+    let beakWidthMM: Double?
+    let beakDepthMM: Double?
+    let handWingIndex: Double?
     let habitat: String?
+    let habitatDensity: Int?
     let migration: String?
     let trophicNiche: String?
     let trophicLevel: String?
@@ -246,6 +259,8 @@ struct SpeciesDetail {
     }
     /// Real photos for the gallery (datapack v1.5+); empty before that.
     var photos: [BirdPhoto] = []
+    /// Subspecies list (AviList); ~4,993 species have any.
+    var subspecies: [Subspecies] = []
 
     // Language-aware display fields: Chinese UI prefers the Chinese
     // values; every other language prefers the English ones.

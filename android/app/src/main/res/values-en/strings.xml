@@ -32,6 +32,15 @@
     <string name="eco_lifestyle">Lifestyle</string>
     <string name="eco_range">Range</string>
     <string name="eco_spread">Distribution</string>
+    <string name="morph_title">Morphometrics</string>
+    <string name="beak_length">Beak length</string>
+    <string name="beak_width">Beak width</string>
+    <string name="beak_depth">Beak depth</string>
+    <string name="tail_length">Tail length</string>
+    <string name="tarsus_length">Tarsus length</string>
+    <string name="hand_wing_index">Hand-wing index</string>
+    <string name="subspecies_title">Subspecies</string>
+    <string name="show_all_subspecies">Show all %1$d subspecies</string>
     <string name="license_title">Licenses</string>
     <string name="license_calls">Recordings © their recordists, via xeno-canto (CC licenses)</string>
     <string name="weight">Weight</string>

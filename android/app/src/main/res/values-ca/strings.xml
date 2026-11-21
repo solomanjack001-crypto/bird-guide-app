@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Estil de vida</string>
     <string name="eco_range">Àrea de distribució</string>
     <string name="eco_spread">Patró de distribució</string>
+    <string name="morph_title">Morfometria</string>
+    <string name="beak_length">Longitud del bec</string>
+    <string name="beak_width">Amplada del bec</string>
+    <string name="beak_depth">Profunditat del bec</string>
+    <string name="tail_length">Longitud de la cua</string>
+    <string name="tarsus_length">Longitud del tars</string>
+    <string name="hand_wing_index">Índex mà-ala</string>
+    <string name="subspecies_title">Subespècies</string>
+    <string name="show_all_subspecies">Mostra les %1$d subespècies</string>
     <string name="license_title">Llicències</string>
     <string name="license_calls">Enregistraments © els seus autors, compartits via xeno-canto (llicència CC)</string>
     <string name="weight">Pes</string>

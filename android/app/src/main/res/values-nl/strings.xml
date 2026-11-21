@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Leefwijze</string>
     <string name="eco_range">Verspreidingsgebied</string>
     <string name="eco_spread">Verspreidingspatroon</string>
+    <string name="morph_title">Morfometrie</string>
+    <string name="beak_length">Snavellengte</string>
+    <string name="beak_width">Snavelbreedte</string>
+    <string name="beak_depth">Snaveldiepte</string>
+    <string name="tail_length">Staartlengte</string>
+    <string name="tarsus_length">Tarsuslengte</string>
+    <string name="hand_wing_index">Handvleugelindex</string>
+    <string name="subspecies_title">Ondersoorten</string>
+    <string name="show_all_subspecies">Toon alle %1$d ondersoorten</string>
     <string name="license_title">Licenties</string>
     <string name="license_calls">Opnamen © de respectieve makers, gedeeld via xeno-canto (CC-licentie)</string>
     <string name="weight">Gewicht</string>

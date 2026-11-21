@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Elintavat</string>
     <string name="eco_range">Levinneisyysalue</string>
     <string name="eco_spread">Levinneisyyskuvio</string>
+    <string name="morph_title">Morfometria</string>
+    <string name="beak_length">Nokan pituus</string>
+    <string name="beak_width">Nokan leveys</string>
+    <string name="beak_depth">Nokan korkeus</string>
+    <string name="tail_length">Pyrstön pituus</string>
+    <string name="tarsus_length">Nilkan pituus</string>
+    <string name="hand_wing_index">Käsisiipi-indeksi</string>
+    <string name="subspecies_title">Alalajit</string>
+    <string name="show_all_subspecies">Näytä kaikki %1$d alalajia</string>
     <string name="license_title">Lisenssit</string>
     <string name="license_calls">Äänitteet © tekijänsä, jaettu xeno-canton kautta (CC-lisenssi)</string>
     <string name="weight">Paino</string>

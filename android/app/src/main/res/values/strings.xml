@@ -34,6 +34,15 @@
     <string name="eco_lifestyle">生活方式</string>
     <string name="eco_range">活动范围</string>
     <string name="eco_spread">分布特点</string>
+    <string name="morph_title">形态数据</string>
+    <string name="beak_length">喙长</string>
+    <string name="beak_width">喙宽</string>
+    <string name="beak_depth">喙深</string>
+    <string name="tail_length">尾长</string>
+    <string name="tarsus_length">跗跖长</string>
+    <string name="hand_wing_index">手翼指数</string>
+    <string name="subspecies_title">亚种</string>
+    <string name="show_all_subspecies">查看全部 %1$d 个亚种</string>
     <string name="license_title">许可信息</string>
     <string name="license_calls">录音 © 各录音人，经 xeno-canto 分享（CC 许可）</string>
     <string name="weight">体重</string>

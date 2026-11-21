@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Образ жизни</string>
     <string name="eco_range">Ареал</string>
     <string name="eco_spread">Характер распространения</string>
+    <string name="morph_title">Морфометрия</string>
+    <string name="beak_length">Длина клюва</string>
+    <string name="beak_width">Ширина клюва</string>
+    <string name="beak_depth">Высота клюва</string>
+    <string name="tail_length">Длина хвоста</string>
+    <string name="tarsus_length">Длина цевки</string>
+    <string name="hand_wing_index">Индекс крыла</string>
+    <string name="subspecies_title">Подвиды</string>
+    <string name="show_all_subspecies">Показать все подвиды (%1$d)</string>
     <string name="license_title">Лицензии</string>
     <string name="license_calls">Записи © их авторов, предоставлены через xeno-canto (лицензия CC)</string>
     <string name="weight">Масса</string>

@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">生活様式</string>
     <string name="eco_range">行動範囲</string>
     <string name="eco_spread">分布の特徴</string>
+    <string name="morph_title">形態データ</string>
+    <string name="beak_length">嘴峰長</string>
+    <string name="beak_width">嘴幅</string>
+    <string name="beak_depth">嘴高</string>
+    <string name="tail_length">尾長</string>
+    <string name="tarsus_length">跗蹠長</string>
+    <string name="hand_wing_index">手翼指数</string>
+    <string name="subspecies_title">亜種</string>
+    <string name="show_all_subspecies">亜種をすべて表示（%1$d）</string>
     <string name="license_title">ライセンス情報</string>
     <string name="license_calls">録音 © 各録音者、xeno-canto 経由で共有（CC ライセンス）</string>
     <string name="weight">体重</string>

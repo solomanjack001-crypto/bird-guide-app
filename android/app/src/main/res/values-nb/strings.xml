@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Levevis</string>
     <string name="eco_range">Utbredelsesområde</string>
     <string name="eco_spread">Utbredelsesmønster</string>
+    <string name="morph_title">Morfometri</string>
+    <string name="beak_length">Nebblengde</string>
+    <string name="beak_width">Nebbbredde</string>
+    <string name="beak_depth">Nebbdypde</string>
+    <string name="tail_length">Halelengde</string>
+    <string name="tarsus_length">Tarslengde</string>
+    <string name="hand_wing_index">Håndvingeindeks</string>
+    <string name="subspecies_title">Underarter</string>
+    <string name="show_all_subspecies">Vis alle %1$d underarter</string>
     <string name="license_title">Lisenser</string>
     <string name="license_calls">Opptak © de respektive opptakerne, delt via xeno-canto (CC-lisens)</string>
     <string name="weight">Vekt</string>

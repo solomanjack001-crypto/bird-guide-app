@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Начин живота</string>
     <string name="eco_range">Ареал</string>
     <string name="eco_spread">Образац распрострањености</string>
+    <string name="morph_title">Морфометрија</string>
+    <string name="beak_length">Дужина кљуна</string>
+    <string name="beak_width">Ширина кљуна</string>
+    <string name="beak_depth">Дубина кљуна</string>
+    <string name="tail_length">Дужина репа</string>
+    <string name="tarsus_length">Дужина тарзуса</string>
+    <string name="hand_wing_index">Индекс крила</string>
+    <string name="subspecies_title">Подврсте</string>
+    <string name="show_all_subspecies">Прикажи све подврсте (%1$d)</string>
     <string name="license_title">Licence</string>
     <string name="license_calls">Снимци © њихових сниматеља, дељени преко xeno-canto (CC лиценца)</string>
     <string name="weight">Masa</string>

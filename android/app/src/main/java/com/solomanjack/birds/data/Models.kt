@@ -80,6 +80,14 @@ data class SpeciesDetail(
     val trophicNiche: String?,
     val primaryLifestyle: String?,
     val rangeBreedingRegion: String?,
+    val beakCulmenMm: Double?,
+    val beakWidthMm: Double?,
+    val beakDepthMm: Double?,
+    val handWingIndex: Double?,
+    val tailMm: Double?,
+    val tarsusMm: Double?,
+    val habitatDensity: Int?,
+    val subspecies: List<SubspeciesEntry> = emptyList(),
 ) {
     val rangeDisplay: String?
         get() = if (AppLanguage.isChinese) (rangeZh ?: rangeText) else (rangeText ?: rangeZh)
@@ -105,6 +113,19 @@ data class SpeciesDetail(
 
     val lifestyleText: String?
         get() = ecoLifestyleLabel(primaryLifestyle)
+
+    /** Habitat row: habitat + density qualifier ("森林 · 郁闭"). */
+    val habitatText: String?
+        get() {
+            val hab = if (AppLanguage.isChinese) ecoHabitatLabelZh(habitat) else habitat
+            val den = when (habitatDensity) {
+                1 -> if (AppLanguage.isChinese) "开阔" else "Open"
+                2 -> if (AppLanguage.isChinese) "半开阔" else "Semi-open"
+                3 -> if (AppLanguage.isChinese) "郁闭" else "Dense"
+                else -> null
+            }
+            return listOfNotNull(hab, den).takeIf { it.isNotEmpty() }?.joinToString(" · ")
+        }
 
     /** Spread note （分布特点）: widespread / restricted to one named
      *  place, derived conservatively from the range text (as iOS). */
@@ -183,6 +204,13 @@ data class SpeciesDetail(
             return null
         }
 }
+
+/** One subspecies row (AviList): trinomial name, authority, range prose. */
+data class SubspeciesEntry(
+    val name: String,
+    val authority: String?,
+    val rangeText: String?,
+)
 
 // Eco vocab labels (zh / en), mirroring the iOS string-catalog values.
 private fun ecoDietLabel(raw: String?): String? {

@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">生活方式</string>
     <string name="eco_range">活動範圍</string>
     <string name="eco_spread">分布特點</string>
+    <string name="morph_title">形態數據</string>
+    <string name="beak_length">喙長</string>
+    <string name="beak_width">喙寬</string>
+    <string name="beak_depth">喙深</string>
+    <string name="tail_length">尾長</string>
+    <string name="tarsus_length">跗蹠長</string>
+    <string name="hand_wing_index">手翼指數</string>
+    <string name="subspecies_title">亞種</string>
+    <string name="show_all_subspecies">查看全部 %1$d 個亞種</string>
     <string name="license_title">授權資訊</string>
     <string name="license_calls">錄音 © 各錄音人，經 xeno-canto 分享（CC 授權）</string>
     <string name="weight">體重</string>

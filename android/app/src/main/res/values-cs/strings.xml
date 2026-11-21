@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Způsob života</string>
     <string name="eco_range">Areál výskytu</string>
     <string name="eco_spread">Charakter rozšíření</string>
+    <string name="morph_title">Morfometrie</string>
+    <string name="beak_length">Délka zobáku</string>
+    <string name="beak_width">Šířka zobáku</string>
+    <string name="beak_depth">Hloubka zobáku</string>
+    <string name="tail_length">Délka ocasu</string>
+    <string name="tarsus_length">Délka běháku</string>
+    <string name="hand_wing_index">Index křídla</string>
+    <string name="subspecies_title">Poddruhy</string>
+    <string name="show_all_subspecies">Zobrazit všechny poddruhy (%1$d)</string>
     <string name="license_title">Licence</string>
     <string name="license_calls">Nahrávky © jejich autorů, sdíleno přes xeno-canto (licence CC)</string>
     <string name="weight">Hmotnost</string>

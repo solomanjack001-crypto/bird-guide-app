@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Stile di vita</string>
     <string name="eco_range">Areale</string>
     <string name="eco_spread">Tipo di distribuzione</string>
+    <string name="morph_title">Morfometria</string>
+    <string name="beak_length">Lunghezza del becco</string>
+    <string name="beak_width">Larghezza del becco</string>
+    <string name="beak_depth">Profondità del becco</string>
+    <string name="tail_length">Lunghezza della coda</string>
+    <string name="tarsus_length">Lunghezza del tarso</string>
+    <string name="hand_wing_index">Indice mano-ala</string>
+    <string name="subspecies_title">Sottospecie</string>
+    <string name="show_all_subspecies">Mostra le %1$d sottospecie</string>
     <string name="license_title">Licenze</string>
     <string name="license_calls">Registrazioni © dei rispettivi autori, condivise tramite xeno-canto (licenza CC)</string>
     <string name="weight">Peso</string>

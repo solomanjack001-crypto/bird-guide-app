@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Eluviis</string>
     <string name="eco_range">Levila</string>
     <string name="eco_spread">Leviku iseloom</string>
+    <string name="morph_title">Morfomeetria</string>
+    <string name="beak_length">Noka pikkus</string>
+    <string name="beak_width">Noka laius</string>
+    <string name="beak_depth">Noka sügavus</string>
+    <string name="tail_length">Saba pikkus</string>
+    <string name="tarsus_length">Kanna pikkus</string>
+    <string name="hand_wing_index">Käetiiva indeks</string>
+    <string name="subspecies_title">Alamliigid</string>
+    <string name="show_all_subspecies">Näita kõiki alamliike (%1$d)</string>
     <string name="license_title">Litsentsid</string>
     <string name="license_calls">Salvestised © nende autorid, jagatud xeno-canto kaudu (CC litsents)</string>
     <string name="weight">Kaal</string>

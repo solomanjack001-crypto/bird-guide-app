@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">생활 방식</string>
     <string name="eco_range">활동 범위</string>
     <string name="eco_spread">분포 특징</string>
+    <string name="morph_title">형태 데이터</string>
+    <string name="beak_length">부리 길이</string>
+    <string name="beak_width">부리 너비</string>
+    <string name="beak_depth">부리 깊이</string>
+    <string name="tail_length">꼬리 길이</string>
+    <string name="tarsus_length">부척 길이</string>
+    <string name="hand_wing_index">손날개 지수</string>
+    <string name="subspecies_title">아종</string>
+    <string name="show_all_subspecies">아종 전체 보기 (%1$d)</string>
     <string name="license_title">라이선스 정보</string>
     <string name="license_calls">녹음 © 각 녹음자, xeno-canto를 통해 공유(CC 라이선스)</string>
     <string name="weight">몸무게</string>

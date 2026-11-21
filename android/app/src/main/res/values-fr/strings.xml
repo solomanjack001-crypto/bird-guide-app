@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Mode de vie</string>
     <string name="eco_range">Aire d\'activité</string>
     <string name="eco_spread">Type de répartition</string>
+    <string name="morph_title">Morphométrie</string>
+    <string name="beak_length">Longueur du bec</string>
+    <string name="beak_width">Largeur du bec</string>
+    <string name="beak_depth">Profondeur du bec</string>
+    <string name="tail_length">Longueur de la queue</string>
+    <string name="tarsus_length">Longueur du tarse</string>
+    <string name="hand_wing_index">Indice main-aile</string>
+    <string name="subspecies_title">Sous-espèces</string>
+    <string name="show_all_subspecies">Afficher les %1$d sous-espèces</string>
     <string name="license_title">Licences</string>
     <string name="license_calls">Enregistrements © leurs auteurs, partagés via xeno-canto (licence CC)</string>
     <string name="weight">Poids</string>

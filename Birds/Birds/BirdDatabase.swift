@@ -360,7 +360,12 @@ final class BirdDatabase {
             wingMM: t.flatMap { dbl($0, "wing_mm") },
             tailMM: t.flatMap { dbl($0, "tail_mm") },
             tarsusMM: t.flatMap { dbl($0, "tarsus_mm") },
+            beakCulmenMM: t.flatMap { dbl($0, "beak_culmen_mm") },
+            beakWidthMM: t.flatMap { dbl($0, "beak_width_mm") },
+            beakDepthMM: t.flatMap { dbl($0, "beak_depth_mm") },
+            handWingIndex: t.flatMap { dbl($0, "hand_wing_index") },
             habitat: t.flatMap { str($0, "habitat") },
+            habitatDensity: t.flatMap { dbl($0, "habitat_density") }.map { Int($0) },
             migration: t.flatMap { str($0, "migration") },
             trophicNiche: t.flatMap { str($0, "trophic_niche") },
             trophicLevel: t.flatMap { str($0, "trophic_level") },
@@ -376,6 +381,13 @@ final class BirdDatabase {
             result.xcCount = Int(xc)
         }
         result.photos = photos(for: speciesId)
+        result.subspecies = query(
+            "SELECT name, authority, range_text FROM subspecies WHERE species_id = ? ORDER BY name",
+            [speciesId]).map {
+            Subspecies(name: "\(sum.scientificName) \(str($0, "name") ?? "")",
+                       authority: str($0, "authority"),
+                       rangeText: str($0, "range_text"))
+        }
         return result
     }
 

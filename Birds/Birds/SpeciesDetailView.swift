@@ -15,6 +15,7 @@ struct SpeciesDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var detail: SpeciesDetail?
     @State private var rangeExpanded = false
+    @State private var showAllSubspecies = false
     @State private var photoIndex = 0
     @State private var galleryTouched = false
     @State private var showViewer = false
@@ -28,12 +29,14 @@ struct SpeciesDetailView: View {
                         VStack(alignment: .leading, spacing: 20) {
                             galleryCard(d)
                             avonetGrid(d)
+                            morphGrid(d)
                             // The ID notes exist only in Chinese
                             // (notes_zh); other languages skip the
                             // section instead of showing Chinese text.
                             if let note = d.note, AppLanguage.isChinese { noteSection(note) }
                             ecoSection(d)
                             rangeSection(d)
+                            subspeciesSection(d)
                             callsSection(d)
                             if !d.calls.isEmpty { licenseInfoSection(d) }
                             licenseFooter(d)
@@ -71,6 +74,7 @@ struct SpeciesDetailView: View {
             detail = db.detail(for: id)
             photoIndex = 0
             galleryTouched = false
+            showAllSubspecies = false
         }
         BirdsAPI.prefetchCalls(speciesId: id)
     }
@@ -308,6 +312,49 @@ struct SpeciesDetailView: View {
         }
     }
 
+    // MARK: - Morphometrics （形态数据）
+
+    /// Full AVONET measurement set beyond the headline 4-grid:
+    /// beak (culmen/width/depth), tail, tarsus, hand-wing index.
+    private func morphGrid(_ d: SpeciesDetail) -> some View {
+        let rawCells: [(value: String?, label: LocalizedStringKey)] = [
+            (d.beakCulmenMM.map { String(format: "%.0f mm", $0) }, "喙长"),
+            (d.beakWidthMM.map { String(format: "%.1f mm", $0) }, "喙宽"),
+            (d.beakDepthMM.map { String(format: "%.1f mm", $0) }, "喙深"),
+            (d.tailMM.map { String(format: "%.0f mm", $0) }, "尾长"),
+            (d.tarsusMM.map { String(format: "%.0f mm", $0) }, "跗跖长"),
+            (d.handWingIndex.map { String(format: "%.1f", $0) }, "手翼指数"),
+        ]
+        let cells: [(value: String, label: LocalizedStringKey)] =
+            rawCells.compactMap { pair in pair.value.map { (value: $0, label: pair.label) } }
+        return Group {
+            if cells.count >= 2 {
+                VStack(alignment: .leading, spacing: 6) {
+                    SectionTitle(text: "形态数据")
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())],
+                              spacing: 8) {
+                        ForEach(Array(cells.enumerated()), id: \.offset) { _, cell in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(cell.value)
+                                    .font(.system(size: 15, weight: .bold).monospacedDigit())
+                                    .foregroundStyle(Color.ink)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
+                                Text(cell.label)
+                                    .font(.system(size: 10.5))
+                                    .foregroundStyle(Color.inkSub)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 11)
+                            .glassCard(radius: 18)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     // MARK: - Notes & range
 
     private func noteSection(_ note: FieldNote) -> some View {
@@ -340,6 +387,7 @@ struct SpeciesDetailView: View {
     private func ecoSection(_ d: SpeciesDetail) -> some View {
         let rawRows: [(label: LocalizedStringKey, value: String?)] = [
             ("食性", d.dietText),
+            ("栖息地", d.habitatText),
             ("生活方式", lifestyleLabel(d.primaryLifestyle)),
             ("活动范围", d.realmText),
             ("分布特点", d.spreadNote),
@@ -392,6 +440,51 @@ struct SpeciesDetailView: View {
                             .font(.subheadline)
                             .foregroundStyle(Color.ink)
                             .lineLimit(2)
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - Subspecies （亚种）
+
+    /// Subspecies list (AviList trinomial + authority + range prose).
+    /// Long lists start folded at 8 with a show-all button.
+    private func subspeciesSection(_ d: SpeciesDetail) -> some View {
+        let all = d.subspecies
+        let shown = showAllSubspecies ? all : Array(all.prefix(8))
+        return Group {
+            if !all.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    SectionTitle(text: "亚种")
+                    ForEach(shown) { sub in
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                Text(sub.name)
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(Color.ink)
+                                if let authority = sub.authority {
+                                    Text(authority)
+                                        .font(.caption)
+                                        .foregroundStyle(Color.inkSub)
+                                }
+                            }
+                            if let range = sub.rangeText {
+                                Text(range)
+                                    .font(.caption)
+                                    .foregroundStyle(Color.inkSub)
+                            }
+                        }
+                    }
+                    if all.count > 8, !showAllSubspecies {
+                        Button {
+                            withAnimation { showAllSubspecies = true }
+                        } label: {
+                            Text(String(format: String(localized: "查看全部 %lld 个亚种"), all.count))
+                                .font(.subheadline)
+                                .foregroundStyle(Color.mossDeep)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
             }

@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Életmód</string>
     <string name="eco_range">Elterjedési terület</string>
     <string name="eco_spread">Elterjedési jelleg</string>
+    <string name="morph_title">Morfometria</string>
+    <string name="beak_length">Csőrhossz</string>
+    <string name="beak_width">Csőrszélesség</string>
+    <string name="beak_depth">Csőrmélység</string>
+    <string name="tail_length">Farokhossz</string>
+    <string name="tarsus_length">Csűdhossz</string>
+    <string name="hand_wing_index">Kézszárnyindex</string>
+    <string name="subspecies_title">Alfajok</string>
+    <string name="show_all_subspecies">Összes alfaj mutatása (%1$d)</string>
     <string name="license_title">Licencek</string>
     <string name="license_calls">Felvételek © a felvételkészítők, megosztva a xeno-canto útján (CC licenc)</string>
     <string name="weight">Tömeg</string>

@@ -31,6 +31,15 @@
     <string name="eco_lifestyle">Tryb życia</string>
     <string name="eco_range">Zasięg</string>
     <string name="eco_spread">Charakter zasięgu</string>
+    <string name="morph_title">Morfometria</string>
+    <string name="beak_length">Długość dzioba</string>
+    <string name="beak_width">Szerokość dzioba</string>
+    <string name="beak_depth">Głębokość dzioba</string>
+    <string name="tail_length">Długość ogona</string>
+    <string name="tarsus_length">Długość skoku</string>
+    <string name="hand_wing_index">Wskaźnik skrzydła</string>
+    <string name="subspecies_title">Podgatunki</string>
+    <string name="show_all_subspecies">Pokaż wszystkie podgatunki (%1$d)</string>
     <string name="license_title">Licencje</string>
     <string name="license_calls">Nagrania © ich autorzy, udostępnione przez xeno-canto (licencja CC)</string>
     <string name="weight">Masa</string>
