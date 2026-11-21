@@ -1,17 +1,17 @@
 {
   "pack": "birds-datapack",
-  "version": "1.5.3",
-  "built": "2026-11-20",
+  "version": "1.5.4",
+  "built": "2026-11-21",
   "taxonomy": "AviList v2026",
   "sqlite": {
     "file": "birds.sqlite",
     "size_bytes": 87592960,
-    "sha256": "d22a14dcb746f1d4b60c566d45bb216261a92a92057df9e5f4da90eef15d0ae9"
+    "sha256": "6750d7137ef7c544053d40e3d6150e90f399d3527f69ed8ac9f740a341ef2dec"
   },
   "sqlite_gz": {
     "file": "birds.sqlite.gz",
-    "size_bytes": 24298715,
-    "sha256": "e107ac01d1f9f46d88d59ea8577837b2c1058904064121e71746997ba173e02f"
+    "size_bytes": 24298734,
+    "sha256": "c5dbe9c604e8583b23915cc8961e64db5748e60e14dd5c232d641d7c284d6280"
   },
   "counts": {
     "species": 11011,
