@@ -26,8 +26,10 @@ struct SpeciesSummary: Identifiable, Hashable {
     var callCount: Int = 0
     /// Total recordings on xeno-canto (datapack v1.3+); 0 when unknown.
     var xcCount: Int = 0
-    /// Count shown on cards: XC total when known, else local picks.
-    var displayCallCount: Int { xcCount > 0 ? xcCount : callCount }
+    /// Count shown on cards: what the app can actually list — the
+    /// full list is capped at 30 per species （泉 2026-11-21), so the
+    /// raw XC archive total (thousands) is never displayed.
+    var displayCallCount: Int { xcCount > 0 ? min(xcCount, 30) : callCount }
     var familyZh: String? = nil
     var familyEn: String? = nil
 
@@ -233,6 +235,13 @@ struct SpeciesDetail {
     let callCount: Int
     /// Total recordings of this species on xeno-canto (datapack v1.3+).
     var xcCount: Int? = nil
+    /// Recordings the app can actually list for this species: the XC
+    /// total capped at the 30-per-species list limit （泉 2026-11-21),
+    /// else the pack pick count.
+    var availableCallCount: Int {
+        if let xc = xcCount, xc > 0 { return min(xc, 30) }
+        return callCount
+    }
     /// Real photos for the gallery (datapack v1.5+); empty before that.
     var photos: [BirdPhoto] = []
 

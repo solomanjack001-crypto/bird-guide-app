@@ -44,8 +44,10 @@ data class SpeciesSummary(
     /** Name in the UI language from the pack names table, if any. */
     val nameLocal: String? = null,
 ) {
-    /** iOS displayCallCount: the XC total when known, else pack picks. */
-    val displayCallCount: Int get() = if (xcCount > 0) xcCount else callCount
+    /** iOS displayCallCount: what the app can actually list — the
+     *  full list is capped at 30 per species （泉 2026-11-21), so the
+     *  raw XC archive total (thousands) is never displayed. */
+    val displayCallCount: Int get() = if (xcCount > 0) minOf(xcCount, 30) else callCount
 
     val hasCalls: Boolean get() = callCount > 0
     /** Display name with the same fallback rules as iOS. */

@@ -220,8 +220,9 @@ struct CallRow: View {
     private var thumb: some View {
         ZStack {
             if isActive && audio.isPlaying {
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(Color.playerWell)
+                // No background behind the frame animation （泉
+                // 2026-11-21): just the green bouncing bars, floating
+                // on the row's own surface.
                 WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
                              tinted: Color(hex: 0x74C69D), base: Color(hex: 0x74C69D),
                              animating: true)

@@ -129,12 +129,18 @@ fun PlayerScreen(app: BirdsApp, onBack: () -> Unit) {
         )
         Spacer(Modifier.height(18.dp))
 
-        // Sonogram panel on the dark player well.
+        // Sonogram panel: the dark well backs the sonogram image
+        // only; the frame animation gets NO background （泉
+        // 2026-11-21) — just green bars on the player surface.
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(120.dp)
-                .background(BirdsColors.PlayerWell, RoundedCornerShape(20.dp))
+                .background(
+                    if (call.displaySonoUrl != null) BirdsColors.PlayerWell
+                    else Color.Transparent,
+                    RoundedCornerShape(20.dp),
+                )
                 .clip(RoundedCornerShape(20.dp)),
         ) {
             val sono = call.displaySonoUrl
@@ -158,8 +164,8 @@ fun PlayerScreen(app: BirdsApp, onBack: () -> Unit) {
                 if (isPlaying) {
                     AnimatedSonoBars(
                         seedKey = barSeed, barCount = 56,
-                        tinted = BirdsColors.ochre(dark),
-                        base = Color.White.copy(alpha = 0.28f),
+                        tinted = BirdsColors.moss(dark),
+                        base = Color(0xFF74C69D).copy(alpha = 0.35f),
                         modifier = Modifier.fillMaxSize()
                             .padding(horizontal = 14.dp, vertical = 18.dp),
                         progress = barProgress,
@@ -167,8 +173,8 @@ fun PlayerScreen(app: BirdsApp, onBack: () -> Unit) {
                 } else {
                     SonoBars(
                         seedKey = barSeed, barCount = 56,
-                        tinted = BirdsColors.ochre(dark),
-                        base = Color.White.copy(alpha = 0.28f),
+                        tinted = BirdsColors.moss(dark),
+                        base = Color(0xFF74C69D).copy(alpha = 0.35f),
                         modifier = Modifier.fillMaxSize()
                             .padding(horizontal = 14.dp, vertical = 18.dp),
                         progress = barProgress,

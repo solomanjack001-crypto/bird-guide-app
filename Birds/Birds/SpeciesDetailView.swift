@@ -366,12 +366,12 @@ struct SpeciesDetailView: View {
             HStack(alignment: .firstTextBaseline) {
                 SectionTitle(text: "叫声录音")
                 Spacer()
-                if (d.xcCount ?? d.callCount) > d.calls.count {
+                if d.availableCallCount > d.calls.count {
                     NavigationLink {
                         RecordingsView(db: db, speciesId: speciesId, speciesName: d.summary.displayName,
                                        stickerURL: d.stickerURL)
                     } label: {
-                        Text("共 \((d.xcCount ?? d.callCount).formatted()) 条 ›")
+                        Text("共 \(d.availableCallCount.formatted()) 条 ›")
                             .font(.system(size: 12))
                             .foregroundStyle(Color.inkSub)
                     }
@@ -380,11 +380,6 @@ struct SpeciesDetailView: View {
                         .font(.system(size: 12))
                         .foregroundStyle(Color.inkSub)
                 }
-            }
-            if let xc = d.xcCount, xc > d.callCount {
-                Text("xeno-canto 共收录 \(xc.formatted()) 条 · 精选 \(d.callCount) 条可直接播放")
-                    .font(.caption)
-                    .foregroundStyle(Color.inkSub)
             }
             if d.calls.isEmpty {
                 noCallsCard(d)

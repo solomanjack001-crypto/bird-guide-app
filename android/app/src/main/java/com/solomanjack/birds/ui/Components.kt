@@ -565,7 +565,7 @@ fun iucnLabelText(code: String?): String {
  */
 /** Discrete bar-height levels of the frame loop （泉 2026-11-21:
  *  bouncing-music-note style FRAME animation — heights snap between
- *  levels at 10 fps instead of morphing smoothly). */
+ *  levels, one frame every 200ms, instead of morphing smoothly). */
 private val SONO_LEVELS = floatArrayOf(1f, 0.55f, 0.8f, 0.35f, 0.65f, 0.45f)
 
 /** One seeded bar of the native waveform, drawn identically by the
@@ -615,7 +615,7 @@ fun SonoBars(
 }
 
 /** Frame-animated variant, shown while its recording is playing:
- *  a frame counter advances every 100ms and bar heights snap
+ *  a frame counter advances every 200ms and bar heights snap
  *  between SONO_LEVELS — no interpolation. */
 @Composable
 fun AnimatedSonoBars(
@@ -629,7 +629,7 @@ fun AnimatedSonoBars(
     var frame by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
         while (true) {
-            delay(100)
+            delay(200)
             frame = (frame + 1) % SONO_LEVELS.size
         }
     }
@@ -694,8 +694,14 @@ fun CallRow(
                     .height(30.dp)
                     .clip(RoundedCornerShape(6.dp))
                     .background(
-                        if (!stripPlaying && sonoModel == null) Color(0xFFF2F7F5)
-                        else BirdsColors.PlayerWell
+                        when {
+                            // No background behind the frame
+                            // animation （泉 2026-11-21): just the
+                            // green bouncing bars on the row surface.
+                            stripPlaying -> Color.Transparent
+                            sonoModel == null -> Color(0xFFF2F7F5)
+                            else -> BirdsColors.PlayerWell
+                        }
                     ),
             ) {
                 when {

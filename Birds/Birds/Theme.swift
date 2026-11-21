@@ -343,9 +343,9 @@ struct EQBars: View {
 /// until real spectrograms ship; progress tints the played fraction amber.
 /// With `animating` the bars run a FRAME animation like the bouncing
 /// music-note equalizers （泉 2026-11-21): heights snap between the
-/// discrete `levels` at 10 fps instead of morphing smoothly. Native
-/// drawing, not an animated image — neither platform renders
-/// animated SVG natively.
+/// discrete `levels`, one frame every 200ms, instead of morphing
+/// smoothly. Native drawing, not an animated image — neither
+/// platform renders animated SVG natively.
 struct WaveformView: View {
     let seed: String
     var progress: Double = 0
@@ -359,8 +359,8 @@ struct WaveformView: View {
 
     var body: some View {
         if animating {
-            TimelineView(.periodic(from: .now, by: 0.1)) { ctx in
-                barsView(frame: Int(ctx.date.timeIntervalSinceReferenceDate / 0.1))
+            TimelineView(.periodic(from: .now, by: 0.2)) { ctx in
+                barsView(frame: Int(ctx.date.timeIntervalSinceReferenceDate / 0.2))
             }
         } else {
             barsView(frame: 0)

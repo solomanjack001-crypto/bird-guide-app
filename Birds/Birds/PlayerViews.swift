@@ -109,13 +109,18 @@ struct PlayerView: View {
     private func sonoPanel(_ np: NowPlaying) -> some View {
         GeometryReader { geo in
             ZStack {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(Color.playerWell)
-                // Bars bounce while playing （泉 2026-11-21); for a
-                // non-mirrored recording (no sonogram) they ARE the
-                // panel visual, for a mirrored one they sit under the
-                // sonogram as before.
+                // The dark well backs the sonogram image only; the
+                // frame animation gets NO background （泉 2026-11-21)
+                // — just green bouncing bars on the player surface.
+                if np.sonoURL != nil {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(Color.playerWell)
+                }
                 WaveformView(seed: np.url, progress: progress, barCount: 56,
+                             tinted: np.sonoURL == nil ? Color.moss : Color.ochre,
+                             base: np.sonoURL == nil
+                                 ? Color(hex: 0x74C69D).opacity(0.35)
+                                 : Color.white.opacity(0.28),
                              animating: audio.isPlaying)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 18)
