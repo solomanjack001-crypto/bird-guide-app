@@ -26093,13 +26093,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morphometrics"
+            "value": "Morphology Data"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "形態數據"
+            "value": "形態資料"
           }
         },
         "ja": {
@@ -26117,133 +26117,133 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometría"
+            "value": "Datos morfológicos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morphométrie"
+            "value": "Données morphologiques"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morphometrie"
+            "value": "Morphologiedaten"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometria"
+            "value": "Dados morfológicos"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Морфометрия"
+            "value": "Морфология"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometria"
+            "value": "Dati morfologici"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometrie"
+            "value": "Morfologiegegevens"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometri"
+            "value": "Morfologidata"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometri"
+            "value": "Morfologidata"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometri"
+            "value": "Morfologidata"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometria"
+            "value": "Dane morfologiczne"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Морфометрія"
+            "value": "Морфологія"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometrija"
+            "value": "Morfološki podaci"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometri"
+            "value": "Morfoloji verileri"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometrie"
+            "value": "Morfologická data"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometria"
+            "value": "Morfologické dáta"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometria"
+            "value": "Dades morfològiques"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometria"
+            "value": "Morfologiatiedot"
           }
         },
         "lt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometrija"
+            "value": "Morfologijos duomenys"
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Морфометрија"
+            "value": "Morfološki podaci"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfometria"
+            "value": "Morfológiai adatok"
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morfomeetria"
+            "value": "Morfoloogia andmed"
           }
         }
       }
