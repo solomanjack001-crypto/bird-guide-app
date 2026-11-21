@@ -1,8 +1,11 @@
 package com.solomanjack.birds.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -83,12 +86,36 @@ fun PhotoViewerDialog(
                     Box(
                         Modifier
                             .fillMaxSize()
+                            // NOT detectTransformGestures: it consumes
+                            // single-finger drags even at scale 1, which
+                            // starved the pager — the viewer was stuck
+                            // on the first photo （泉 2026-11-21). This
+                            // loop only consumes (and transforms) when
+                            // a pinch is on screen or the page is
+                            // already zoomed; a plain one-finger swipe
+                            // at scale 1 passes through to the pager.
                             .pointerInput(page) {
-                                detectTransformGestures { _, pan, zoom, _ ->
-                                    val next = (scale * zoom).coerceIn(1f, 5f)
-                                    scale = next
-                                    offset = if (next > 1.01f) offset + pan
-                                             else Offset.Zero
+                                awaitEachGesture {
+                                    awaitFirstDown(requireUnconsumed = false)
+                                    var event = awaitPointerEvent()
+                                    while (event.changes.any { it.pressed }) {
+                                        val twoPointers =
+                                            event.changes.count { it.pressed } >= 2
+                                        if (scale > 1.01f || twoPointers) {
+                                            val next = (scale * event.calculateZoom())
+                                                .coerceIn(1f, 5f)
+                                            scale = next
+                                            offset = if (next > 1.01f) {
+                                                offset + event.calculatePan()
+                                            } else {
+                                                Offset.Zero
+                                            }
+                                            event.changes.forEach {
+                                                if (it.positionChanged()) it.consume()
+                                            }
+                                        }
+                                        event = awaitPointerEvent()
+                                    }
                                 }
                             }
                             .pointerInput(page) {

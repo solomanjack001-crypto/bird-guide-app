@@ -127,15 +127,21 @@ private struct ZoomablePhoto: View {
                         }
                     }
             )
-            .simultaneousGesture(
+            // The pan drag is armed ONLY while zoomed. Left always
+            // on, it swallows every horizontal drag and the TabView
+            // can never page (泉 2026-11-21: viewer stuck on the
+            // first photo). At scale 1 the mask disables it, so
+            // swipes belong to the pager; zoomed in, the drag wins
+            // over the pager and pans the photo.
+            .gesture(
                 DragGesture()
                     .onChanged { value in
-                        guard scale > 1.01 else { return }
                         offset = CGSize(
                             width: lastOffset.width + value.translation.width,
                             height: lastOffset.height + value.translation.height)
                     }
-                    .onEnded { _ in lastOffset = offset }
+                    .onEnded { _ in lastOffset = offset },
+                including: scale > 1.01 ? .all : .none
             )
         }
     }

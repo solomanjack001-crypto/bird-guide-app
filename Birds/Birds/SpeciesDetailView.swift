@@ -159,6 +159,12 @@ struct SpeciesDetailView: View {
             .padding(.top, 16)
             .padding(.bottom, 20)
         }
+        // The photo bleeds flush to the card's top edge; without
+        // this clip its square corners poke past the card's
+        // rounded rim (泉 2026-11-21). Clipping the content here
+        // leaves glassCard's border and shadow — applied after —
+        // untouched.
+        .clipShape(RoundedRectangle(cornerRadius: 30))
         .glassCard(radius: 30)
     }
 
