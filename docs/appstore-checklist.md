@@ -10,6 +10,12 @@
 - [x] 数据包 v1.5.3（内置 + 后台热更新）、双端功能完整（发现 / 图鉴 / 猜叫声 / 我的）
 - [x] 27 语种 UI（上架时商店页本地化优先 15–20 个主力语种——泉 2026-11-20 定）
 
+## 定价与付费（泉 2026-11-22 拍板）
+
+- 模式：免费下载 + IAP 一次性买断解锁全库（非订阅）。**首发价 $4.99，后续涨到 $9.99**。市场对照（2026-11-22 查）：图鉴买断标杆 Sibley Birds $19.99、iBird Pro 订阅 $9.99/年、AI 识别类订阅 $30–60/年、Merlin 等机构系全免费。
+- 免费层：30+ 个常见物种（名单送审前定稿）照片 + 全部录音完整开放；其余物种贴纸与基本资料可见，照片/录音触发付费墙；猜叫声用免费池出题。
+- 第一版不做账号系统：IAP 凭证本地校验 + 恢复购买。跨平台权益同步（如需）留待账号系统立项后再议。
+
 ## 须泉本人办（Bodhi 代办不了）
 
 ### Apple Developer Program 注册步骤
@@ -28,18 +34,22 @@
 - [ ] 商店截图：双端各尺寸（iPhone 6.9"/6.5"、Android 手机），取景：发现页 / 图鉴 / 详情画廊 / 全屏看图 / 猜叫声 / 详情录音
 - [ ] 商店文案定稿（草稿见下，名字定了再收口）
 - [ ] 年龄分级问卷（双端）：无暴力/无赌博/无用户生成内容外发，反馈功能如实申报 → 预期 4+ / Everyone
-- [ ] App 隐私问卷（App Store「App 隐私」+ Play「数据安全」）：不收集数据；反馈内容按「用户内容」如实申报（用户主动提交）
+- [ ] 付费墙 + IAP 接入（双端 StoreKit / Play Billing）：买断 $4.99（首发）解锁全库、恢复购买、30+ 物种免费池名单定稿并落地
+- [ ] 日志管理：App 本地滚动日志 + 崩溃/报错时上传 birds-api 新端点 `/v1/logs`，后台可查
+- [ ] 闪退分析：用商店自带通道（App Store Connect 崩溃报告 + MetricKit / Play Console Android vitals），零第三方 SDK，送审后开通查看
+- [ ] 隐私页改口径：现行「不收集任何数据」须随日志上传与 IAP 上线同步修订（中英双语）
+- [ ] App 隐私问卷（App Store「App 隐私」+ Play「数据安全」）：日志按「诊断数据」申报；反馈内容按「用户内容」申报（用户主动提交）；购买由商店处理、无账号无标识符收集
 - [ ] 第三方素材授权文件包（贴纸 CC BY 署名、数据 MIT/CC、叫声逐条授权清单 licenses.csv）— 审核问 IP 时直接交
 
 ## 商店文案草稿（名字待定，先备内容）
 
 ### 中文
 - 副标题（30 字内）：11,011 种鸟 · 98 万条真实录音
-- 描述要点：全球 11,011 种鸟类图鉴（AviList v2026 分类体系）；9,972 种可听真实野外录音（声谱图同步）；52,000+ 张实拍照片（摄影师署名与许可逐张标注）；按目/科浏览、中文/英文/拉丁名搜索；每日一鸟、猜叫声；收藏与收听历史；数据包内置、离线可用、后台自动更新；27 种界面语言。
+- 描述要点：全球 11,011 种鸟类图鉴（AviList v2026 分类体系）；9,972 种可听真实野外录音；52,000+ 张实拍照片（摄影师署名与许可逐张标注）；按目/科浏览、中文/英文/拉丁名搜索；每日一鸟、猜叫声；收藏与收听历史；数据包内置、离线可用、后台自动更新；27 种界面语言。
 
 ### English
 - Subtitle: 11,011 species · 980k real recordings
-- Description points: a field guide to all 11,011 bird species of the world (AviList v2026 taxonomy); real field recordings for 9,972 species with sonograms; 52,000+ real photos, each credited with its license; browse by order and family, search in English / Chinese / Latin; Daily Bird and a guess-the-call quiz; favorites and listening history; data bundled for offline use with background updates; UI in 27 languages.
+- Description points: a field guide to all 11,011 bird species of the world (AviList v2026 taxonomy); real field recordings for 9,972 species; 52,000+ real photos, each credited with its license; browse by order and family, search in English / Chinese / Latin; Daily Bird and a guess-the-call quiz; favorites and listening history; data bundled for offline use with background updates; UI in 27 languages.
 
 ### 关键词（100 字符内，中/英各一份，送审前定稿）
 鸟类图鉴,观鸟,鸟叫,鸟鸣,认鸟,世界鸟类,bird guide,bird calls,birdsong,field guide,ornithology
