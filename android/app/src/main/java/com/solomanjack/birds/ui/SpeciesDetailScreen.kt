@@ -152,6 +152,22 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
         }
     }
 
+    // Section labels hoisted into the composable body: stringResource()
+    // needs a @Composable context, and the LazyColumn content scope is
+    // not one — computing morph/eco label lists down there fails to
+    // compile. The lists below reference these precomputed labels.
+    val beakLengthLabel = stringResource(R.string.beak_length)
+    val beakWidthLabel = stringResource(R.string.beak_width)
+    val beakDepthLabel = stringResource(R.string.beak_depth)
+    val tailLengthLabel = stringResource(R.string.tail_length)
+    val tarsusLengthLabel = stringResource(R.string.tarsus_length)
+    val handWingIndexLabel = stringResource(R.string.hand_wing_index)
+    val ecoDietLabel = stringResource(R.string.eco_diet)
+    val habitatResLabel = stringResource(R.string.habitat)
+    val ecoLifestyleLabel = stringResource(R.string.eco_lifestyle)
+    val ecoRangeLabel = stringResource(R.string.eco_range)
+    val ecoSpreadLabel = stringResource(R.string.eco_spread)
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = 24.dp),
@@ -368,12 +384,12 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
 
         // Morphometrics （形态数据）: beak / tail / tarsus / hand-wing index.
         val morphCells = listOfNotNull(
-            d.beakCulmenMm?.let { "%.0f mm".format(it) to stringResource(R.string.beak_length) },
-            d.beakWidthMm?.let { "%.1f mm".format(it) to stringResource(R.string.beak_width) },
-            d.beakDepthMm?.let { "%.1f mm".format(it) to stringResource(R.string.beak_depth) },
-            d.tailMm?.let { "%.0f mm".format(it) to stringResource(R.string.tail_length) },
-            d.tarsusMm?.let { "%.0f mm".format(it) to stringResource(R.string.tarsus_length) },
-            d.handWingIndex?.let { "%.1f".format(it) to stringResource(R.string.hand_wing_index) },
+            d.beakCulmenMm?.let { "%.0f mm".format(it) to beakLengthLabel },
+            d.beakWidthMm?.let { "%.1f mm".format(it) to beakWidthLabel },
+            d.beakDepthMm?.let { "%.1f mm".format(it) to beakDepthLabel },
+            d.tailMm?.let { "%.0f mm".format(it) to tailLengthLabel },
+            d.tarsusMm?.let { "%.0f mm".format(it) to tarsusLengthLabel },
+            d.handWingIndex?.let { "%.1f".format(it) to handWingIndexLabel },
         )
         if (morphCells.size >= 2) {
             item {
@@ -439,11 +455,11 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
 
         // Eco profile （生态名片）: templated intro + fact rows (iOS parity).
         val ecoRows = listOfNotNull(
-            d.dietText?.let { stringResource(R.string.eco_diet) to it },
-            d.habitatText?.let { stringResource(R.string.habitat) to it },
-            d.lifestyleText?.let { stringResource(R.string.eco_lifestyle) to it },
-            d.realmText?.let { stringResource(R.string.eco_range) to it },
-            d.spreadNote?.let { stringResource(R.string.eco_spread) to it },
+            d.dietText?.let { ecoDietLabel to it },
+            d.habitatText?.let { habitatResLabel to it },
+            d.lifestyleText?.let { ecoLifestyleLabel to it },
+            d.realmText?.let { ecoRangeLabel to it },
+            d.spreadNote?.let { ecoSpreadLabel to it },
         )
         if (d.ecoIntro != null || ecoRows.isNotEmpty()) {
             item {
