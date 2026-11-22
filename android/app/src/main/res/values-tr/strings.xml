@@ -109,6 +109,14 @@
     <string name="meta_country">Ülke</string>
     <string name="meta_license">Lisans</string>
     <string name="welcome_footer">11.011 kuş türü seni bekliyor</string>
+    <string name="paywall_title">Tam Sürüm</string>
+    <string name="paywall_media_locked">Fotoğraflar ve kayıtlar Tam Sürümün bir parçasıdır</string>
+    <string name="paywall_unlock">Tam Sürümün kilidini aç</string>
+    <string name="paywall_buyout_note">Tek seferlik satın alma. Tüm türlerin kilidini sonsuza dek açın.</string>
+    <string name="paywall_restore">Satın almayı geri yükle</string>
+    <string name="paywall_unavailable">Satın alımlar henüz kullanılamıyor</string>
+    <string name="paywall_unlocked">Tam Sürümün kilidi açıldı</string>
+    <string name="paywall_free_note">Ücretsiz sürüm çıkartmayı ve temel bilgileri içerir</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d kayıt</item>
     </plurals>

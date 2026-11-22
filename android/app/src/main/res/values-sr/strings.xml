@@ -109,6 +109,14 @@
     <string name="meta_country">Земља</string>
     <string name="meta_license">Лиценца</string>
     <string name="welcome_footer">Чека вас 11.011 врста птица</string>
+    <string name="paywall_title">Пуна верзија</string>
+    <string name="paywall_media_locked">Фотографије и снимци су део пуне верзије</string>
+    <string name="paywall_unlock">Откључај пуну верзију</string>
+    <string name="paywall_buyout_note">Једнократна куповина. Откључајте све врсте заувек.</string>
+    <string name="paywall_restore">Врати куповину</string>
+    <string name="paywall_unavailable">Куповине још нису доступне</string>
+    <string name="paywall_unlocked">Пуна верзија је откључана</string>
+    <string name="paywall_free_note">Бесплатна верзија укључује налепницу и основне информације</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d снимака</item>
     </plurals>

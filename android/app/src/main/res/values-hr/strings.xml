@@ -109,6 +109,14 @@
     <string name="meta_country">Zemlja</string>
     <string name="meta_license">Licenca</string>
     <string name="welcome_footer">Čeka vas 11.011 vrsta ptica</string>
+    <string name="paywall_title">Puna verzija</string>
+    <string name="paywall_media_locked">Fotografije i snimke dio su pune verzije</string>
+    <string name="paywall_unlock">Otključaj punu verziju</string>
+    <string name="paywall_buyout_note">Jednokratna kupnja. Otključajte sve vrste zauvijek.</string>
+    <string name="paywall_restore">Vrati kupnju</string>
+    <string name="paywall_unavailable">Kupnje još nisu dostupne</string>
+    <string name="paywall_unlocked">Puna verzija je otključana</string>
+    <string name="paywall_free_note">Besplatna verzija uključuje naljepnicu i osnovne informacije</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d snimaka</item>
     </plurals>

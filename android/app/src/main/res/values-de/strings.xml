@@ -109,6 +109,14 @@
     <string name="meta_country">Land</string>
     <string name="meta_license">Lizenz</string>
     <string name="welcome_footer">11.011 Vogelarten warten auf dich</string>
+    <string name="paywall_title">Vollversion</string>
+    <string name="paywall_media_locked">Fotos und Aufnahmen sind Teil der Vollversion</string>
+    <string name="paywall_unlock">Vollversion freischalten</string>
+    <string name="paywall_buyout_note">Einmaliger Kauf. Alle Arten für immer freischalten.</string>
+    <string name="paywall_restore">Kauf wiederherstellen</string>
+    <string name="paywall_unavailable">Käufe sind noch nicht verfügbar</string>
+    <string name="paywall_unlocked">Vollversion freigeschaltet</string>
+    <string name="paywall_free_note">Die kostenlose Version enthält den Sticker und Basisinfos</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d Aufnahmen</item>
     </plurals>

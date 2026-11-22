@@ -114,4 +114,12 @@
     <string name="meta_country">国家</string>
     <string name="meta_license">许可</string>
     <string name="welcome_footer">共 11,011 种鸟在等你</string>
+    <string name="paywall_title">完整版</string>
+    <string name="paywall_media_locked">照片和录音是完整版内容</string>
+    <string name="paywall_unlock">解锁完整版</string>
+    <string name="paywall_buyout_note">一次性买断，永久解锁全部物种</string>
+    <string name="paywall_restore">恢复购买</string>
+    <string name="paywall_unavailable">暂不可购买</string>
+    <string name="paywall_unlocked">已解锁完整版</string>
+    <string name="paywall_free_note">免费版可查看贴纸与基础资料</string>
 </resources>

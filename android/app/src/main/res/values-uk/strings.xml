@@ -109,6 +109,14 @@
     <string name="meta_country">Країна</string>
     <string name="meta_license">Ліцензія</string>
     <string name="welcome_footer">На вас чекають 11 011 видів птахів</string>
+    <string name="paywall_title">Повна версія</string>
+    <string name="paywall_media_locked">Фотографії та записи є частиною повної версії</string>
+    <string name="paywall_unlock">Розблокувати повну версію</string>
+    <string name="paywall_buyout_note">Разова покупка. Усі види назавжди.</string>
+    <string name="paywall_restore">Відновити покупку</string>
+    <string name="paywall_unavailable">Покупки ще недоступні</string>
+    <string name="paywall_unlocked">Повну версію розблоковано</string>
+    <string name="paywall_free_note">У безкоштовній версії доступні наклейка та основна інформація</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d записів</item>
     </plurals>

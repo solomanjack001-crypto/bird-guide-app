@@ -109,6 +109,14 @@
     <string name="meta_country">País</string>
     <string name="meta_license">Licença</string>
     <string name="welcome_footer">11.011 espécies de aves esperam por você</string>
+    <string name="paywall_title">Versão completa</string>
+    <string name="paywall_media_locked">Fotos e gravações fazem parte da versão completa</string>
+    <string name="paywall_unlock">Desbloquear versão completa</string>
+    <string name="paywall_buyout_note">Compra única. Desbloqueie todas as espécies para sempre.</string>
+    <string name="paywall_restore">Restaurar compra</string>
+    <string name="paywall_unavailable">As compras ainda não estão disponíveis</string>
+    <string name="paywall_unlocked">Versão completa desbloqueada</string>
+    <string name="paywall_free_note">A versão gratuita inclui o adesivo e informações básicas</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d gravações</item>
     </plurals>

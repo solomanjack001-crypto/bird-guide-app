@@ -109,6 +109,14 @@
     <string name="meta_country">Země</string>
     <string name="meta_license">Licence</string>
     <string name="welcome_footer">Čeká na vás 11 011 druhů ptáků</string>
+    <string name="paywall_title">Plná verze</string>
+    <string name="paywall_media_locked">Fotografie a nahrávky jsou součástí plné verze</string>
+    <string name="paywall_unlock">Odemknout plnou verzi</string>
+    <string name="paywall_buyout_note">Jednorázový nákup. Odemkněte všechny druhy navždy.</string>
+    <string name="paywall_restore">Obnovit nákup</string>
+    <string name="paywall_unavailable">Nákupy zatím nejsou k dispozici</string>
+    <string name="paywall_unlocked">Plná verze je odemčena</string>
+    <string name="paywall_free_note">Bezplatná verze obsahuje samolepku a základní informace</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d nahrávek</item>
     </plurals>

@@ -109,6 +109,14 @@
     <string name="meta_country">Pays</string>
     <string name="meta_license">Licence</string>
     <string name="welcome_footer">11 011 espèces d\'oiseaux vous attendent</string>
+    <string name="paywall_title">Version complète</string>
+    <string name="paywall_media_locked">Les photos et les enregistrements font partie de la version complète</string>
+    <string name="paywall_unlock">Débloquer la version complète</string>
+    <string name="paywall_buyout_note">Achat unique. Débloquez toutes les espèces pour toujours.</string>
+    <string name="paywall_restore">Restaurer l\'achat</string>
+    <string name="paywall_unavailable">Les achats ne sont pas encore disponibles</string>
+    <string name="paywall_unlocked">Version complète débloquée</string>
+    <string name="paywall_free_note">La version gratuite comprend l\'autocollant et les infos de base</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d enregistrements</item>
     </plurals>

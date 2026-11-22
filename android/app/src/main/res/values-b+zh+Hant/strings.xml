@@ -109,6 +109,14 @@
     <string name="meta_country">國家</string>
     <string name="meta_license">授權</string>
     <string name="welcome_footer">共 11,011 種鳥在等你</string>
+    <string name="paywall_title">完整版</string>
+    <string name="paywall_media_locked">照片和錄音是完整版內容</string>
+    <string name="paywall_unlock">解鎖完整版</string>
+    <string name="paywall_buyout_note">一次性買斷，永久解鎖全部物種</string>
+    <string name="paywall_restore">恢復購買</string>
+    <string name="paywall_unavailable">暫不可購買</string>
+    <string name="paywall_unlocked">已解鎖完整版</string>
+    <string name="paywall_free_note">免費版可查看貼紙與基礎資料</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d 條錄音</item>
     </plurals>

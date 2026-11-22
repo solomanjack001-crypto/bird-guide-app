@@ -109,6 +109,14 @@
     <string name="meta_country">Riik</string>
     <string name="meta_license">Litsents</string>
     <string name="welcome_footer">Sind ootab 11 011 linnuliiki</string>
+    <string name="paywall_title">Täisversioon</string>
+    <string name="paywall_media_locked">Fotod ja salvestised on täisversiooni osa</string>
+    <string name="paywall_unlock">Ava täisversioon</string>
+    <string name="paywall_buyout_note">Ühekordne ost. Ava kõik liigid igaveseks.</string>
+    <string name="paywall_restore">Taasta ost</string>
+    <string name="paywall_unavailable">Ostud pole veel saadaval</string>
+    <string name="paywall_unlocked">Täisversioon on avatud</string>
+    <string name="paywall_free_note">Tasuta versioon sisaldab kleebist ja põhiteavet</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d salvestist</item>
     </plurals>

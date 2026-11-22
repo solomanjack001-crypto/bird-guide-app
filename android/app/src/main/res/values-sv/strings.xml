@@ -109,6 +109,14 @@
     <string name="meta_country">Land</string>
     <string name="meta_license">Licens</string>
     <string name="welcome_footer">11 011 fågelarter väntar på dig</string>
+    <string name="paywall_title">Fullversion</string>
+    <string name="paywall_media_locked">Foton och inspelningar ingår i fullversionen</string>
+    <string name="paywall_unlock">Lås upp fullversionen</string>
+    <string name="paywall_buyout_note">Engångsköp. Lås upp alla arter för alltid.</string>
+    <string name="paywall_restore">Återställ köp</string>
+    <string name="paywall_unavailable">Köp är inte tillgängliga ännu</string>
+    <string name="paywall_unlocked">Fullversionen är upplåst</string>
+    <string name="paywall_free_note">Gratisversionen innehåller klistermärket och grundinfo</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d inspelningar</item>
     </plurals>

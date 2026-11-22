@@ -109,6 +109,14 @@
     <string name="meta_country">국가</string>
     <string name="meta_license">라이선스</string>
     <string name="welcome_footer">11,011종의 새가 기다리고 있어요</string>
+    <string name="paywall_title">전체 버전</string>
+    <string name="paywall_media_locked">사진과 녹음은 전체 버전 콘텐츠입니다</string>
+    <string name="paywall_unlock">전체 버전 잠금 해제</string>
+    <string name="paywall_buyout_note">일회성 구매로 모든 종을 영구히 잠금 해제</string>
+    <string name="paywall_restore">구매 복원</string>
+    <string name="paywall_unavailable">아직 구매할 수 없습니다</string>
+    <string name="paywall_unlocked">전체 버전이 잠금 해제되었습니다</string>
+    <string name="paywall_free_note">무료 버전에서는 스티커와 기본 정보를 볼 수 있습니다</string>
     <plurals name="recordings_count">
         <item quantity="other">녹음 %1$d개</item>
     </plurals>

@@ -109,6 +109,14 @@
     <string name="meta_country">País</string>
     <string name="meta_license">Llicència</string>
     <string name="welcome_footer">T\'esperen 11.011 espècies d\'ocells</string>
+    <string name="paywall_title">Versió completa</string>
+    <string name="paywall_media_locked">Les fotos i els enregistraments formen part de la versió completa</string>
+    <string name="paywall_unlock">Desbloqueja la versió completa</string>
+    <string name="paywall_buyout_note">Compra única. Desbloqueja totes les espècies per sempre.</string>
+    <string name="paywall_restore">Restaura la compra</string>
+    <string name="paywall_unavailable">Les compres encara no estan disponibles</string>
+    <string name="paywall_unlocked">La versió completa està desbloquejada</string>
+    <string name="paywall_free_note">La versió gratuïta inclou l\'adhesiu i la informació bàsica</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d enregistraments</item>
     </plurals>

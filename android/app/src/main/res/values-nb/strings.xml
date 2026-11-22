@@ -109,6 +109,14 @@
     <string name="meta_country">Land</string>
     <string name="meta_license">Lisens</string>
     <string name="welcome_footer">11 011 fuglearter venter på deg</string>
+    <string name="paywall_title">Fullversjon</string>
+    <string name="paywall_media_locked">Bilder og opptak er en del av fullversjonen</string>
+    <string name="paywall_unlock">Lås opp fullversjonen</string>
+    <string name="paywall_buyout_note">Engangskjøp. Lås opp alle arter for alltid.</string>
+    <string name="paywall_restore">Gjenopprett kjøp</string>
+    <string name="paywall_unavailable">Kjøp er ikke tilgjengelig ennå</string>
+    <string name="paywall_unlocked">Fullversjonen er låst opp</string>
+    <string name="paywall_free_note">Gratisversjonen inkluderer klistremerket og grunnleggende info</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d opptak</item>
     </plurals>

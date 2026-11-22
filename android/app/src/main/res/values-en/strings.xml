@@ -112,4 +112,12 @@
     <string name="meta_country">Country</string>
     <string name="meta_license">License</string>
     <string name="welcome_footer">11,011 bird species are waiting for you</string>
+    <string name="paywall_title">Full Version</string>
+    <string name="paywall_media_locked">Photos and recordings are part of the Full Version</string>
+    <string name="paywall_unlock">Unlock Full Version</string>
+    <string name="paywall_buyout_note">One-time purchase. Unlock all species forever.</string>
+    <string name="paywall_restore">Restore Purchase</string>
+    <string name="paywall_unavailable">Purchases are not available yet</string>
+    <string name="paywall_unlocked">Full Version Unlocked</string>
+    <string name="paywall_free_note">The free version includes the sticker and basic info</string>
 </resources>

@@ -109,6 +109,14 @@
     <string name="meta_country">Ország</string>
     <string name="meta_license">Licenc</string>
     <string name="welcome_footer">11 011 madárfaj vár rád</string>
+    <string name="paywall_title">Teljes verzió</string>
+    <string name="paywall_media_locked">A fotók és hangfelvételek a teljes verzió részei</string>
+    <string name="paywall_unlock">Teljes verzió feloldása</string>
+    <string name="paywall_buyout_note">Egyszeri vásárlás. Oldja fel az összes fajt örökre.</string>
+    <string name="paywall_restore">Vásárlás visszaállítása</string>
+    <string name="paywall_unavailable">A vásárlások még nem érhetők el</string>
+    <string name="paywall_unlocked">A teljes verzió feloldva</string>
+    <string name="paywall_free_note">Az ingyenes verzió tartalmazza a matricát és az alapinformációkat</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d felvétel</item>
     </plurals>

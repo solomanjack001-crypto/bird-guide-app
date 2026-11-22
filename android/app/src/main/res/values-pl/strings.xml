@@ -109,6 +109,14 @@
     <string name="meta_country">Kraj</string>
     <string name="meta_license">Licencja</string>
     <string name="welcome_footer">Czeka na ciebie 11 011 gatunków ptaków</string>
+    <string name="paywall_title">Pełna wersja</string>
+    <string name="paywall_media_locked">Zdjęcia i nagrania są częścią pełnej wersji</string>
+    <string name="paywall_unlock">Odblokuj pełną wersję</string>
+    <string name="paywall_buyout_note">Jednorazowy zakup. Odblokuj wszystkie gatunki na zawsze.</string>
+    <string name="paywall_restore">Przywróć zakup</string>
+    <string name="paywall_unavailable">Zakupy nie są jeszcze dostępne</string>
+    <string name="paywall_unlocked">Pełna wersja odblokowana</string>
+    <string name="paywall_free_note">Wersja darmowa zawiera naklejkę i podstawowe informacje</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d nagrań</item>
     </plurals>

@@ -109,6 +109,14 @@
     <string name="meta_country">Paese</string>
     <string name="meta_license">Licenza</string>
     <string name="welcome_footer">Ti aspettano 11.011 specie di uccelli</string>
+    <string name="paywall_title">Versione completa</string>
+    <string name="paywall_media_locked">Foto e registrazioni fanno parte della versione completa</string>
+    <string name="paywall_unlock">Sblocca la versione completa</string>
+    <string name="paywall_buyout_note">Acquisto unico. Sblocca tutte le specie per sempre.</string>
+    <string name="paywall_restore">Ripristina acquisto</string>
+    <string name="paywall_unavailable">Gli acquisti non sono ancora disponibili</string>
+    <string name="paywall_unlocked">Versione completa sbloccata</string>
+    <string name="paywall_free_note">La versione gratuita include l\'adesivo e le informazioni di base</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d registrazioni</item>
     </plurals>

@@ -109,6 +109,14 @@
     <string name="meta_country">Maa</string>
     <string name="meta_license">Lisenssi</string>
     <string name="welcome_footer">11 011 lintulajia odottaa sinua</string>
+    <string name="paywall_title">Täysversio</string>
+    <string name="paywall_media_locked">Valokuvat ja äänitteet ovat osa täysversiota</string>
+    <string name="paywall_unlock">Avaa täysversio</string>
+    <string name="paywall_buyout_note">Kertamaksu. Avaa kaikki lajit pysyvästi.</string>
+    <string name="paywall_restore">Palauta ostos</string>
+    <string name="paywall_unavailable">Ostot eivät ole vielä käytettävissä</string>
+    <string name="paywall_unlocked">Täysversio on avattu</string>
+    <string name="paywall_free_note">Ilmaisversio sisältää tarran ja perustiedot</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d äänitettä</item>
     </plurals>

@@ -109,6 +109,14 @@
     <string name="meta_country">国</string>
     <string name="meta_license">ライセンス</string>
     <string name="welcome_footer">11,011種の鳥があなたを待っています</string>
+    <string name="paywall_title">完全版</string>
+    <string name="paywall_media_locked">写真と録音は完全版のコンテンツです</string>
+    <string name="paywall_unlock">完全版をアンロック</string>
+    <string name="paywall_buyout_note">一度だけの購入で、全種を永久にアンロック</string>
+    <string name="paywall_restore">購入を復元</string>
+    <string name="paywall_unavailable">現在は購入できません</string>
+    <string name="paywall_unlocked">完全版はアンロック済みです</string>
+    <string name="paywall_free_note">無料版ではステッカーと基本情報が見られます</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d件の録音</item>
     </plurals>

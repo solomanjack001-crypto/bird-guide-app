@@ -109,6 +109,14 @@
     <string name="meta_country">Šalis</string>
     <string name="meta_license">Licencija</string>
     <string name="welcome_footer">Jūsų laukia 11 011 paukščių rūšių</string>
+    <string name="paywall_title">Pilna versija</string>
+    <string name="paywall_media_locked">Nuotraukos ir įrašai yra pilnos versijos dalis</string>
+    <string name="paywall_unlock">Atrakinti pilną versiją</string>
+    <string name="paywall_buyout_note">Vienkartinis pirkimas. Atrakinkite visas rūšis visam laikui.</string>
+    <string name="paywall_restore">Atkurti pirkinį</string>
+    <string name="paywall_unavailable">Pirkimai dar negalimi</string>
+    <string name="paywall_unlocked">Pilna versija atrakinta</string>
+    <string name="paywall_free_note">Nemokamoje versijoje yra lipdukas ir pagrindinė informacija</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d įrašų</item>
     </plurals>

@@ -109,6 +109,14 @@
     <string name="meta_country">Krajina</string>
     <string name="meta_license">Licencia</string>
     <string name="welcome_footer">Čaká na vás 11 011 druhov vtákov</string>
+    <string name="paywall_title">Plná verzia</string>
+    <string name="paywall_media_locked">Fotografie a nahrávky sú súčasťou plnej verzie</string>
+    <string name="paywall_unlock">Odomknúť plnú verziu</string>
+    <string name="paywall_buyout_note">Jednorazový nákup. Odomknite všetky druhy navždy.</string>
+    <string name="paywall_restore">Obnoviť nákup</string>
+    <string name="paywall_unavailable">Nákupy zatiaľ nie sú k dispozícii</string>
+    <string name="paywall_unlocked">Plná verzia je odomknutá</string>
+    <string name="paywall_free_note">Bezplatná verzia obsahuje nálepku a základné informácie</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d nahrávok</item>
     </plurals>

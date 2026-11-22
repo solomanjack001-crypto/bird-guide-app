@@ -109,6 +109,14 @@
     <string name="meta_country">Land</string>
     <string name="meta_license">Licentie</string>
     <string name="welcome_footer">Er wachten 11.011 vogelsoorten op je</string>
+    <string name="paywall_title">Volledige versie</string>
+    <string name="paywall_media_locked">Foto\'s en opnamen maken deel uit van de volledige versie</string>
+    <string name="paywall_unlock">Volledige versie ontgrendelen</string>
+    <string name="paywall_buyout_note">Eenmalige aankoop. Ontgrendel alle soorten voor altijd.</string>
+    <string name="paywall_restore">Aankoop herstellen</string>
+    <string name="paywall_unavailable">Aankopen zijn nog niet beschikbaar</string>
+    <string name="paywall_unlocked">Volledige versie ontgrendeld</string>
+    <string name="paywall_free_note">De gratis versie bevat de sticker en basisinformatie</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d opnamen</item>
     </plurals>

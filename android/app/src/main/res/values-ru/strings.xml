@@ -109,6 +109,14 @@
     <string name="meta_country">Страна</string>
     <string name="meta_license">Лицензия</string>
     <string name="welcome_footer">Вас ждут 11 011 видов птиц</string>
+    <string name="paywall_title">Полная версия</string>
+    <string name="paywall_media_locked">Фотографии и записи входят в полную версию</string>
+    <string name="paywall_unlock">Разблокировать полную версию</string>
+    <string name="paywall_buyout_note">Разовая покупка. Все виды навсегда.</string>
+    <string name="paywall_restore">Восстановить покупку</string>
+    <string name="paywall_unavailable">Покупки пока недоступны</string>
+    <string name="paywall_unlocked">Полная версия разблокирована</string>
+    <string name="paywall_free_note">В бесплатной версии доступны наклейка и основная информация</string>
     <plurals name="recordings_count">
         <item quantity="other">%1$d записей</item>
     </plurals>
