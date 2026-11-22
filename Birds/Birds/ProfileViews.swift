@@ -9,6 +9,8 @@ struct MineView: View {
     @EnvironmentObject var favorites: FavoritesStore
     @EnvironmentObject var pack: DataPackManager
     @EnvironmentObject var audio: AudioPlayer
+    @EnvironmentObject var entitlement: EntitlementStore
+    @State private var showPaywall = false
     @Environment(\.requestReview) private var requestReview
     @AppStorage("appearance") private var appearance = 0
     @AppStorage("stats.heardCount") private var heardCount = 0
@@ -25,8 +27,10 @@ struct MineView: View {
                     statsRow
                         .padding(.top, 14)
                     favoritesSection
-                    rowsCard
+                    fullVersionCard
                         .padding(.top, 18)
+                    rowsCard
+                        .padding(.top, 14)
                     appearanceCard
                         .padding(.top, 14)
                     aboutCard
@@ -37,6 +41,7 @@ struct MineView: View {
             }
             .paperBackground()
             .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $showPaywall) { PaywallView() }
             .onAppear {
                 // Rating trigger B calm moment: claim the pending
                 // 10-species milestone prompt when the user lands on
@@ -171,6 +176,26 @@ struct MineView: View {
                 .padding(.top, 14)
             }
         }
+    }
+
+    // MARK: - Full version
+
+    /// Paywall entry: locked users get a tappable row into the
+    /// purchase sheet; owners see a plain status row.
+    private var fullVersionCard: some View {
+        VStack(spacing: 0) {
+            if entitlement.unlocked {
+                row(icon: "checkmark.seal.fill", title: "已解锁完整版", trailing: "")
+            } else {
+                Button {
+                    showPaywall = true
+                } label: {
+                    row(icon: "lock.fill", title: "解锁完整版", trailing: "")
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .glassCard(radius: 20)
     }
 
     // MARK: - Rows

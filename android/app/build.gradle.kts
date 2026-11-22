@@ -79,6 +79,10 @@ dependencies {
     // Audio: Media3 ExoPlayer (streaming from our own server mirrors)
     implementation("androidx.media3:media3-exoplayer:1.5.1")
 
+    // Payments: Play Billing for the one-time full-version buyout
+    // (paywall phase 1, 2026-11-22; product "alcedo_full")
+    implementation("com.android.billingclient:billing:7.1.1")
+
     // Images: Glide (memory + disk cache, downsampling)
     implementation("com.github.bumptech.glide:glide:4.16.0")
 

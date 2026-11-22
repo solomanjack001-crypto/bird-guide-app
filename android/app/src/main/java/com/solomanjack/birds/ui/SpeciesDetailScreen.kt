@@ -30,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.getValue
@@ -59,6 +60,7 @@ import com.solomanjack.birds.data.SpeciesSummary
 import com.solomanjack.birds.data.BirdPhoto
 import com.solomanjack.birds.data.BirdsApi
 import com.solomanjack.birds.data.FavoritesStore
+import com.solomanjack.birds.data.FreeTier
 import com.solomanjack.birds.data.NotesZh
 import com.solomanjack.birds.data.SpeciesDetail
 import com.solomanjack.birds.theme.BirdsColors
@@ -89,6 +91,14 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
     // Full-screen photo viewer (泉 2026-11-20): tap a gallery
     // slide to open it large; null = closed.
     var viewerIndex by remember { mutableStateOf<Int?>(null) }
+    // Paywall gate （付费墙第一期，泉 2026-11-22): non-free species
+    // stay locked until the full version is bought — gallery shows
+    // the sticker only, recordings are replaced by the lock card,
+    // and nothing here may hand a recording to the player.
+    val unlocked by app.entitlements.unlocked.collectAsState()
+    val locked = !FreeTier.isFree(speciesId) && !unlocked
+    val galleryPhotos = if (locked) emptyList() else photos
+    var showPaywall by remember { mutableStateOf(false) }
     // Page-scoped playback （泉 2026-11-20): leaving this species
     // page pauses its recording — except when heading into the
     // full player, which is the same playback session continued.
@@ -135,8 +145,9 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
         }
         detail = d
         // Proactively fetch the full recording list too, instead of
-        // waiting for a tap on "all recordings".
-        if (d != null && d.summary.xcCount > picks.size) {
+        // waiting for a tap on "all recordings". Skipped while
+        // locked: the recordings section is gated off entirely.
+        if (d != null && !locked && d.summary.xcCount > picks.size) {
             loadAllCalls()
         }
     }
@@ -188,7 +199,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                 radius = 30,
             ) {
                 Column(Modifier.fillMaxWidth()) {
-                    if (photos.isEmpty()) {
+                    if (galleryPhotos.isEmpty()) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -201,7 +212,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                     } else {
                         // Gallery (iOS parity): real photos first,
                         // the sticker as the final slide.
-                        val pagerState = rememberPagerState { photos.size + 1 }
+                        val pagerState = rememberPagerState { galleryPhotos.size + 1 }
                         Box(Modifier.fillMaxWidth()) {
                             HorizontalPager(
                                 state = pagerState,
@@ -210,15 +221,15 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                                     .height(236.dp)
                                     .clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)),
                             ) { page ->
-                                if (page < photos.size) {
+                                if (page < galleryPhotos.size) {
                                     GlideImage(
-                                        model = photos[page].url,
+                                        model = galleryPhotos[page].url,
                                         contentDescription = null,
                                         modifier = Modifier
                                             .fillMaxSize()
                                             .clickable { viewerIndex = page },
                                         contentScale = ContentScale.Crop,
-                                        seed = photos[page].url,
+                                        seed = galleryPhotos[page].url,
                                         placeholderRatio = 0.70f,
                                         showRetry = true,
                                     )
@@ -234,7 +245,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                                 }
                             }
                             Text(
-                                "${pagerState.currentPage + 1} / ${photos.size + 1}",
+                                "${pagerState.currentPage + 1} / ${galleryPhotos.size + 1}",
                                 fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
                                 color = Color.White,
                                 modifier = Modifier
@@ -248,8 +259,8 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                             )
                         }
                         val cur = pagerState.currentPage
-                        if (cur < photos.size) {
-                            val parts = photos[cur].creditParts
+                        if (cur < galleryPhotos.size) {
+                            val parts = galleryPhotos[cur].creditParts
                             Text(
                                 if (parts.isEmpty()) stringResource(R.string.photo)
                                 else "${stringResource(R.string.photo)} \u00B7 $parts",
@@ -293,6 +304,16 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                         }
                     }
                 }
+            }
+        }
+
+        // Paywall: lock card directly under the gallery while locked.
+        if (locked) {
+            item {
+                MediaLockedCard(
+                    onUnlock = { showPaywall = true },
+                    modifier = Modifier.padding(top = 10.dp),
+                )
             }
         }
 
@@ -516,59 +537,72 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
             }
         }
 
-        item {
-            Row(
-                modifier = Modifier.padding(top = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                SectionTitle(stringResource(R.string.recordings), Modifier.weight(1f))
-                Text(
-                    pluralStringResource(R.plurals.recordings_count, sp.displayCallCount, sp.displayCallCount),
-                    fontSize = 12.sp, color = BirdsColors.inkSub(dark),
+        if (locked) {
+            // Recordings are full-version content: while locked the
+            // whole section collapses into the same lock card — no
+            // rows, no play entry points, nothing handed to the
+            // player or preloaded by it.
+            item {
+                MediaLockedCard(
+                    onUnlock = { showPaywall = true },
+                    modifier = Modifier.padding(top = 12.dp),
                 )
             }
-        }
-
-        val fullList = allCalls ?: picks
-        val shown = fullList.take(displayCount)
-        items(shown, key = { it.id }) { call ->
-            CallRow(
-                call, player, sp.displayName,
-                onPlay = { player.playCall(it, sp.displayName) },
-                onOpenPlayer = {
-                    leavingForPlayer = true
-                    onOpenPlayer(it, sp)
-                },
-            )
-        }
-
-        val hasMoreToShow = displayCount < fullList.size ||
-            (allCalls == null && sp.xcCount > picks.size)
-        if (hasMoreToShow) {
+        } else {
             item {
-                GlassCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(enabled = !loadingAll) {
-                            if (allCalls == null) {
-                                scope.launch { loadAllCalls() }
-                            } else {
-                                displayCount += 50
-                            }
-                        },
-                    radius = 22,
+                Row(
+                    modifier = Modifier.padding(top = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Box(
+                    SectionTitle(stringResource(R.string.recordings), Modifier.weight(1f))
+                    Text(
+                        pluralStringResource(R.plurals.recordings_count, sp.displayCallCount, sp.displayCallCount),
+                        fontSize = 12.sp, color = BirdsColors.inkSub(dark),
+                    )
+                }
+            }
+
+            val fullList = allCalls ?: picks
+            val shown = fullList.take(displayCount)
+            items(shown, key = { it.id }) { call ->
+                CallRow(
+                    call, player, sp.displayName,
+                    onPlay = { player.playCall(it, sp.displayName) },
+                    onOpenPlayer = {
+                        leavingForPlayer = true
+                        onOpenPlayer(it, sp)
+                    },
+                )
+            }
+
+            val hasMoreToShow = displayCount < fullList.size ||
+                (allCalls == null && sp.xcCount > picks.size)
+            if (hasMoreToShow) {
+                item {
+                    GlassCard(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(44.dp),
-                        contentAlignment = Alignment.Center,
+                            .clickable(enabled = !loadingAll) {
+                                if (allCalls == null) {
+                                    scope.launch { loadAllCalls() }
+                                } else {
+                                    displayCount += 50
+                                }
+                            },
+                        radius = 22,
                     ) {
-                        Text(
-                            if (loadingAll) "…" else stringResource(R.string.load_more),
-                            fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                            color = BirdsColors.mossDeep(dark),
-                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(44.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                if (loadingAll) "…" else stringResource(R.string.load_more),
+                                fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                                color = BirdsColors.mossDeep(dark),
+                            )
+                        }
                     }
                 }
             }
@@ -596,11 +630,14 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
     }
     viewerIndex?.let { start ->
         PhotoViewerDialog(
-            photos = photos,
+            photos = galleryPhotos,
             stickerUrl = detail?.summary?.stickerUrl ?: "",
             startIndex = start,
             onClose = { viewerIndex = null },
         )
+    }
+    if (showPaywall) {
+        PaywallDialog(app = app, onDismiss = { showPaywall = false })
     }
 }
 

@@ -12,6 +12,7 @@ struct SpeciesDetailView: View {
     let speciesId: String
     @EnvironmentObject var favorites: FavoritesStore
     @EnvironmentObject var audio: AudioPlayer
+    @EnvironmentObject var entitlement: EntitlementStore
     @Environment(\.dismiss) private var dismiss
     @State private var detail: SpeciesDetail?
     @State private var rangeExpanded = false
@@ -19,6 +20,14 @@ struct SpeciesDetailView: View {
     @State private var photoIndex = 0
     @State private var galleryTouched = false
     @State private var showViewer = false
+    @State private var showPaywall = false
+
+    /// Paywall gate （泉 2026-11-22): species outside the free
+    /// tier keep photos + recordings locked until the full
+    /// version is bought; sticker and all text data stay open.
+    private var isLocked: Bool {
+        !FreeTier.isFree(speciesId) && !entitlement.unlocked
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -28,6 +37,7 @@ struct SpeciesDetailView: View {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 20) {
                             galleryCard(d)
+                            if isLocked { lockedCard }
                             avonetGrid(d)
                             morphGrid(d)
                             // The ID notes exist only in Chinese
@@ -37,7 +47,14 @@ struct SpeciesDetailView: View {
                             ecoSection(d)
                             rangeSection(d)
                             subspeciesSection(d)
-                            callsSection(d)
+                            // Locked: the whole calls section is
+                            // replaced by the lock card — no rows,
+                            // no recordings link, no playback entry.
+                            if isLocked {
+                                lockedCard
+                            } else {
+                                callsSection(d)
+                            }
                             if !d.calls.isEmpty { licenseInfoSection(d) }
                             licenseFooter(d)
                         }
@@ -51,6 +68,7 @@ struct SpeciesDetailView: View {
             }
         }
         .paperBackground()
+        .sheet(isPresented: $showPaywall) { PaywallView() }
         .toolbar(.hidden, for: .navigationBar)
         // Immersive detail （泉 2026-11-20): no bottom tab bar here.
         .toolbar(.hidden, for: .tabBar)
@@ -175,7 +193,9 @@ struct SpeciesDetailView: View {
 
     @ViewBuilder
     private func galleryMedia(_ d: SpeciesDetail) -> some View {
-        if !d.photos.isEmpty {
+        // Locked species never enter the photo carousel: they
+        // fall into the sticker-only branch below.
+        if !d.photos.isEmpty, !isLocked {
             // Slides: the real photos first, the sticker as the final
             // slide (泉 2026-11-19: the sticker stays in the carousel
             // once photos land, it is not replaced by them).
@@ -249,19 +269,23 @@ struct SpeciesDetailView: View {
                                 startIndex: photoIndex)
             }
         } else {
-            // No photos in the pack yet: the sticker is the single slide.
+            // No photos in the pack yet (or species locked): the
+            // sticker is the single slide. Locked species pass an
+            // empty photo list to the viewer so no photo can leak
+            // through the full-screen cover either.
             CutoutView(urlString: d.stickerURL, height: 190)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)
                 .onTapGesture { showViewer = true }
                 .fullScreenCover(isPresented: $showViewer) {
-                    PhotoViewerView(photos: d.photos, stickerURL: d.stickerURL,
+                    PhotoViewerView(photos: isLocked ? [] : d.photos, stickerURL: d.stickerURL,
                                     startIndex: 0)
                 }
         }
     }
 
     private func creditLine(_ d: SpeciesDetail) -> String {
+        if isLocked { return "" }
         if !d.photos.isEmpty, d.photos.indices.contains(photoIndex) {
             return d.photos[photoIndex].creditLine
         }
@@ -489,6 +513,35 @@ struct SpeciesDetailView: View {
                 }
             }
         }
+    }
+
+    // MARK: - Paywall lock card
+
+    /// Shown twice on a locked species page: under the gallery
+    /// and in place of the whole calls section.
+    private var lockedCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("照片和录音是完整版内容", systemImage: "lock.fill")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Color.ink)
+            Text("免费版可查看贴纸与基础资料")
+                .font(.caption)
+                .foregroundStyle(Color.inkSub)
+            Button {
+                showPaywall = true
+            } label: {
+                Text("解锁完整版")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 11)
+                    .background(LinearGradient.cta, in: Capsule())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCard(radius: 20)
     }
 
     // MARK: - Calls
