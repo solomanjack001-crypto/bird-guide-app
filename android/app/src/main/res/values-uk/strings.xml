@@ -49,7 +49,6 @@
     <string name="range_title">Ареал</string>
     <string name="recordings">Запис</string>
     <string name="all_recordings">Усі записи</string>
-    <string name="sticker_credit">Наліпка © huashu-bird-sticker (Huashu) · CC BY 4.0</string>
     <string name="play">Відтворити</string>
     <string name="pause">Пауза</string>
     <string name="load_failed">Помилка завантаження</string>
@@ -97,7 +96,7 @@
     <string name="profile_empty_favorites">Ще немає обраного — натисніть сердечко на сторінці виду</string>
     <string name="profile_empty_history">Ви ще нічого не слухали — послухайте спів птахів</string>
     <string name="profile_about_title">Про застосунок і джерела даних</string>
-    <string name="profile_about_body">Таксономія та поширення: AviList v2026 (CC BY 4.0); назви: IOC World Bird List v15.2 (CC BY 3.0); виміри та екологія: AVONET (CC BY 4.0); записи: учасники xeno-canto та iNaturalist (ліцензії CC зазначено біля кожного запису); фото: Wikimedia Commons та iNaturalist (відповідні ліцензії CC); стікери: huashu-bird-sticker, автор Huashu (CC BY 4.0).</string>
+    <string name="profile_about_body">Таксономія та поширення: AviList v2026 (CC BY 4.0); назви: IOC World Bird List v15.2 (CC BY 3.0); виміри та екологія: AVONET (CC BY 4.0); записи: учасники xeno-canto та iNaturalist (ліцензії CC зазначено біля кожного запису); фото: Wikimedia Commons та iNaturalist (відповідні ліцензії CC).</string>
     <string name="profile_feedback">Зворотний зв\'язок</string>
     <string name="profile_feedback_hint">Розкажіть, що ви думаєте або що пішло не так</string>
     <string name="profile_send">Надіслати</string>

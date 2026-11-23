@@ -49,7 +49,6 @@
     <string name="range_title">Rasprostranjenost</string>
     <string name="recordings">Snimka</string>
     <string name="all_recordings">Sve snimke</string>
-    <string name="sticker_credit">Naljepnica © huashu-bird-sticker (Huashu) · CC BY 4.0</string>
     <string name="play">Reproduciraj</string>
     <string name="pause">Pauza</string>
     <string name="load_failed">Učitavanje nije uspjelo</string>
@@ -97,7 +96,7 @@
     <string name="profile_empty_favorites">Još nema favorita — dodirni srce na stranici vrste</string>
     <string name="profile_empty_history">Još nisi ništa slušao — poslušaj pjev ptica</string>
     <string name="profile_about_title">O aplikaciji i izvorima podataka</string>
-    <string name="profile_about_body">Taksonomija i rasprostranjenost: AviList v2026 (CC BY 4.0); imena: IOC World Bird List v15.2 (CC BY 3.0); mjere i ekologija: AVONET (CC BY 4.0); snimke: suradnici xeno-canta i iNaturalista (CC licence navedene uz svaku snimku); fotografije: Wikimedia Commons i iNaturalist (odgovarajuće CC licence); naljepnice: huashu-bird-sticker, autor Huashu (CC BY 4.0).</string>
+    <string name="profile_about_body">Taksonomija i rasprostranjenost: AviList v2026 (CC BY 4.0); imena: IOC World Bird List v15.2 (CC BY 3.0); mjere i ekologija: AVONET (CC BY 4.0); snimke: suradnici xeno-canta i iNaturalista (CC licence navedene uz svaku snimku); fotografije: Wikimedia Commons i iNaturalist (odgovarajuće CC licence).</string>
     <string name="profile_feedback">Povratne informacije</string>
     <string name="profile_feedback_hint">Reci nam što misliš ili što je pošlo po zlu</string>
     <string name="profile_send">Pošalji</string>

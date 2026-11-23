@@ -18399,336 +18399,336 @@
         }
       }
     },
-    "分类与分布：AviList v2026（CC BY 4.0）；多语言鸟名：IOC 世界鸟类名录 v15.2（CC BY 3.0）；体型与生态：AVONET（CC BY 4.0）；录音：xeno-canto 与 iNaturalist 贡献者（各自 CC 许可，详情见每条录音）；照片：Wikimedia Commons 与 iNaturalist（各自 CC 许可）；贴纸：huashu-bird-sticker（花叔，CC BY 4.0）。": {
+    "分类与分布：AviList v2026（CC BY 4.0）；多语言鸟名：IOC 世界鸟类名录 v15.2（CC BY 3.0）；体型与生态：AVONET（CC BY 4.0）；录音：xeno-canto 与 iNaturalist 贡献者（各自 CC 许可，详情见每条录音）；照片：Wikimedia Commons 与 iNaturalist（各自 CC 许可）。": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "分类与分布：AviList v2026（CC BY 4.0）；多语言鸟名：IOC 世界鸟类名录 v15.2（CC BY 3.0）；体型与生态：AVONET（CC BY 4.0）；录音：xeno-canto 与 iNaturalist 贡献者（各自 CC 许可，详情见每条录音）；照片：Wikimedia Commons 与 iNaturalist（各自 CC 许可）；贴纸：huashu-bird-sticker（花叔，CC BY 4.0）。"
+            "value": "分类与分布：AviList v2026（CC BY 4.0）；多语言鸟名：IOC 世界鸟类名录 v15.2（CC BY 3.0）；体型与生态：AVONET（CC BY 4.0）；录音：xeno-canto 与 iNaturalist 贡献者（各自 CC 许可，详情见每条录音）；照片：Wikimedia Commons 与 iNaturalist（各自 CC 许可）。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomy & distribution: AviList v2026 (CC BY 4.0); bird names: IOC World Bird List v15.2 (CC BY 3.0); measurements & ecology: AVONET (CC BY 4.0); recordings: xeno-canto and iNaturalist contributors (CC licenses as shown per recording); photos: Wikimedia Commons and iNaturalist (CC licenses as shown); stickers: huashu-bird-sticker by Huashu (CC BY 4.0)."
+            "value": "Taxonomy & distribution: AviList v2026 (CC BY 4.0); bird names: IOC World Bird List v15.2 (CC BY 3.0); measurements & ecology: AVONET (CC BY 4.0); recordings: xeno-canto and iNaturalist contributors (CC licenses as shown per recording); photos: Wikimedia Commons and iNaturalist (CC licenses as shown)."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "分類與分布：AviList v2026（CC BY 4.0）；多語言鳥名：IOC 世界鳥類名錄 v15.2（CC BY 3.0）；體型與生態：AVONET（CC BY 4.0）；錄音：xeno-canto 與 iNaturalist 貢獻者（各自 CC 授權，詳見每條錄音）；照片：Wikimedia Commons 與 iNaturalist（各自 CC 授權）；貼紙：huashu-bird-sticker（花叔，CC BY 4.0）。"
+            "value": "分類與分布：AviList v2026（CC BY 4.0）；多語言鳥名：IOC 世界鳥類名錄 v15.2（CC BY 3.0）；體型與生態：AVONET（CC BY 4.0）；錄音：xeno-canto 與 iNaturalist 貢獻者（各自 CC 授權，詳見每條錄音）；照片：Wikimedia Commons 與 iNaturalist（各自 CC 授權）。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "分類と分布：AviList v2026（CC BY 4.0）；鳥名：IOC World Bird List v15.2（CC BY 3.0）；計測と生態：AVONET（CC BY 4.0）；録音：xeno-canto と iNaturalist の投稿者（各録音に表示の CC ライセンス）；写真：Wikimedia Commons と iNaturalist（各 CC ライセンス）；ステッカー：huashu-bird-sticker（花叔、CC BY 4.0）。"
+            "value": "分類と分布：AviList v2026（CC BY 4.0）；鳥名：IOC World Bird List v15.2（CC BY 3.0）；計測と生態：AVONET（CC BY 4.0）；録音：xeno-canto と iNaturalist の投稿者（各録音に表示の CC ライセンス）；写真：Wikimedia Commons と iNaturalist（各 CC ライセンス）。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "분류 및 분포: AviList v2026(CC BY 4.0); 조류 이름: IOC World Bird List v15.2(CC BY 3.0); 측정 및 생태: AVONET(CC BY 4.0); 녹음: xeno-canto 및 iNaturalist 기여자(녹음마다 표시된 CC 라이선스); 사진: Wikimedia Commons 및 iNaturalist(각 CC 라이선스); 스티커: huashu-bird-sticker(Huashu, CC BY 4.0)."
+            "value": "분류 및 분포: AviList v2026(CC BY 4.0); 조류 이름: IOC World Bird List v15.2(CC BY 3.0); 측정 및 생태: AVONET(CC BY 4.0); 녹음: xeno-canto 및 iNaturalist 기여자(녹음마다 표시된 CC 라이선스); 사진: Wikimedia Commons 및 iNaturalist(각 CC 라이선스)."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomía y distribución: AviList v2026 (CC BY 4.0); nombres: IOC World Bird List v15.2 (CC BY 3.0); medidas y ecología: AVONET (CC BY 4.0); grabaciones: colaboradores de xeno-canto e iNaturalist (licencias CC indicadas en cada grabación); fotos: Wikimedia Commons e iNaturalist (licencias CC indicadas); pegatinas: huashu-bird-sticker, de Huashu (CC BY 4.0)."
+            "value": "Taxonomía y distribución: AviList v2026 (CC BY 4.0); nombres: IOC World Bird List v15.2 (CC BY 3.0); medidas y ecología: AVONET (CC BY 4.0); grabaciones: colaboradores de xeno-canto e iNaturalist (licencias CC indicadas en cada grabación); fotos: Wikimedia Commons e iNaturalist (licencias CC indicadas)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomie et répartition : AviList v2026 (CC BY 4.0) ; noms : IOC World Bird List v15.2 (CC BY 3.0) ; mensurations et écologie : AVONET (CC BY 4.0) ; enregistrements : contributeurs de xeno-canto et d'iNaturalist (licences CC indiquées pour chaque enregistrement) ; photos : Wikimedia Commons et iNaturalist (licences CC indiquées) ; autocollants : huashu-bird-sticker, par Huashu (CC BY 4.0)."
+            "value": "Taxonomie et répartition : AviList v2026 (CC BY 4.0) ; noms : IOC World Bird List v15.2 (CC BY 3.0) ; mensurations et écologie : AVONET (CC BY 4.0) ; enregistrements : contributeurs de xeno-canto et d'iNaturalist (licences CC indiquées pour chaque enregistrement) ; photos : Wikimedia Commons et iNaturalist (licences CC indiquées) ."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomie & Verbreitung: AviList v2026 (CC BY 4.0); Vogelnamen: IOC World Bird List v15.2 (CC BY 3.0); Maße & Ökologie: AVONET (CC BY 4.0); Aufnahmen: Beitragende von xeno-canto und iNaturalist (CC-Lizenzen wie bei jeder Aufnahme angegeben); Fotos: Wikimedia Commons und iNaturalist (jeweilige CC-Lizenzen); Sticker: huashu-bird-sticker von Huashu (CC BY 4.0)."
+            "value": "Taxonomie & Verbreitung: AviList v2026 (CC BY 4.0); Vogelnamen: IOC World Bird List v15.2 (CC BY 3.0); Maße & Ökologie: AVONET (CC BY 4.0); Aufnahmen: Beitragende von xeno-canto und iNaturalist (CC-Lizenzen wie bei jeder Aufnahme angegeben); Fotos: Wikimedia Commons und iNaturalist (jeweilige CC-Lizenzen)."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomia e distribuição: AviList v2026 (CC BY 4.0); nomes: IOC World Bird List v15.2 (CC BY 3.0); medidas e ecologia: AVONET (CC BY 4.0); gravações: colaboradores do xeno-canto e do iNaturalist (licenças CC indicadas em cada gravação); fotos: Wikimedia Commons e iNaturalist (licenças CC indicadas); adesivos: huashu-bird-sticker, de Huashu (CC BY 4.0)."
+            "value": "Taxonomia e distribuição: AviList v2026 (CC BY 4.0); nomes: IOC World Bird List v15.2 (CC BY 3.0); medidas e ecologia: AVONET (CC BY 4.0); gravações: colaboradores do xeno-canto e do iNaturalist (licenças CC indicadas em cada gravação); fotos: Wikimedia Commons e iNaturalist (licenças CC indicadas)."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Таксономия и распространение: AviList v2026 (CC BY 4.0); названия: IOC World Bird List v15.2 (CC BY 3.0); измерения и экология: AVONET (CC BY 4.0); записи: участники xeno-canto и iNaturalist (лицензии CC указаны у каждой записи); фото: Wikimedia Commons и iNaturalist (соответствующие лицензии CC); стикеры: huashu-bird-sticker, автор Huashu (CC BY 4.0)."
+            "value": "Таксономия и распространение: AviList v2026 (CC BY 4.0); названия: IOC World Bird List v15.2 (CC BY 3.0); измерения и экология: AVONET (CC BY 4.0); записи: участники xeno-canto и iNaturalist (лицензии CC указаны у каждой записи); фото: Wikimedia Commons и iNaturalist (соответствующие лицензии CC)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tassonomia e distribuzione: AviList v2026 (CC BY 4.0); nomi: IOC World Bird List v15.2 (CC BY 3.0); misure ed ecologia: AVONET (CC BY 4.0); registrazioni: contributori di xeno-canto e iNaturalist (licenze CC indicate per ogni registrazione); foto: Wikimedia Commons e iNaturalist (rispettive licenze CC); adesivi: huashu-bird-sticker di Huashu (CC BY 4.0)."
+            "value": "Tassonomia e distribuzione: AviList v2026 (CC BY 4.0); nomi: IOC World Bird List v15.2 (CC BY 3.0); misure ed ecologia: AVONET (CC BY 4.0); registrazioni: contributori di xeno-canto e iNaturalist (licenze CC indicate per ogni registrazione); foto: Wikimedia Commons e iNaturalist (rispettive licenze CC)."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomie & verspreiding: AviList v2026 (CC BY 4.0); vogelnamen: IOC World Bird List v15.2 (CC BY 3.0); maten & ecologie: AVONET (CC BY 4.0); opnamen: bijdragers van xeno-canto en iNaturalist (CC-licenties zoals vermeld per opname); foto's: Wikimedia Commons en iNaturalist (respectieve CC-licenties); stickers: huashu-bird-sticker van Huashu (CC BY 4.0)."
+            "value": "Taxonomie & verspreiding: AviList v2026 (CC BY 4.0); vogelnamen: IOC World Bird List v15.2 (CC BY 3.0); maten & ecologie: AVONET (CC BY 4.0); opnamen: bijdragers van xeno-canto en iNaturalist (CC-licenties zoals vermeld per opname); foto's: Wikimedia Commons en iNaturalist (respectieve CC-licenties)."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomi & utbredning: AviList v2026 (CC BY 4.0); fågelnamn: IOC World Bird List v15.2 (CC BY 3.0); mått & ekologi: AVONET (CC BY 4.0); inspelningar: bidragsgivare på xeno-canto och iNaturalist (CC-licenser som anges per inspelning); foton: Wikimedia Commons och iNaturalist (respektive CC-licenser); klistermärken: huashu-bird-sticker av Huashu (CC BY 4.0)."
+            "value": "Taxonomi & utbredning: AviList v2026 (CC BY 4.0); fågelnamn: IOC World Bird List v15.2 (CC BY 3.0); mått & ekologi: AVONET (CC BY 4.0); inspelningar: bidragsgivare på xeno-canto och iNaturalist (CC-licenser som anges per inspelning); foton: Wikimedia Commons och iNaturalist (respektive CC-licenser)."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomi & utbredelse: AviList v2026 (CC BY 4.0); fuglenavn: IOC World Bird List v15.2 (CC BY 3.0); mål & økologi: AVONET (CC BY 4.0); opptak: bidragsytere på xeno-canto og iNaturalist (CC-lisenser som vist per opptak); bilder: Wikimedia Commons og iNaturalist (respektive CC-lisenser); klistremerker: huashu-bird-sticker av Huashu (CC BY 4.0)."
+            "value": "Taksonomi & utbredelse: AviList v2026 (CC BY 4.0); fuglenavn: IOC World Bird List v15.2 (CC BY 3.0); mål & økologi: AVONET (CC BY 4.0); opptak: bidragsytere på xeno-canto og iNaturalist (CC-lisenser som vist per opptak); bilder: Wikimedia Commons og iNaturalist (respektive CC-lisenser)."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomi & udbredelse: AviList v2026 (CC BY 4.0); fuglenavne: IOC World Bird List v15.2 (CC BY 3.0); mål & økologi: AVONET (CC BY 4.0); optagelser: bidragydere på xeno-canto og iNaturalist (CC-licenser som vist pr. optagelse); fotos: Wikimedia Commons og iNaturalist (respektive CC-licenser); klistermærker: huashu-bird-sticker af Huashu (CC BY 4.0)."
+            "value": "Taksonomi & udbredelse: AviList v2026 (CC BY 4.0); fuglenavne: IOC World Bird List v15.2 (CC BY 3.0); mål & økologi: AVONET (CC BY 4.0); optagelser: bidragydere på xeno-canto og iNaturalist (CC-licenser som vist pr. optagelse); fotos: Wikimedia Commons og iNaturalist (respektive CC-licenser)."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomia i rozmieszczenie: AviList v2026 (CC BY 4.0); nazwy: IOC World Bird List v15.2 (CC BY 3.0); pomiary i ekologia: AVONET (CC BY 4.0); nagrania: współpracownicy xeno-canto i iNaturalist (licencje CC podane przy każdym nagraniu); zdjęcia: Wikimedia Commons i iNaturalist (odpowiednie licencje CC); naklejki: huashu-bird-sticker, autor Huashu (CC BY 4.0)."
+            "value": "Taksonomia i rozmieszczenie: AviList v2026 (CC BY 4.0); nazwy: IOC World Bird List v15.2 (CC BY 3.0); pomiary i ekologia: AVONET (CC BY 4.0); nagrania: współpracownicy xeno-canto i iNaturalist (licencje CC podane przy każdym nagraniu); zdjęcia: Wikimedia Commons i iNaturalist (odpowiednie licencje CC)."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Таксономія та поширення: AviList v2026 (CC BY 4.0); назви: IOC World Bird List v15.2 (CC BY 3.0); виміри та екологія: AVONET (CC BY 4.0); записи: учасники xeno-canto та iNaturalist (ліцензії CC зазначено біля кожного запису); фото: Wikimedia Commons та iNaturalist (відповідні ліцензії CC); стікери: huashu-bird-sticker, автор Huashu (CC BY 4.0)."
+            "value": "Таксономія та поширення: AviList v2026 (CC BY 4.0); назви: IOC World Bird List v15.2 (CC BY 3.0); виміри та екологія: AVONET (CC BY 4.0); записи: учасники xeno-canto та iNaturalist (ліцензії CC зазначено біля кожного запису); фото: Wikimedia Commons та iNaturalist (відповідні ліцензії CC)."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomija i rasprostranjenost: AviList v2026 (CC BY 4.0); imena: IOC World Bird List v15.2 (CC BY 3.0); mjere i ekologija: AVONET (CC BY 4.0); snimke: suradnici xeno-canta i iNaturalista (CC licence navedene uz svaku snimku); fotografije: Wikimedia Commons i iNaturalist (odgovarajuće CC licence); naljepnice: huashu-bird-sticker, autor Huashu (CC BY 4.0)."
+            "value": "Taksonomija i rasprostranjenost: AviList v2026 (CC BY 4.0); imena: IOC World Bird List v15.2 (CC BY 3.0); mjere i ekologija: AVONET (CC BY 4.0); snimke: suradnici xeno-canta i iNaturalista (CC licence navedene uz svaku snimku); fotografije: Wikimedia Commons i iNaturalist (odgovarajuće CC licence)."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomi ve dağılım: AviList v2026 (CC BY 4.0); kuş adları: IOC World Bird List v15.2 (CC BY 3.0); ölçüler ve ekoloji: AVONET (CC BY 4.0); kayıtlar: xeno-canto ve iNaturalist katkıda bulunanları (her kayıtta belirtilen CC lisansları); fotoğraflar: Wikimedia Commons ve iNaturalist (ilgili CC lisansları); çıkartmalar: huashu-bird-sticker, Huashu (CC BY 4.0)."
+            "value": "Taksonomi ve dağılım: AviList v2026 (CC BY 4.0); kuş adları: IOC World Bird List v15.2 (CC BY 3.0); ölçüler ve ekoloji: AVONET (CC BY 4.0); kayıtlar: xeno-canto ve iNaturalist katkıda bulunanları (her kayıtta belirtilen CC lisansları); fotoğraflar: Wikimedia Commons ve iNaturalist (ilgili CC lisansları)."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomie a rozšíření: AviList v2026 (CC BY 4.0); názvy: IOC World Bird List v15.2 (CC BY 3.0); míry a ekologie: AVONET (CC BY 4.0); nahrávky: přispěvatelé xeno-canto a iNaturalist (licence CC uvedené u každé nahrávky); fotografie: Wikimedia Commons a iNaturalist (příslušné licence CC); samolepky: huashu-bird-sticker od Huashu (CC BY 4.0)."
+            "value": "Taxonomie a rozšíření: AviList v2026 (CC BY 4.0); názvy: IOC World Bird List v15.2 (CC BY 3.0); míry a ekologie: AVONET (CC BY 4.0); nahrávky: přispěvatelé xeno-canto a iNaturalist (licence CC uvedené u každé nahrávky); fotografie: Wikimedia Commons a iNaturalist (příslušné licence CC)."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonómia a rozšírenie: AviList v2026 (CC BY 4.0); názvy: IOC World Bird List v15.2 (CC BY 3.0); miery a ekológia: AVONET (CC BY 4.0); nahrávky: prispievatelia xeno-canto a iNaturalist (licencie CC uvedené pri každej nahrávke); fotografie: Wikimedia Commons a iNaturalist (príslušné licencie CC); nálepky: huashu-bird-sticker od Huashu (CC BY 4.0)."
+            "value": "Taxonómia a rozšírenie: AviList v2026 (CC BY 4.0); názvy: IOC World Bird List v15.2 (CC BY 3.0); miery a ekológia: AVONET (CC BY 4.0); nahrávky: prispievatelia xeno-canto a iNaturalist (licencie CC uvedené pri každej nahrávke); fotografie: Wikimedia Commons a iNaturalist (príslušné licencie CC)."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomia i distribució: AviList v2026 (CC BY 4.0); noms: IOC World Bird List v15.2 (CC BY 3.0); mesures i ecologia: AVONET (CC BY 4.0); enregistraments: col·laboradors de xeno-canto i iNaturalist (llicències CC indicades a cada enregistrament); fotos: Wikimedia Commons i iNaturalist (llicències CC corresponents); adhesius: huashu-bird-sticker, de Huashu (CC BY 4.0)."
+            "value": "Taxonomia i distribució: AviList v2026 (CC BY 4.0); noms: IOC World Bird List v15.2 (CC BY 3.0); mesures i ecologia: AVONET (CC BY 4.0); enregistraments: col·laboradors de xeno-canto i iNaturalist (llicències CC indicades a cada enregistrament); fotos: Wikimedia Commons i iNaturalist (llicències CC corresponents)."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomia ja levinneisyys: AviList v2026 (CC BY 4.0); lintujen nimet: IOC World Bird List v15.2 (CC BY 3.0); mitat ja ekologia: AVONET (CC BY 4.0); äänitteet: xeno-canton ja iNaturalistin osallistujat (CC-lisenssit ilmoitettu jokaisen äänitteen kohdalla); kuvat: Wikimedia Commons ja iNaturalist (vastaavat CC-lisenssit); tarrat: huashu-bird-sticker, tekijä Huashu (CC BY 4.0)."
+            "value": "Taksonomia ja levinneisyys: AviList v2026 (CC BY 4.0); lintujen nimet: IOC World Bird List v15.2 (CC BY 3.0); mitat ja ekologia: AVONET (CC BY 4.0); äänitteet: xeno-canton ja iNaturalistin osallistujat (CC-lisenssit ilmoitettu jokaisen äänitteen kohdalla); kuvat: Wikimedia Commons ja iNaturalist (vastaavat CC-lisenssit)."
           }
         },
         "lt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomija ir paplitimas: AviList v2026 (CC BY 4.0); pavadinimai: IOC World Bird List v15.2 (CC BY 3.0); matmenys ir ekologija: AVONET (CC BY 4.0); įrašai: xeno-canto ir iNaturalist bendradarbiai (CC licencijos nurodytos prie kiekvieno įrašo); nuotraukos: Wikimedia Commons ir iNaturalist (atitinkamos CC licencijos); lipdukai: huashu-bird-sticker, autorius Huashu (CC BY 4.0)."
+            "value": "Taksonomija ir paplitimas: AviList v2026 (CC BY 4.0); pavadinimai: IOC World Bird List v15.2 (CC BY 3.0); matmenys ir ekologija: AVONET (CC BY 4.0); įrašai: xeno-canto ir iNaturalist bendradarbiai (CC licencijos nurodytos prie kiekvieno įrašo); nuotraukos: Wikimedia Commons ir iNaturalist (atitinkamos CC licencijos)."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Таксономија и распрострањеност: AviList v2026 (CC BY 4.0); имена: IOC World Bird List v15.2 (CC BY 3.0); мере и екологија: AVONET (CC BY 4.0); снимци: сарадници xeno-canto-а и iNaturalist-а (CC лиценце наведене уз сваки снимак); фотографије: Wikimedia Commons и iNaturalist (одговарајуће CC лиценце); налепнице: huashu-bird-sticker, аутор Huashu (CC BY 4.0)."
+            "value": "Таксономија и распрострањеност: AviList v2026 (CC BY 4.0); имена: IOC World Bird List v15.2 (CC BY 3.0); мере и екологија: AVONET (CC BY 4.0); снимци: сарадници xeno-canto-а и iNaturalist-а (CC лиценце наведене уз сваки снимак); фотографије: Wikimedia Commons и iNaturalist (одговарајуће CC лиценце)."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rendszertan és elterjedés: AviList v2026 (CC BY 4.0); madárnevek: IOC World Bird List v15.2 (CC BY 3.0); méretek és ökológia: AVONET (CC BY 4.0); felvételek: a xeno-canto és az iNaturalist közreműködői (minden felvételnél feltüntetett CC licencek); fotók: Wikimedia Commons és iNaturalist (megfelelő CC licencek); matricák: huashu-bird-sticker, készítette Huashu (CC BY 4.0)."
+            "value": "Rendszertan és elterjedés: AviList v2026 (CC BY 4.0); madárnevek: IOC World Bird List v15.2 (CC BY 3.0); méretek és ökológia: AVONET (CC BY 4.0); felvételek: a xeno-canto és az iNaturalist közreműködői (minden felvételnél feltüntetett CC licencek); fotók: Wikimedia Commons és iNaturalist (megfelelő CC licencek)."
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonoomia ja levik: AviList v2026 (CC BY 4.0); linnunimed: IOC World Bird List v15.2 (CC BY 3.0); mõõdud ja ökoloogia: AVONET (CC BY 4.0); salvestised: xeno-canto ja iNaturalisti kaastöölised (iga salvestise juures märgitud CC litsentsid); fotod: Wikimedia Commons ja iNaturalist (vastavad CC litsentsid); kleebised: huashu-bird-sticker, autor Huashu (CC BY 4.0)."
+            "value": "Taksonoomia ja levik: AviList v2026 (CC BY 4.0); linnunimed: IOC World Bird List v15.2 (CC BY 3.0); mõõdud ja ökoloogia: AVONET (CC BY 4.0); salvestised: xeno-canto ja iNaturalisti kaastöölised (iga salvestise juures märgitud CC litsentsid); fotod: Wikimedia Commons ja iNaturalist (vastavad CC litsentsid)."
           }
         }
       }
     },
-    "分类与分布：AviList v2026（CC BY 4.0）；形态生态：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；贴纸插图：huashu-bird-sticker ©花叔（CC BY 4.0）；照片：见画廊标注；录音：xeno-canto / iNaturalist 录音者，许可见每条录音标注。": {
+    "分类与分布：AviList v2026（CC BY 4.0）；形态生态：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；照片：见画廊标注；录音：xeno-canto / iNaturalist 录音者，许可见每条录音标注。": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "分类与分布：AviList v2026（CC BY 4.0）；形态生态：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；贴纸插图：huashu-bird-sticker ©花叔（CC BY 4.0）；照片：见画廊标注；录音：xeno-canto / iNaturalist 录音者，许可见每条录音标注。"
+            "value": "分类与分布：AviList v2026（CC BY 4.0）；形态生态：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；照片：见画廊标注；录音：xeno-canto / iNaturalist 录音者，许可见每条录音标注。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomy & range: AviList v2026 (CC BY 4.0); morphology & ecology: AVONET (CC BY 4.0); common names: IOC v15.2 (CC BY 3.0); sticker art: huashu-bird-sticker © Huashu (CC BY 4.0); photos: see gallery credits; recordings: xeno-canto / iNaturalist recordists, license noted per recording."
+            "value": "Taxonomy & range: AviList v2026 (CC BY 4.0); morphology & ecology: AVONET (CC BY 4.0); common names: IOC v15.2 (CC BY 3.0); photos: see gallery credits; recordings: xeno-canto / iNaturalist recordists, license noted per recording."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "分類與分布：AviList v2026（CC BY 4.0）；形態生態：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；貼紙插圖：huashu-bird-sticker ©花叔（CC BY 4.0）；照片：見圖庫標註；錄音：xeno-canto / iNaturalist 錄音者，授權見每條錄音標註。"
+            "value": "分類與分布：AviList v2026（CC BY 4.0）；形態生態：AVONET（CC BY 4.0）；中文名：IOC v15.2（CC BY 3.0）；照片：見圖庫標註；錄音：xeno-canto / iNaturalist 錄音者，授權見每條錄音標註。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "分類と分布：AviList v2026（CC BY 4.0）；形態と生態：AVONET（CC BY 4.0）；一般名：IOC v15.2（CC BY 3.0）；ステッカー：huashu-bird-sticker ©花叔（CC BY 4.0）；写真：ギャラリーのクレジットを参照；録音：xeno-canto / iNaturalist の録音者、各録音のライセンスを参照。"
+            "value": "分類と分布：AviList v2026（CC BY 4.0）；形態と生態：AVONET（CC BY 4.0）；一般名：IOC v15.2（CC BY 3.0）；写真：ギャラリーのクレジットを参照；録音：xeno-canto / iNaturalist の録音者、各録音のライセンスを参照。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "분류 및 분포: AviList v2026(CC BY 4.0); 형태 및 생태: AVONET(CC BY 4.0); 일반명: IOC v15.2(CC BY 3.0); 스티커 일러스트: huashu-bird-sticker ©화叔(CC BY 4.0); 사진: 갤러리 표기 참조; 녹음: xeno-canto / iNaturalist 녹음자, 라이선스는 각 녹음에 표기."
+            "value": "분류 및 분포: AviList v2026(CC BY 4.0); 형태 및 생태: AVONET(CC BY 4.0); 일반명: IOC v15.2(CC BY 3.0); 사진: 갤러리 표기 참조; 녹음: xeno-canto / iNaturalist 녹음자, 라이선스는 각 녹음에 표기."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomía y distribución: AviList v2026 (CC BY 4.0); morfología y ecología: AVONET (CC BY 4.0); nombres comunes: IOC v15.2 (CC BY 3.0); ilustraciones: huashu-bird-sticker © Huashu (CC BY 4.0); fotos: ver créditos en la galería; grabaciones: grabadores de xeno-canto / iNaturalist, licencia indicada en cada grabación."
+            "value": "Taxonomía y distribución: AviList v2026 (CC BY 4.0); morfología y ecología: AVONET (CC BY 4.0); nombres comunes: IOC v15.2 (CC BY 3.0); fotos: ver créditos en la galería; grabaciones: grabadores de xeno-canto / iNaturalist, licencia indicada en cada grabación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomie et répartition : AviList v2026 (CC BY 4.0) ; morphologie et écologie : AVONET (CC BY 4.0) ; noms vernaculaires : IOC v15.2 (CC BY 3.0) ; autocollants : huashu-bird-sticker © Huashu (CC BY 4.0) ; photos : voir les crédits dans la galerie ; enregistrements : enregistreurs xeno-canto / iNaturalist, licence indiquée pour chaque enregistrement."
+            "value": "Taxonomie et répartition : AviList v2026 (CC BY 4.0) ; morphologie et écologie : AVONET (CC BY 4.0) ; noms vernaculaires : IOC v15.2 (CC BY 3.0) ; photos : voir les crédits dans la galerie ; enregistrements : enregistreurs xeno-canto / iNaturalist, licence indiquée pour chaque enregistrement."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomie & Verbreitung: AviList v2026 (CC BY 4.0); Morphologie & Ökologie: AVONET (CC BY 4.0); Trivialnamen: IOC v15.2 (CC BY 3.0); Sticker: huashu-bird-sticker © Huashu (CC BY 4.0); Fotos: siehe Galerie-Credits; Aufnahmen: xeno-canto / iNaturalist, Lizenz bei jeder Aufnahme vermerkt."
+            "value": "Taxonomie & Verbreitung: AviList v2026 (CC BY 4.0); Morphologie & Ökologie: AVONET (CC BY 4.0); Trivialnamen: IOC v15.2 (CC BY 3.0); Fotos: siehe Galerie-Credits; Aufnahmen: xeno-canto / iNaturalist, Lizenz bei jeder Aufnahme vermerkt."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomia e distribuição: AviList v2026 (CC BY 4.0); morfologia e ecologia: AVONET (CC BY 4.0); nomes comuns: IOC v15.2 (CC BY 3.0); adesivos: huashu-bird-sticker © Huashu (CC BY 4.0); fotos: ver créditos na galeria; gravações: gravadores do xeno-canto / iNaturalist, licença indicada em cada gravação."
+            "value": "Taxonomia e distribuição: AviList v2026 (CC BY 4.0); morfologia e ecologia: AVONET (CC BY 4.0); nomes comuns: IOC v15.2 (CC BY 3.0); fotos: ver créditos na galeria; gravações: gravadores do xeno-canto / iNaturalist, licença indicada em cada gravação."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Таксономия и ареал: AviList v2026 (CC BY 4.0); морфология и экология: AVONET (CC BY 4.0); названия: IOC v15.2 (CC BY 3.0); стикеры: huashu-bird-sticker © Huashu (CC BY 4.0); фото: см. подписи в галерее; записи: авторы xeno-canto / iNaturalist, лицензия указана у каждой записи."
+            "value": "Таксономия и ареал: AviList v2026 (CC BY 4.0); морфология и экология: AVONET (CC BY 4.0); названия: IOC v15.2 (CC BY 3.0); фото: см. подписи в галерее; записи: авторы xeno-canto / iNaturalist, лицензия указана у каждой записи."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tassonomia e distribuzione: AviList v2026 (CC BY 4.0); morfologia ed ecologia: AVONET (CC BY 4.0); nomi comuni: IOC v15.2 (CC BY 3.0); adesivi: huashu-bird-sticker © Huashu (CC BY 4.0); foto: vedi crediti nella galleria; registrazioni: registratori xeno-canto / iNaturalist, licenza indicata per ogni registrazione."
+            "value": "Tassonomia e distribuzione: AviList v2026 (CC BY 4.0); morfologia ed ecologia: AVONET (CC BY 4.0); nomi comuni: IOC v15.2 (CC BY 3.0); foto: vedi crediti nella galleria; registrazioni: registratori xeno-canto / iNaturalist, licenza indicata per ogni registrazione."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomie en verspreiding: AviList v2026 (CC BY 4.0); morfologie en ecologie: AVONET (CC BY 4.0); namen: IOC v15.2 (CC BY 3.0); stickers: huashu-bird-sticker © Huashu (CC BY 4.0); foto's: zie bijschriften in de galerij; opnamen: xeno-canto / iNaturalist-waarnemers, licentie vermeld bij elke opname."
+            "value": "Taxonomie en verspreiding: AviList v2026 (CC BY 4.0); morfologie en ecologie: AVONET (CC BY 4.0); namen: IOC v15.2 (CC BY 3.0); foto's: zie bijschriften in de galerij; opnamen: xeno-canto / iNaturalist-waarnemers, licentie vermeld bij elke opname."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomi och utbredning: AviList v2026 (CC BY 4.0); morfologi och ekologi: AVONET (CC BY 4.0); namn: IOC v15.2 (CC BY 3.0); klistermärken: huashu-bird-sticker © Huashu (CC BY 4.0); foton: se krediter i galleriet; inspelningar: xeno-canto / iNaturalist-inspelare, licens anges vid varje inspelning."
+            "value": "Taxonomi och utbredning: AviList v2026 (CC BY 4.0); morfologi och ekologi: AVONET (CC BY 4.0); namn: IOC v15.2 (CC BY 3.0); foton: se krediter i galleriet; inspelningar: xeno-canto / iNaturalist-inspelare, licens anges vid varje inspelning."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomi og utbredelse: AviList v2026 (CC BY 4.0); morfologi og økologi: AVONET (CC BY 4.0); navn: IOC v15.2 (CC BY 3.0); klistremerker: huashu-bird-sticker © Huashu (CC BY 4.0); foto: se kreditering i galleriet; opptak: xeno-canto / iNaturalist-innspillere, lisens oppgitt ved hvert opptak."
+            "value": "Taksonomi og utbredelse: AviList v2026 (CC BY 4.0); morfologi og økologi: AVONET (CC BY 4.0); navn: IOC v15.2 (CC BY 3.0); foto: se kreditering i galleriet; opptak: xeno-canto / iNaturalist-innspillere, lisens oppgitt ved hvert opptak."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomi og udbredelse: AviList v2026 (CC BY 4.0); morfologi og økologi: AVONET (CC BY 4.0); navne: IOC v15.2 (CC BY 3.0); klistermærker: huashu-bird-sticker © Huashu (CC BY 4.0); fotos: se kreditering i galleriet; optagelser: xeno-canto / iNaturalist-optagere, licens angivet ved hver optagelse."
+            "value": "Taksonomi og udbredelse: AviList v2026 (CC BY 4.0); morfologi og økologi: AVONET (CC BY 4.0); navne: IOC v15.2 (CC BY 3.0); fotos: se kreditering i galleriet; optagelser: xeno-canto / iNaturalist-optagere, licens angivet ved hver optagelse."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomia i zasięg: AviList v2026 (CC BY 4.0); morfologia i ekologia: AVONET (CC BY 4.0); nazwy: IOC v15.2 (CC BY 3.0); naklejki: huashu-bird-sticker © Huashu (CC BY 4.0); zdjęcia: zobacz podpisy w galerii; nagrania: nagrywający z xeno-canto / iNaturalist, licencja podana przy każdym nagraniu."
+            "value": "Taksonomia i zasięg: AviList v2026 (CC BY 4.0); morfologia i ekologia: AVONET (CC BY 4.0); nazwy: IOC v15.2 (CC BY 3.0); zdjęcia: zobacz podpisy w galerii; nagrania: nagrywający z xeno-canto / iNaturalist, licencja podana przy każdym nagraniu."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Таксономія та ареал: AviList v2026 (CC BY 4.0); морфологія та екологія: AVONET (CC BY 4.0); назви: IOC v15.2 (CC BY 3.0); наліпки: huashu-bird-sticker © Huashu (CC BY 4.0); фото: див. підписи в галереї; записи: автори xeno-canto / iNaturalist, ліцензію зазначено біля кожного запису."
+            "value": "Таксономія та ареал: AviList v2026 (CC BY 4.0); морфологія та екологія: AVONET (CC BY 4.0); назви: IOC v15.2 (CC BY 3.0); фото: див. підписи в галереї; записи: автори xeno-canto / iNaturalist, ліцензію зазначено біля кожного запису."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomija i rasprostranjenost: AviList v2026 (CC BY 4.0); morfologija i ekologija: AVONET (CC BY 4.0); nazivi: IOC v15.2 (CC BY 3.0); naljepnice: huashu-bird-sticker © Huashu (CC BY 4.0); fotografije: vidi napomene u galeriji; snimke: snimatelji s xeno-cantoa / iNaturalista, licenca navedena uz svaku snimku."
+            "value": "Taksonomija i rasprostranjenost: AviList v2026 (CC BY 4.0); morfologija i ekologija: AVONET (CC BY 4.0); nazivi: IOC v15.2 (CC BY 3.0); fotografije: vidi napomene u galeriji; snimke: snimatelji s xeno-cantoa / iNaturalista, licenca navedena uz svaku snimku."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomi ve dağılım: AviList v2026 (CC BY 4.0); morfoloji ve ekoloji: AVONET (CC BY 4.0); adlar: IOC v15.2 (CC BY 3.0); çıkartmalar: huashu-bird-sticker © Huashu (CC BY 4.0); fotoğraflar: galerideki kredilere bakın; kayıtlar: xeno-canto / iNaturalist kayıtçıları, lisans her kayıtta belirtilmiştir."
+            "value": "Taksonomi ve dağılım: AviList v2026 (CC BY 4.0); morfoloji ve ekoloji: AVONET (CC BY 4.0); adlar: IOC v15.2 (CC BY 3.0); fotoğraflar: galerideki kredilere bakın; kayıtlar: xeno-canto / iNaturalist kayıtçıları, lisans her kayıtta belirtilmiştir."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomie a rozšíření: AviList v2026 (CC BY 4.0); morfologie a ekologie: AVONET (CC BY 4.0); názvy: IOC v15.2 (CC BY 3.0); samolepky: huashu-bird-sticker © Huashu (CC BY 4.0); fotografie: viz údaje v galerii; nahrávky: nahrávatelé z xeno-canto / iNaturalist, licence uvedena u každé nahrávky."
+            "value": "Taxonomie a rozšíření: AviList v2026 (CC BY 4.0); morfologie a ekologie: AVONET (CC BY 4.0); názvy: IOC v15.2 (CC BY 3.0); fotografie: viz údaje v galerii; nahrávky: nahrávatelé z xeno-canto / iNaturalist, licence uvedena u každé nahrávky."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonómia a rozšírenie: AviList v2026 (CC BY 4.0); morfológia a ekológia: AVONET (CC BY 4.0); názvy: IOC v15.2 (CC BY 3.0); nálepky: huashu-bird-sticker © Huashu (CC BY 4.0); fotografie: pozri údaje v galérii; nahrávky: nahrávatelia z xeno-canto / iNaturalist, licencia uvedená pri každej nahrávke."
+            "value": "Taxonómia a rozšírenie: AviList v2026 (CC BY 4.0); morfológia a ekológia: AVONET (CC BY 4.0); názvy: IOC v15.2 (CC BY 3.0); fotografie: pozri údaje v galérii; nahrávky: nahrávatelia z xeno-canto / iNaturalist, licencia uvedená pri každej nahrávke."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonomia i distribució: AviList v2026 (CC BY 4.0); morfologia i ecologia: AVONET (CC BY 4.0); noms: IOC v15.2 (CC BY 3.0); adhesius: huashu-bird-sticker © Huashu (CC BY 4.0); fotos: vegeu els crèdits a la galeria; enregistraments: enregistradors de xeno-canto / iNaturalist, llicència indicada a cada enregistrament."
+            "value": "Taxonomia i distribució: AviList v2026 (CC BY 4.0); morfologia i ecologia: AVONET (CC BY 4.0); noms: IOC v15.2 (CC BY 3.0); fotos: vegeu els crèdits a la galeria; enregistraments: enregistradors de xeno-canto / iNaturalist, llicència indicada a cada enregistrament."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomia ja levinneisyys: AviList v2026 (CC BY 4.0); morfologia ja ekologia: AVONET (CC BY 4.0); nimet: IOC v15.2 (CC BY 3.0); tarrat: huashu-bird-sticker © Huashu (CC BY 4.0); valokuvat: katso tekijätiedot galleriasta; äänitteet: xeno-canton / iNaturalistin äänittäjät, lisenssi mainittu jokaisen äänitteen kohdalla."
+            "value": "Taksonomia ja levinneisyys: AviList v2026 (CC BY 4.0); morfologia ja ekologia: AVONET (CC BY 4.0); nimet: IOC v15.2 (CC BY 3.0); valokuvat: katso tekijätiedot galleriasta; äänitteet: xeno-canton / iNaturalistin äänittäjät, lisenssi mainittu jokaisen äänitteen kohdalla."
           }
         },
         "lt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomija ir paplitimas: AviList v2026 (CC BY 4.0); morfologija ir ekologija: AVONET (CC BY 4.0); pavadinimai: IOC v15.2 (CC BY 3.0); lipdukai: huashu-bird-sticker © Huashu (CC BY 4.0); nuotraukos: žr. autorius galerijoje; įrašai: xeno-canto / iNaturalist įrašytojai, licencija nurodyta prie kiekvieno įrašo."
+            "value": "Taksonomija ir paplitimas: AviList v2026 (CC BY 4.0); morfologija ir ekologija: AVONET (CC BY 4.0); pavadinimai: IOC v15.2 (CC BY 3.0); nuotraukos: žr. autorius galerijoje; įrašai: xeno-canto / iNaturalist įrašytojai, licencija nurodyta prie kiekvieno įrašo."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonomija i rasprostranjenost: AviList v2026 (CC BY 4.0); morfologija i ekologija: AVONET (CC BY 4.0); nazivi: IOC v15.2 (CC BY 3.0); nalepnice: huashu-bird-sticker © Huashu (CC BY 4.0); fotografije: vidi napomene u galeriji; snimci: snimatelji sa xeno-canto / iNaturalist, licenca navedena uz svaki snimak."
+            "value": "Taksonomija i rasprostranjenost: AviList v2026 (CC BY 4.0); morfologija i ekologija: AVONET (CC BY 4.0); nazivi: IOC v15.2 (CC BY 3.0); fotografije: vidi napomene u galeriji; snimci: snimatelji sa xeno-canto / iNaturalist, licenca navedena uz svaki snimak."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taxonómia és elterjedés: AviList v2026 (CC BY 4.0); morfológia és ökológia: AVONET (CC BY 4.0); nevek: IOC v15.2 (CC BY 3.0); matricák: huashu-bird-sticker © Huashu (CC BY 4.0); fotók: lásd a galéria kreditjeit; felvételek: xeno-canto / iNaturalist felvevők, a licenc minden felvételnél feltüntetve."
+            "value": "Taxonómia és elterjedés: AviList v2026 (CC BY 4.0); morfológia és ökológia: AVONET (CC BY 4.0); nevek: IOC v15.2 (CC BY 3.0); fotók: lásd a galéria kreditjeit; felvételek: xeno-canto / iNaturalist felvevők, a licenc minden felvételnél feltüntetve."
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taksonoomia ja levik: AviList v2026 (CC BY 4.0); morfoloogia ja ökoloogia: AVONET (CC BY 4.0); nimed: IOC v15.2 (CC BY 3.0); kleebised: huashu-bird-sticker © Huashu (CC BY 4.0); fotod: vaata autoriõigusi galeriis; salvestised: xeno-canto / iNaturalisti salvestajad, litsents märgitud iga salvestise juures."
+            "value": "Taksonoomia ja levik: AviList v2026 (CC BY 4.0); morfoloogia ja ökoloogia: AVONET (CC BY 4.0); nimed: IOC v15.2 (CC BY 3.0); fotod: vaata autoriõigusi galeriis; salvestised: xeno-canto / iNaturalisti salvestajad, litsents märgitud iga salvestise juures."
           }
         }
       }
@@ -41942,173 +41942,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kvaliteet esimesena"
-          }
-        }
-      }
-    },
-    "贴纸 © huashu-bird-sticker（花叔） · CC BY 4.0": {
-      "extractionState": "manual",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "贴纸 © huashu-bird-sticker（花叔） · CC BY 4.0"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sticker © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "貼紙 © huashu-bird-sticker（花叔） · CC BY 4.0"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ステッカー © huashu-bird-sticker（花叔） · CC BY 4.0"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "스티커 © huashu-bird-sticker(화叔) · CC BY 4.0"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pegatina © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocollant © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sticker © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adesivo © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Стикер © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adesivo © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sticker © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klistermärke © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klistremerke © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klistermærke © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Naklejka © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Наліпка © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Naljepnica © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çıkartma © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Samolepka © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nálepka © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adhesiu © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tarra © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "lt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lipdukas © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nalepnica © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Matrica © huashu-bird-sticker (Huashu) · CC BY 4.0"
-          }
-        },
-        "et": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kleebis © huashu-bird-sticker (Huashu) · CC BY 4.0"
           }
         }
       }

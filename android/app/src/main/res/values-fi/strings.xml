@@ -49,7 +49,6 @@
     <string name="range_title">Levinneisyys</string>
     <string name="recordings">Äänite</string>
     <string name="all_recordings">Kaikki äänitteet</string>
-    <string name="sticker_credit">Tarra © huashu-bird-sticker (Huashu) · CC BY 4.0</string>
     <string name="play">Toista</string>
     <string name="pause">Keskeytä</string>
     <string name="load_failed">Lataus epäonnistui</string>
@@ -97,7 +96,7 @@
     <string name="profile_empty_favorites">Ei suosikkeja vielä — napauta sydäntä lajin sivulla</string>
     <string name="profile_empty_history">Et ole vielä kuunnellut mitään — käy kuuntelemassa linnunlaulua</string>
     <string name="profile_about_title">Tietoja ja datalähteet</string>
-    <string name="profile_about_body">Taksonomia ja levinneisyys: AviList v2026 (CC BY 4.0); lintujen nimet: IOC World Bird List v15.2 (CC BY 3.0); mitat ja ekologia: AVONET (CC BY 4.0); äänitteet: xeno-canton ja iNaturalistin osallistujat (CC-lisenssit ilmoitettu jokaisen äänitteen kohdalla); kuvat: Wikimedia Commons ja iNaturalist (vastaavat CC-lisenssit); tarrat: huashu-bird-sticker, tekijä Huashu (CC BY 4.0).</string>
+    <string name="profile_about_body">Taksonomia ja levinneisyys: AviList v2026 (CC BY 4.0); lintujen nimet: IOC World Bird List v15.2 (CC BY 3.0); mitat ja ekologia: AVONET (CC BY 4.0); äänitteet: xeno-canton ja iNaturalistin osallistujat (CC-lisenssit ilmoitettu jokaisen äänitteen kohdalla); kuvat: Wikimedia Commons ja iNaturalist (vastaavat CC-lisenssit).</string>
     <string name="profile_feedback">Palaute</string>
     <string name="profile_feedback_hint">Kerro mitä mieltä olet tai mikä meni pieleen</string>
     <string name="profile_send">Lähetä</string>

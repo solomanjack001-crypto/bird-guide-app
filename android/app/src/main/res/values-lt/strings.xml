@@ -49,7 +49,6 @@
     <string name="range_title">Paplitimas</string>
     <string name="recordings">Įrašas</string>
     <string name="all_recordings">Visi įrašai</string>
-    <string name="sticker_credit">Lipdukas © huashu-bird-sticker (Huashu) · CC BY 4.0</string>
     <string name="play">Leisti</string>
     <string name="pause">Pristabdyti</string>
     <string name="load_failed">Įkelti nepavyko</string>
@@ -97,7 +96,7 @@
     <string name="profile_empty_favorites">Dar nėra mėgstamiausių — rūšies puslapyje paliesk širdelę</string>
     <string name="profile_empty_history">Dar nieko neklausei — paklausyk paukščių giesmių</string>
     <string name="profile_about_title">Apie ir duomenų šaltiniai</string>
-    <string name="profile_about_body">Taksonomija ir paplitimas: AviList v2026 (CC BY 4.0); pavadinimai: IOC World Bird List v15.2 (CC BY 3.0); matmenys ir ekologija: AVONET (CC BY 4.0); įrašai: xeno-canto ir iNaturalist bendradarbiai (CC licencijos nurodytos prie kiekvieno įrašo); nuotraukos: Wikimedia Commons ir iNaturalist (atitinkamos CC licencijos); lipdukai: huashu-bird-sticker, autorius Huashu (CC BY 4.0).</string>
+    <string name="profile_about_body">Taksonomija ir paplitimas: AviList v2026 (CC BY 4.0); pavadinimai: IOC World Bird List v15.2 (CC BY 3.0); matmenys ir ekologija: AVONET (CC BY 4.0); įrašai: xeno-canto ir iNaturalist bendradarbiai (CC licencijos nurodytos prie kiekvieno įrašo); nuotraukos: Wikimedia Commons ir iNaturalist (atitinkamos CC licencijos).</string>
     <string name="profile_feedback">Atsiliepimai</string>
     <string name="profile_feedback_hint">Pasakyk, ką manai arba kas nutiko ne taip</string>
     <string name="profile_send">Siųsti</string>

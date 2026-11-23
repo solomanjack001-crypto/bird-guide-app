@@ -49,7 +49,6 @@
     <string name="range_title">분포</string>
     <string name="recordings">녹음</string>
     <string name="all_recordings">모든 녹음</string>
-    <string name="sticker_credit">스티커 © huashu-bird-sticker(화叔) · CC BY 4.0</string>
     <string name="play">재생</string>
     <string name="pause">일시정지</string>
     <string name="load_failed">로드 실패</string>
@@ -97,7 +96,7 @@
     <string name="profile_empty_favorites">아직 즐겨찾기가 없어요 — 종 페이지에서 하트를 눌러보세요</string>
     <string name="profile_empty_history">아직 들은 소리가 없어요 — 새소리를 들어보세요</string>
     <string name="profile_about_title">정보 및 데이터 출처</string>
-    <string name="profile_about_body">분류 및 분포: AviList v2026(CC BY 4.0); 조류 이름: IOC World Bird List v15.2(CC BY 3.0); 측정 및 생태: AVONET(CC BY 4.0); 녹음: xeno-canto 및 iNaturalist 기여자(녹음마다 표시된 CC 라이선스); 사진: Wikimedia Commons 및 iNaturalist(각 CC 라이선스); 스티커: huashu-bird-sticker(Huashu, CC BY 4.0).</string>
+    <string name="profile_about_body">분류 및 분포: AviList v2026(CC BY 4.0); 조류 이름: IOC World Bird List v15.2(CC BY 3.0); 측정 및 생태: AVONET(CC BY 4.0); 녹음: xeno-canto 및 iNaturalist 기여자(녹음마다 표시된 CC 라이선스); 사진: Wikimedia Commons 및 iNaturalist(각 CC 라이선스).</string>
     <string name="profile_feedback">의견 보내기</string>
     <string name="profile_feedback_hint">생각이나 발견한 문제를 알려주세요</string>
     <string name="profile_send">보내기</string>

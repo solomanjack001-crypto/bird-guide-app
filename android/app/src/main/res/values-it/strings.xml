@@ -49,7 +49,6 @@
     <string name="range_title">Distribuzione</string>
     <string name="recordings">Registrazione</string>
     <string name="all_recordings">Tutte le registrazioni</string>
-    <string name="sticker_credit">Adesivo © huashu-bird-sticker (Huashu) · CC BY 4.0</string>
     <string name="play">Riproduci</string>
     <string name="pause">Pausa</string>
     <string name="load_failed">Caricamento non riuscito</string>
@@ -97,7 +96,7 @@
     <string name="profile_empty_favorites">Ancora nessun preferito — tocca il cuore nella pagina della specie</string>
     <string name="profile_empty_history">Non hai ancora ascoltato nulla — vai a sentire il canto degli uccelli</string>
     <string name="profile_about_title">Informazioni e fonti dei dati</string>
-    <string name="profile_about_body">Tassonomia e distribuzione: AviList v2026 (CC BY 4.0); nomi: IOC World Bird List v15.2 (CC BY 3.0); misure ed ecologia: AVONET (CC BY 4.0); registrazioni: contributori di xeno-canto e iNaturalist (licenze CC indicate per ogni registrazione); foto: Wikimedia Commons e iNaturalist (rispettive licenze CC); adesivi: huashu-bird-sticker di Huashu (CC BY 4.0).</string>
+    <string name="profile_about_body">Tassonomia e distribuzione: AviList v2026 (CC BY 4.0); nomi: IOC World Bird List v15.2 (CC BY 3.0); misure ed ecologia: AVONET (CC BY 4.0); registrazioni: contributori di xeno-canto e iNaturalist (licenze CC indicate per ogni registrazione); foto: Wikimedia Commons e iNaturalist (rispettive licenze CC).</string>
     <string name="profile_feedback">Feedback</string>
     <string name="profile_feedback_hint">Dicci cosa ne pensi o cosa non ha funzionato</string>
     <string name="profile_send">Invia</string>

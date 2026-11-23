@@ -49,7 +49,6 @@
     <string name="range_title">Verspreiding</string>
     <string name="recordings">Opname</string>
     <string name="all_recordings">Alle opnamen</string>
-    <string name="sticker_credit">Sticker © huashu-bird-sticker (Huashu) · CC BY 4.0</string>
     <string name="play">Afspelen</string>
     <string name="pause">Pauzeren</string>
     <string name="load_failed">Laden mislukt</string>
@@ -97,7 +96,7 @@
     <string name="profile_empty_favorites">Nog geen favorieten — tik op het hartje op de soortpagina</string>
     <string name="profile_empty_history">Nog niets beluisterd — ga vogelzang luisteren</string>
     <string name="profile_about_title">Over &amp; gegevensbronnen</string>
-    <string name="profile_about_body">Taxonomie &amp; verspreiding: AviList v2026 (CC BY 4.0); vogelnamen: IOC World Bird List v15.2 (CC BY 3.0); maten &amp; ecologie: AVONET (CC BY 4.0); opnamen: bijdragers van xeno-canto en iNaturalist (CC-licenties zoals vermeld per opname); foto\'s: Wikimedia Commons en iNaturalist (respectieve CC-licenties); stickers: huashu-bird-sticker van Huashu (CC BY 4.0).</string>
+    <string name="profile_about_body">Taxonomie &amp; verspreiding: AviList v2026 (CC BY 4.0); vogelnamen: IOC World Bird List v15.2 (CC BY 3.0); maten &amp; ecologie: AVONET (CC BY 4.0); opnamen: bijdragers van xeno-canto en iNaturalist (CC-licenties zoals vermeld per opname); foto\'s: Wikimedia Commons en iNaturalist (respectieve CC-licenties).</string>
     <string name="profile_feedback">Feedback</string>
     <string name="profile_feedback_hint">Vertel ons wat je ervan vindt of wat er misging</string>
     <string name="profile_send">Versturen</string>

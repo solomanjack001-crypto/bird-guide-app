@@ -49,7 +49,6 @@
     <string name="range_title">Utbredning</string>
     <string name="recordings">Inspelning</string>
     <string name="all_recordings">Alla inspelningar</string>
-    <string name="sticker_credit">Klistermärke © huashu-bird-sticker (Huashu) · CC BY 4.0</string>
     <string name="play">Spela upp</string>
     <string name="pause">Pausa</string>
     <string name="load_failed">Inläsningen misslyckades</string>
@@ -97,7 +96,7 @@
     <string name="profile_empty_favorites">Inga favoriter ännu — tryck på hjärtat på artens sida</string>
     <string name="profile_empty_history">Inget lyssnat ännu — gå och lyssna på fågelsång</string>
     <string name="profile_about_title">Om &amp; datakällor</string>
-    <string name="profile_about_body">Taxonomi &amp; utbredning: AviList v2026 (CC BY 4.0); fågelnamn: IOC World Bird List v15.2 (CC BY 3.0); mått &amp; ekologi: AVONET (CC BY 4.0); inspelningar: bidragsgivare på xeno-canto och iNaturalist (CC-licenser som anges per inspelning); foton: Wikimedia Commons och iNaturalist (respektive CC-licenser); klistermärken: huashu-bird-sticker av Huashu (CC BY 4.0).</string>
+    <string name="profile_about_body">Taxonomi &amp; utbredning: AviList v2026 (CC BY 4.0); fågelnamn: IOC World Bird List v15.2 (CC BY 3.0); mått &amp; ekologi: AVONET (CC BY 4.0); inspelningar: bidragsgivare på xeno-canto och iNaturalist (CC-licenser som anges per inspelning); foton: Wikimedia Commons och iNaturalist (respektive CC-licenser).</string>
     <string name="profile_feedback">Återkoppling</string>
     <string name="profile_feedback_hint">Berätta vad du tycker eller vad som gick fel</string>
     <string name="profile_send">Skicka</string>

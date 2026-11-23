@@ -49,7 +49,6 @@
     <string name="range_title">Utbredelse</string>
     <string name="recordings">Opptak</string>
     <string name="all_recordings">Alle opptak</string>
-    <string name="sticker_credit">Klistremerke © huashu-bird-sticker (Huashu) · CC BY 4.0</string>
     <string name="play">Spill av</string>
     <string name="pause">Pause</string>
     <string name="load_failed">Lasting mislyktes</string>
@@ -97,7 +96,7 @@
     <string name="profile_empty_favorites">Ingen favoritter ennå — trykk på hjertet på artssiden</string>
     <string name="profile_empty_history">Ingenting lyttet til ennå — gå og hør fuglesang</string>
     <string name="profile_about_title">Om &amp; datakilder</string>
-    <string name="profile_about_body">Taksonomi &amp; utbredelse: AviList v2026 (CC BY 4.0); fuglenavn: IOC World Bird List v15.2 (CC BY 3.0); mål &amp; økologi: AVONET (CC BY 4.0); opptak: bidragsytere på xeno-canto og iNaturalist (CC-lisenser som vist per opptak); bilder: Wikimedia Commons og iNaturalist (respektive CC-lisenser); klistremerker: huashu-bird-sticker av Huashu (CC BY 4.0).</string>
+    <string name="profile_about_body">Taksonomi &amp; utbredelse: AviList v2026 (CC BY 4.0); fuglenavn: IOC World Bird List v15.2 (CC BY 3.0); mål &amp; økologi: AVONET (CC BY 4.0); opptak: bidragsytere på xeno-canto og iNaturalist (CC-lisenser som vist per opptak); bilder: Wikimedia Commons og iNaturalist (respektive CC-lisenser).</string>
     <string name="profile_feedback">Tilbakemelding</string>
     <string name="profile_feedback_hint">Fortell oss hva du synes eller hva som gikk galt</string>
     <string name="profile_send">Send</string>

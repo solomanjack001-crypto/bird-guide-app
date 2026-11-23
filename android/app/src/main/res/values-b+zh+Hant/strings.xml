@@ -49,7 +49,6 @@
     <string name="range_title">分布</string>
     <string name="recordings">錄音</string>
     <string name="all_recordings">全部錄音</string>
-    <string name="sticker_credit">貼紙 © huashu-bird-sticker（花叔） · CC BY 4.0</string>
     <string name="play">播放</string>
     <string name="pause">暫停</string>
     <string name="load_failed">載入失敗</string>
@@ -97,7 +96,7 @@
     <string name="profile_empty_favorites">還沒有收藏，點物種頁的心形就能收藏</string>
     <string name="profile_empty_history">還沒聽過錄音，去聽聽鳥叫吧</string>
     <string name="profile_about_title">關於與資料來源</string>
-    <string name="profile_about_body">分類與分布：AviList v2026（CC BY 4.0）；多語言鳥名：IOC 世界鳥類名錄 v15.2（CC BY 3.0）；體型與生態：AVONET（CC BY 4.0）；錄音：xeno-canto 與 iNaturalist 貢獻者（各自 CC 授權，詳見每條錄音）；照片：Wikimedia Commons 與 iNaturalist（各自 CC 授權）；貼紙：huashu-bird-sticker（花叔，CC BY 4.0）。</string>
+    <string name="profile_about_body">分類與分布：AviList v2026（CC BY 4.0）；多語言鳥名：IOC 世界鳥類名錄 v15.2（CC BY 3.0）；體型與生態：AVONET（CC BY 4.0）；錄音：xeno-canto 與 iNaturalist 貢獻者（各自 CC 授權，詳見每條錄音）；照片：Wikimedia Commons 與 iNaturalist（各自 CC 授權）。</string>
     <string name="profile_feedback">意見回饋</string>
     <string name="profile_feedback_hint">說說你的想法或發現的問題</string>
     <string name="profile_send">傳送</string>
