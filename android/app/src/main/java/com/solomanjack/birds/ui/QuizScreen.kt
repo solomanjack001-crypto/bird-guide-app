@@ -159,7 +159,7 @@ fun QuizScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                     QuizOptionRow(
                         name = summary?.displayName ?: opt.nameZh ?: opt.nameEn,
                         scientific = summary?.scientificName ?: opt.nameEn,
-                        stickerUrl = summary?.stickerUrl,
+                        imageUrl = summary?.displayImageUrl,
                         state = when {
                             picked == null -> 0
                             isAnswer -> 1
@@ -266,7 +266,7 @@ private fun QuizQuestionCard(app: BirdsApp, question: QuizQuestion, dark: Boolea
 private fun QuizOptionRow(
     name: String,
     scientific: String,
-    stickerUrl: String?,
+    imageUrl: String?,
     state: Int, // 0 idle, 1 correct, 2 wrong pick
     dark: Boolean,
     onClick: () -> Unit,
@@ -292,8 +292,8 @@ private fun QuizOptionRow(
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (stickerUrl != null) {
-            StickerView(stickerUrl, 40)
+        if (imageUrl != null) {
+            StickerView(imageUrl, 40)
             Spacer(Modifier.size(10.dp))
         }
         Column(Modifier.weight(1f)) {

@@ -258,7 +258,7 @@ private fun TodayCard(
                 .padding(20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            CutoutImage(bird.stickerUrl, height = 70, modifier = Modifier.width(70.dp))
+            CutoutImage(bird.displayImageUrl, height = 70, modifier = Modifier.width(70.dp))
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -349,7 +349,7 @@ private fun HotCard(species: SpeciesSummary, onClick: () -> Unit) {
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            CutoutImage(species.stickerUrl, height = 62, modifier = Modifier.padding(top = 14.dp))
+            CutoutImage(species.displayImageUrl, height = 62, modifier = Modifier.padding(top = 14.dp))
             Text(
                 species.displayName,
                 fontSize = 13.sp, fontWeight = FontWeight.Bold,

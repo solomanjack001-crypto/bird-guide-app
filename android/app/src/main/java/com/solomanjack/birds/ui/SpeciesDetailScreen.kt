@@ -92,8 +92,10 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
     // slide to open it large; null = closed.
     var viewerIndex by remember { mutableStateOf<Int?>(null) }
     // Paywall gate （付费墙第一期，泉 2026-11-22): non-free species
-    // stay locked until the full version is bought — gallery shows
-    // the sticker only, recordings are replaced by the lock card,
+    // stay locked until the full version is bought — the gallery
+    // collapses to ONE preview image (display chain: our own
+    // sticker, else the first photo, else the silhouette; 泉
+    // 2026-11-23), recordings are replaced by the lock card,
     // and nothing here may hand a recording to the player.
     val unlocked by app.entitlements.unlocked.collectAsState()
     val locked = !FreeTier.isFree(speciesId) && !unlocked
@@ -215,20 +217,38 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                 radius = 30,
             ) {
                 Column(Modifier.fillMaxWidth()) {
-                    if (galleryPhotos.isEmpty()) {
+                    if (locked) {
+                        // Locked preview: exactly one image via the
+                        // display chain, not tappable — the full
+                        // gallery is full-version content.
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 18.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            CutoutImage(sp.displayImageUrl, height = 190)
+                        }
+                    } else if (galleryPhotos.isEmpty()) {
+                        // No photos: the chain's head (our own
+                        // sticker when we have one, else the
+                        // silhouette placeholder) stands alone.
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = 18.dp)
-                                .clickable { viewerIndex = 0 },
+                                .clickable(enabled = sp.stickerUrl != null) { viewerIndex = 0 },
                             contentAlignment = Alignment.Center,
                         ) {
-                            CutoutImage(sp.stickerUrl, height = 190)
+                            CutoutImage(sp.displayImageUrl, height = 190)
                         }
                     } else {
                         // Gallery (iOS parity): real photos first,
-                        // the sticker as the final slide.
-                        val pagerState = rememberPagerState { galleryPhotos.size + 1 }
+                        // our own sticker as the final slide — only
+                        // when this species has one.
+                        val slideCount =
+                            galleryPhotos.size + if (sp.stickerUrl != null) 1 else 0
+                        val pagerState = rememberPagerState { slideCount }
                         Box(Modifier.fillMaxWidth()) {
                             HorizontalPager(
                                 state = pagerState,
@@ -261,7 +281,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                                 }
                             }
                             Text(
-                                "${pagerState.currentPage + 1} / ${galleryPhotos.size + 1}",
+                                "${pagerState.currentPage + 1} / $slideCount",
                                 fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
                                 color = Color.White,
                                 modifier = Modifier
@@ -647,7 +667,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
     viewerIndex?.let { start ->
         PhotoViewerDialog(
             photos = galleryPhotos,
-            stickerUrl = detail?.summary?.stickerUrl ?: "",
+            stickerUrl = detail?.summary?.stickerUrl,
             startIndex = start,
             onClose = { viewerIndex = null },
         )

@@ -113,7 +113,7 @@ fun PlayerScreen(app: BirdsApp, onBack: () -> Unit) {
         }
         Spacer(Modifier.height(16.dp))
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            CutoutImage(species.stickerUrl, height = 170)
+            CutoutImage(species.displayImageUrl, height = 170)
         }
         Text(
             species.displayName,

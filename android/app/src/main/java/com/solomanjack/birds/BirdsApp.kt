@@ -6,11 +6,15 @@ import com.solomanjack.birds.billing.BillingManager
 import com.solomanjack.birds.data.BirdRepository
 import com.solomanjack.birds.data.DataPackManager
 import com.solomanjack.birds.data.EntitlementStore
+import com.solomanjack.birds.data.OwnStickers
 
 /** Holds the app-wide singletons (datapack, repository, audio engine). */
 class BirdsApp : Application() {
 
     val dataPack: DataPackManager by lazy { DataPackManager(this) }
+    /** Species whose sticker artwork is our own redraw (seed +
+     *  background-refreshed manifest); gates every sticker display. */
+    val ownStickers: OwnStickers by lazy { OwnStickers(this) }
     val history: com.solomanjack.birds.data.HistoryStore by lazy {
         com.solomanjack.birds.data.HistoryStore(this)
     }
@@ -30,5 +34,5 @@ class BirdsApp : Application() {
 
     /** Valid once the datapack phase is Ready. */
     fun repository(): BirdRepository =
-        repo ?: BirdRepository(dataPack.database()).also { repo = it }
+        repo ?: BirdRepository(dataPack.database(), ownStickers).also { repo = it }
 }

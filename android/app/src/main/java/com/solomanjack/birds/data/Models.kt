@@ -40,10 +40,27 @@ data class SpeciesSummary(
     /** Number of picks carried in the datapack for this species. */
     val callCount: Int = 0,
     val iucn: String? = null,
+    /** Our OWN redrawn sticker's URL — non-null only for species in
+     *  the OwnStickers manifest （泉 2026-11-23: huashu sticker files
+     *  are never referenced anymore). */
     val stickerUrl: String?,
+    /** First real photo from the pack photos table: the display
+     *  fallback for species without a sticker of our own. */
+    val firstPhotoUrl: String? = null,
     /** Name in the UI language from the pack names table, if any. */
     val nameLocal: String? = null,
 ) {
+    /** Full-size display image, via the fallback chain: our own
+     *  sticker, else the first photo, else null — null is what makes
+     *  the UI show the mist silhouette placeholder. */
+    val displayImageUrl: String? get() = stickerUrl ?: firstPhotoUrl
+
+    /** Thumbnail variant of the display image for lists and grids:
+     *  the own sticker's thumb, else the photo itself (Glide
+     *  downsamples it into the cell). */
+    val displayThumbUrl: String?
+        get() = stickerUrl?.let { OwnStickers.thumbUrl(it) } ?: firstPhotoUrl
+
     /** iOS displayCallCount: what the app can actually list — the
      *  full list is capped at 30 per species （泉 2026-11-21), so the
      *  raw XC archive total (thousands) is never displayed. */

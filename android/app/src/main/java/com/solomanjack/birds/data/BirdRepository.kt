@@ -9,7 +9,10 @@ import android.database.sqlite.SQLiteDatabase
  * picks, localized names from the `names` table).
  * All calls are blocking; invoke from a background dispatcher.
  */
-class BirdRepository(private val db: SQLiteDatabase) {
+class BirdRepository(
+    private val db: SQLiteDatabase,
+    private val ownStickers: OwnStickers,
+) {
 
     private val localizedNames: Map<String, String> by lazy {
         if (!AppLanguage.usesNamesTable) return@lazy emptyMap()
@@ -35,30 +38,38 @@ class BirdRepository(private val db: SQLiteDatabase) {
 
     private fun summary(c: Cursor): SpeciesSummary {
         val id = c.getString(c.getColumnIndexOrThrow("id"))
+        val orderEn = c.str("order_en") ?: ""
+        val familyEn = c.str("family_en") ?: ""
         return SpeciesSummary(
             id = id,
             nameZh = c.str("name_zh"),
             nameEn = c.str("name_en"),
             scientificName = c.str("scientific_name") ?: id.replace('_', ' '),
-            orderEn = c.str("order_en") ?: "",
+            orderEn = orderEn,
             orderZh = c.str("order_zh"),
-            familyEn = c.str("family_en") ?: "",
+            familyEn = familyEn,
             familyZh = c.str("family_zh"),
             xcCount = c.dbl("xc_count")?.toInt() ?: 0,
             callCount = c.dbl("call_count")?.toInt() ?: 0,
             iucn = c.str("iucn"),
-            stickerUrl = c.str("cdn_url"),
+            // Sticker URL only for species we redrew ourselves
+            // (OwnStickers manifest); the pack's stickers table and
+            // the huashu file tree behind it are no longer consulted
+            // （泉 2026-11-23).
+            stickerUrl = if (ownStickers.has(id)) {
+                OwnStickers.fullUrl(orderEn, familyEn, id)
+            } else null,
+            firstPhotoUrl = firstPhotoBySpecies[id],
             nameLocal = localizedNames[id],
         )
     }
 
     private val summarySql = """
         SELECT s.id, s.name_zh, s.name_en, s.scientific_name, s.order_en, s.order_zh,
-               s.family_en, s.family_zh, s.xc_count, st.cdn_url,
+               s.family_en, s.family_zh, s.xc_count,
                (SELECT COUNT(*) FROM calls cl WHERE cl.species_id = s.id) AS call_count,
                cv.iucn AS iucn
         FROM species s
-        LEFT JOIN stickers st ON st.species_id = s.id
         LEFT JOIN conservation cv ON cv.species_id = s.id
     """.trimIndent()
 
@@ -183,6 +194,27 @@ class BirdRepository(private val db: SQLiteDatabase) {
             "SELECT name FROM sqlite_master WHERE type='table' AND name='photos'",
             null,
         ).use { it.moveToFirst() }
+    }
+
+    /** First photo (lowest idx) per species, resolved once — backs
+     *  the display-image fallback chain on SpeciesSummary for the
+     *  many list surfaces that never load a full photo list. */
+    private val firstPhotoBySpecies: Map<String, String> by lazy {
+        if (!hasPhotos) return@lazy emptyMap()
+        val map = HashMap<String, String>(11000)
+        db.rawQuery(
+            """SELECT species_id, file FROM photos
+               WHERE idx = (SELECT MIN(idx) FROM photos p
+                            WHERE p.species_id = photos.species_id)""",
+            null,
+        ).use { c ->
+            while (c.moveToNext()) {
+                val sid = c.str("species_id") ?: continue
+                val file = c.str("file") ?: continue
+                map[sid] = "https://tangoai.club/birds/photos/$sid/$file"
+            }
+        }
+        map
     }
 
     /** Real photos for the detail gallery (pack v1.5+); empty on

@@ -43,19 +43,21 @@ import com.solomanjack.birds.data.BirdPhoto
 
 /**
  * Full-screen photo viewer （泉 2026-11-20): the gallery slides
- * (real photos first, the sticker last) at full size; swipe to
- * switch, pinch or double-tap to zoom, drag to pan while zoomed.
+ * (real photos first, our own sticker last when the species has
+ * one) at full size; swipe to switch, pinch or double-tap to
+ * zoom, drag to pan while zoomed.
  * One shared zoom state, reset on every page change, and the
  * pager locks while zoomed so pans never fight page swipes.
  */
 @Composable
 fun PhotoViewerDialog(
     photos: List<BirdPhoto>,
-    stickerUrl: String,
+    stickerUrl: String?,
     startIndex: Int,
     onClose: () -> Unit,
 ) {
-    val slideCount = photos.size + 1
+    val slideCount = photos.size + if (stickerUrl != null) 1 else 0
+    if (slideCount == 0) return
     Dialog(
         onDismissRequest = onClose,
         properties = DialogProperties(
@@ -146,7 +148,7 @@ fun PhotoViewerDialog(
                         )
                     }
                 } else {
-                    // Sticker slide: transparent cutout on the
+                    // Own-sticker slide: transparent cutout on the
                     // app's pale page tint, not on black.
                     Box(
                         Modifier

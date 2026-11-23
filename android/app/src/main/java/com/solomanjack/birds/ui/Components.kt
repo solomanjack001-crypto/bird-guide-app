@@ -52,6 +52,7 @@ import com.solomanjack.birds.R
 import com.solomanjack.birds.audio.AudioPlayer
 import com.solomanjack.birds.data.AppLanguage
 import com.solomanjack.birds.data.BirdCall
+import com.solomanjack.birds.data.OwnStickers
 import com.solomanjack.birds.data.SpeciesSummary
 import com.solomanjack.birds.theme.BirdsColors
 import android.graphics.drawable.Drawable
@@ -363,7 +364,11 @@ fun StickerView(url: String?, size: Int = 56) {
     ) {
         if (url != null) {
             GlideImage(
-                model = url.replace("/birds/stickers/", "/birds/stickers-thumb/"),
+                // Own-sticker URLs resolve to their 360px thumb; a
+                // photo URL passes through unchanged (Glide
+                // downsamples) and the full URL stays the error
+                // fallback either way.
+                model = OwnStickers.thumbUrl(url),
                 errorModel = url,
                 seed = url,
                 placeholderRatio = if (size >= 90) 0.78f else 0.84f,
@@ -413,7 +418,7 @@ fun SpeciesGridCard(species: SpeciesSummary, modifier: Modifier = Modifier, onCl
                 .padding(horizontal = 10.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            CutoutImage(species.stickerUrl, height = 78)
+            CutoutImage(species.displayImageUrl, height = 78)
             Text(
                 species.displayName,
                 fontSize = 14.sp, fontWeight = FontWeight.Bold,
@@ -464,7 +469,7 @@ fun SpeciesListRow(
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            StickerView(species.stickerUrl, size = 56)
+            StickerView(species.displayImageUrl, size = 56)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(

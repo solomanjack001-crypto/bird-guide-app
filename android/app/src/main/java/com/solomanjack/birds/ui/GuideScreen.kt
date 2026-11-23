@@ -114,12 +114,13 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
             familySpecies[familyEn] = list
             // Proactively warm the image cache for this family (泉
             // 2026-11-20): switching category should not leave rows
-            // blank while their stickers trickle in one by one.
+            // blank while their images trickle in one by one. The
+            // prefetch follows the display chain (own-sticker thumb,
+            // else first photo) — exactly what the rows will load.
             val glide = Glide.with(context.applicationContext)
             list.take(60).forEach { sp ->
-                sp.stickerUrl?.let {
-                    glide.load(it.replace("/birds/stickers/", "/birds/stickers-thumb/"))
-                        .preload(168, 168)
+                sp.displayThumbUrl?.let {
+                    glide.load(it).preload(168, 168)
                 }
             }
         }
@@ -422,7 +423,7 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                         items(orderHits, key = { "o-${it.en}" }) { order ->
                             GuideHitRow(
                                 tag = stringResource(R.string.tag_order),
-                                title = order.display, sub = order.en, stickerUrl = null,
+                                title = order.display, sub = order.en, imageUrl = null,
                                 dark = dark,
                             ) {
                                 query = ""
@@ -434,7 +435,7 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                                 tag = stringResource(R.string.tag_family),
                                 title = family.display,
                                 sub = "${family.en} · " + pluralStringResource(R.plurals.count_species, family.speciesCount, family.speciesCount),
-                                stickerUrl = null,
+                                imageUrl = null,
                                 dark = dark,
                             ) {
                                 query = ""
@@ -445,7 +446,7 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                             GuideHitRow(
                                 tag = stringResource(R.string.tag_species),
                                 title = sp.displayName, sub = sp.scientificName,
-                                stickerUrl = sp.stickerUrl, dark = dark,
+                                imageUrl = sp.displayImageUrl, dark = dark,
                             ) { onOpenSpecies(sp.id) }
                         }
                         return@LazyColumn
@@ -579,7 +580,7 @@ private fun GuideSpeciesRow(sp: SpeciesSummary, dark: Boolean, onClick: () -> Un
             .padding(horizontal = 13.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        StickerView(sp.stickerUrl, 38)
+        StickerView(sp.displayImageUrl, 38)
         Spacer(Modifier.width(9.dp))
         Column(Modifier.weight(1f)) {
             Text(
@@ -604,13 +605,13 @@ private fun GuideSpeciesRow(sp: SpeciesSummary, dark: Boolean, onClick: () -> Un
     }
 }
 
-/** Search hit row with a 目/科/种 tag (sticker thumb for species). */
+/** Search hit row with a 目/科/种 tag (display thumb for species). */
 @Composable
 private fun GuideHitRow(
     tag: String,
     title: String,
     sub: String,
-    stickerUrl: String?,
+    imageUrl: String?,
     dark: Boolean,
     onClick: () -> Unit,
 ) {
@@ -623,8 +624,8 @@ private fun GuideHitRow(
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (stickerUrl != null) {
-            StickerView(stickerUrl, 38)
+        if (imageUrl != null) {
+            StickerView(imageUrl, 38)
         } else {
             Box(
                 modifier = Modifier
