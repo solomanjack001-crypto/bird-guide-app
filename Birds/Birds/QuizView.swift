@@ -7,6 +7,7 @@ import SwiftUI
 struct QuizView: View {
     let db: BirdDatabase
     @EnvironmentObject var audio: AudioPlayer
+    @EnvironmentObject var ownStickers: OwnStickerStore
     @Environment(\.requestReview) private var requestReview
     @State private var quiz: BirdsAPI.Quiz?
     @State private var index = 0
@@ -198,7 +199,7 @@ struct QuizView: View {
             audio.stop()
         } label: {
             VStack(spacing: 0) {
-                CutoutView(urlString: summary?.stickerURL, height: 56)
+                CutoutView(urlString: summary?.displayImageURL(own: ownStickers), height: 56)
                     .padding(.top, 14)
                 Text(summary?.displayName
                      ?? (AppLanguage.isChinese ? (opt.name_zh ?? opt.name_en) : opt.name_en))

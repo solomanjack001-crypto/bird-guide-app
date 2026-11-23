@@ -161,7 +161,8 @@ final class BirdDatabase {
     }
 
     /// Real photos for the detail gallery (datapack v1.5+); empty on
-    /// older packs, where the gallery falls back to the sticker.
+    /// older packs, where the gallery falls back to the own sticker
+    /// (when we have redrawn the species) or the silhouette.
     func photos(for speciesId: String) -> [BirdPhoto] {
         guard hasPhotos else { return [] }
         return query("""
@@ -225,13 +226,19 @@ final class BirdDatabase {
 
     private var enrichedSpeciesSQL: String {
         // xc_count exists only in datapack v1.3+; fall back to NULL there.
+        // The first-photo file rides along (v1.5+) so list surfaces can
+        // run the display chain (own sticker → photo → silhouette)
+        // without a per-row photo query. The pack's stickers table is
+        // no longer read: its cdn_url points at the third-party
+        // library we may not ship (2026-11-23); own-sticker URLs are
+        // built from the taxonomy columns instead (OwnStickers.swift).
         """
-        SELECT s.id, s.name_zh, s.name_en, s.scientific_name, s.family_en, s.family_zh,
-               st.cdn_url AS sticker_url, cv.iucn AS iucn,
+        SELECT s.id, s.name_zh, s.name_en, s.scientific_name, s.order_en, s.family_en, s.family_zh,
+               cv.iucn AS iucn,
                \(hasXcCount ? "s.xc_count" : "NULL") AS xc_count,
+               \(hasPhotos ? "(SELECT p.file FROM photos p WHERE p.species_id = s.id ORDER BY p.idx LIMIT 1)" : "NULL") AS first_photo_file,
                (SELECT COUNT(*) FROM calls c WHERE c.species_id = s.id) AS call_count
         FROM species s
-        LEFT JOIN stickers st ON st.species_id = s.id
         LEFT JOIN conservation cv ON cv.species_id = s.id
         """
     }
@@ -244,21 +251,14 @@ final class BirdDatabase {
                        nameLocal: localizedNames?[id],
                        scientificName: str(row, "scientific_name") ?? "",
                        iucn: str(row, "iucn"),
-                       stickerURL: str(row, "sticker_url"),
+                       orderEn: str(row, "order_en"),
+                       firstPhotoURL: str(row, "first_photo_file").map {
+                           "https://tangoai.club/birds/photos/\(id)/\($0)"
+                       },
                        callCount: Int(dbl(row, "call_count") ?? 0),
                        xcCount: Int(dbl(row, "xc_count") ?? 0),
                        familyZh: str(row, "family_zh"),
                        familyEn: str(row, "family_en"))
-    }
-
-    /// Sticker of the first species (by sequence) in an order — used as
-    /// the 分类速览 thumbnail on the Discover tab.
-    func firstSticker(inOrder orderEn: String) -> String? {
-        query("""
-            SELECT st.cdn_url AS url FROM species s
-            JOIN stickers st ON st.species_id = s.id
-            WHERE s.order_en = ? ORDER BY s.seq LIMIT 1
-            """, [orderEn]).first.flatMap { str($0, "url") }
     }
 
     // MARK: - Calls
@@ -373,7 +373,6 @@ final class BirdDatabase {
             iucn: c.flatMap { str($0, "iucn") },
             cites: c.flatMap { str($0, "cites") },
             chinaProtection: c.flatMap { str($0, "china_protection") },
-            stickerURL: sum.stickerURL,
             note: note,
             calls: calls(for: speciesId, limit: 10),
             callCount: callCount(for: speciesId))

@@ -22,7 +22,11 @@ struct SpeciesSummary: Identifiable, Hashable {
     let scientificName: String
     // Enrichment (present when loaded via the joined queries)
     var iucn: String? = nil
-    var stickerURL: String? = nil
+    /// Taxonomy path segments, used to build the own-sticker URL.
+    var orderEn: String? = nil
+    /// First real photo (datapack v1.5+ photos table), the display
+    /// fallback for species we have not redrawn a sticker for.
+    var firstPhotoURL: String? = nil
     var callCount: Int = 0
     /// Total recordings on xeno-canto (datapack v1.3+); 0 when unknown.
     var xcCount: Int = 0
@@ -242,8 +246,6 @@ struct SpeciesDetail {
     let iucn: String?
     let cites: String?
     let chinaProtection: String?
-    // sticker
-    let stickerURL: String?
     // notes + calls (calls holds the top recordings by quality)
     let note: FieldNote?
     let calls: [BirdCall]

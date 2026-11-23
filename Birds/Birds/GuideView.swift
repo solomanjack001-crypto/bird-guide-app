@@ -9,6 +9,7 @@ import SwiftUI
 /// field swaps the right pane to cross-order 目/科/种 results.
 struct GuideView: View {
     let db: BirdDatabase
+    @EnvironmentObject var ownStickers: OwnStickerStore
     @State private var orders: [TaxonGroup] = []
     @State private var selectedOrder: TaxonGroup?
     @State private var families: [TaxonGroup] = []
@@ -331,7 +332,7 @@ struct GuideView: View {
             path.append(sp.id)
         } label: {
             HStack(spacing: 9) {
-                StickerView(urlString: sp.stickerURL, size: 38)
+                StickerView(urlString: sp.displayImageURL(own: ownStickers), size: 38)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(sp.displayName)
                         .font(.system(size: 12.5, weight: .bold))
@@ -436,7 +437,7 @@ struct GuideView: View {
                     select(order: order, scrollRail: true)
                 } label: {
                     hitContent(tagKey: "tag.order", title: order.displayName,
-                               sub: order.nameEn, sticker: nil)
+                               sub: order.nameEn, sticker: nil, useImage: false)
                 }
                 .buttonStyle(.plain)
             case .family(let order, let family):
@@ -446,7 +447,7 @@ struct GuideView: View {
                 } label: {
                     hitContent(tagKey: "tag.family", title: family.displayName,
                                sub: "\(family.nameEn) · \(countSpeciesText(family.count))",
-                               sticker: nil)
+                               sticker: nil, useImage: false)
                 }
                 .buttonStyle(.plain)
             case .species(let sp):
@@ -454,16 +455,20 @@ struct GuideView: View {
                     path.append(sp.id)
                 } label: {
                     hitContent(tagKey: "tag.species", title: sp.displayName,
-                               sub: sp.scientificName, sticker: sp.stickerURL)
+                               sub: sp.scientificName, sticker: sp.displayImageURL(own: ownStickers),
+                               useImage: true)
                 }
                 .buttonStyle(.plain)
             }
         }
     }
 
-    private func hitContent(tagKey: String, title: String, sub: String, sticker: String?) -> some View {
+    private func hitContent(tagKey: String, title: String, sub: String, sticker: String?, useImage: Bool) -> some View {
         HStack(spacing: 9) {
-            if let sticker {
+            if useImage {
+                // Species hit: the display-chain image; a nil URL
+                // (no own sticker, no photo) renders the silhouette
+                // placeholder inside StickerView.
                 StickerView(urlString: sticker, size: 38)
             } else {
                 ZStack {
@@ -532,11 +537,14 @@ struct GuideView: View {
             familySpecies[familyEn] = list
             // Proactively warm the image cache for this family (泉
             // 2026-11-20): switching category should not leave rows
-            // blank while their stickers trickle in one by one.
+            // blank while their images trickle in one by one. Only
+            // own-sticker thumbnails are prefetched — they are the
+            // small files; photos load on demand as rows appear.
             let urls = list.prefix(60).compactMap { sp -> URL? in
-                guard let u = sp.stickerURL else { return nil }
+                guard let u = sp.displayImageURL(own: ownStickers),
+                      u.contains("/own-stickers/") else { return nil }
                 return URL(string: u.replacingOccurrences(
-                    of: "/birds/stickers/", with: "/birds/stickers-thumb/"))
+                    of: "/birds/own-stickers/", with: "/birds/own-stickers-thumb/"))
             }
             if !urls.isEmpty {
                 ImagePrefetcher(urls: urls).start()

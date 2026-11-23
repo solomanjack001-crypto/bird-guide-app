@@ -10,6 +10,7 @@ struct MineView: View {
     @EnvironmentObject var pack: DataPackManager
     @EnvironmentObject var audio: AudioPlayer
     @EnvironmentObject var entitlement: EntitlementStore
+    @EnvironmentObject var ownStickers: OwnStickerStore
     @State private var showPaywall = false
     @Environment(\.requestReview) private var requestReview
     @AppStorage("appearance") private var appearance = 0
@@ -85,7 +86,7 @@ struct MineView: View {
             ZStack {
                 Circle().fill(Color.card)
                     .shadow(color: Color.glassShadow, radius: 6, y: 2)
-                CutoutView(urlString: db.summary(for: "Zosterops_japonicus")?.stickerURL, height: 44)
+                CutoutView(urlString: db.summary(for: "Zosterops_japonicus")?.displayImageURL(own: ownStickers), height: 44)
             }
             .frame(width: 58, height: 58)
             VStack(alignment: .leading, spacing: 2) {
@@ -156,7 +157,7 @@ struct MineView: View {
                                 SpeciesDetailView(db: db, speciesId: id)
                             } label: {
                                 VStack(spacing: 0) {
-                                    CutoutView(urlString: sp.stickerURL, height: 48)
+                                    CutoutView(urlString: sp.displayImageURL(own: ownStickers), height: 48)
                                         .padding(.top, 10)
                                     Text(sp.displayName)
                                         .font(.system(size: 10, weight: .bold))

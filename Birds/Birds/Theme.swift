@@ -412,8 +412,10 @@ struct StickerView: View {
             if let urlString,
                let full = URL(string: urlString),
                let url = URL(string: urlString.replacingOccurrences(
-                   of: "/birds/stickers/", with: "/birds/stickers-thumb/")) {
-                // List-size views load the 360px server thumbnail;
+                   of: "/birds/own-stickers/", with: "/birds/own-stickers-thumb/")) {
+                // List-size views load the 360px server thumbnail of
+                // our own stickers; photo URLs pass through unchanged
+                // (the replacement simply does not match them).
                 // Kingfisher memory+disk cache, downsampled decode.
                 KFImage(url)
                     .alternativeSources([.network(full)])

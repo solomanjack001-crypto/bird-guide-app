@@ -7,6 +7,7 @@ struct BirdsApp: App {
     @StateObject private var favorites = FavoritesStore()
     @StateObject private var audio = AudioPlayer()
     @StateObject private var entitlement = EntitlementStore()
+    @StateObject private var ownStickers = OwnStickerStore()
 
     init() {
         // Image cache (Kingfisher): memory + disk tiers, sized for the
@@ -24,10 +25,15 @@ struct BirdsApp: App {
                 .environmentObject(favorites)
                 .environmentObject(audio)
                 .environmentObject(entitlement)
+                .environmentObject(ownStickers)
                 .task { await pack.bootstrap() }
                 // Paywall: reconcile the cached unlock flag with
                 // StoreKit entitlements at launch.
                 .task { await entitlement.refreshEntitlements() }
+                // Own-sticker manifest: adopt a newer remote set in
+                // the background; the seed/persisted set already
+                // covers this launch.
+                .task { await ownStickers.refresh() }
         }
     }
 }

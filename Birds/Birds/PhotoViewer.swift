@@ -3,8 +3,11 @@ import SwiftUI
 
 /// Full-screen photo viewer (泉 2026-11-20): tapping a gallery
 /// slide opens the original image large; swipe to switch slides
-/// (real photos first, the sticker last — same order as the detail
-/// gallery), pinch or double-tap to zoom, drag to pan while zoomed.
+/// (real photos first, our own sticker last when the species has
+/// one — the same list as the detail gallery), pinch or
+/// double-tap to zoom, drag to pan while zoomed. A nil stickerURL
+/// means no sticker slide; photos + nil sticker (a species with
+/// neither) degrades to a single silhouette page.
 struct PhotoViewerView: View {
     let photos: [BirdPhoto]
     let stickerURL: String?
@@ -19,27 +22,40 @@ struct PhotoViewerView: View {
         _index = State(initialValue: startIndex)
     }
 
-    private var slideCount: Int { photos.count + 1 }
+    private var slideCount: Int { photos.count + (stickerURL != nil ? 1 : 0) }
 
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            TabView(selection: $index) {
-                ForEach(Array(photos.enumerated()), id: \.element.id) { i, photo in
-                    ZoomablePhoto(urlString: photo.url)
-                        .tag(i)
+            if slideCount > 0 {
+                TabView(selection: $index) {
+                    ForEach(Array(photos.enumerated()), id: \.element.id) { i, photo in
+                        ZoomablePhoto(urlString: photo.url)
+                            .tag(i)
+                    }
+                    if let stickerURL {
+                        // Sticker slide: the cutout is transparent,
+                        // so it sits on the app's pale page tint
+                        // instead of black.
+                        ZStack {
+                            Color(red: 0.937, green: 0.973, blue: 0.961)
+                                .ignoresSafeArea()
+                            CutoutView(urlString: stickerURL, height: 420)
+                                .padding(24)
+                        }
+                        .tag(photos.count)
+                    }
                 }
-                // Sticker slide: the cutout is transparent, so it
-                // sits on the app's pale page tint instead of black.
+                .tabViewStyle(.page(indexDisplayMode: .never))
+            } else {
+                // No photos and no own sticker: one placeholder page.
                 ZStack {
                     Color(red: 0.937, green: 0.973, blue: 0.961)
                         .ignoresSafeArea()
-                    CutoutView(urlString: stickerURL, height: 420)
+                    CutoutView(urlString: nil, height: 420)
                         .padding(24)
                 }
-                .tag(photos.count)
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
 
             VStack {
                 HStack {
@@ -51,12 +67,14 @@ struct PhotoViewerView: View {
                             .background(Color.black.opacity(0.45), in: Circle())
                     }
                     Spacer()
-                    Text("\(index + 1) / \(slideCount)")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(Color.black.opacity(0.45), in: Capsule())
+                    if slideCount > 0 {
+                        Text("\(index + 1) / \(slideCount)")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 4)
+                            .background(Color.black.opacity(0.45), in: Capsule())
+                    }
                 }
                 Spacer()
                 if photos.indices.contains(index) {

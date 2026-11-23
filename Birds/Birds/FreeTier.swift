@@ -3,10 +3,11 @@ import StoreKit
 
 /// Free-tier species （泉 2026-11-22 定稿 34 种，
 /// docs/free-tier-list-draft.md): their photos and recordings are
-/// fully open to everyone. Every other species shows the sticker
-/// and the basic data (taxonomy / measurements / notes / eco /
-/// range) until the full version is bought; photos and recordings
-/// sit behind the paywall.
+/// fully open to everyone. Every other species shows a single
+/// preview image (own sticker → first photo → silhouette) and
+/// the basic data (taxonomy / measurements / notes / eco /
+/// range) until the full version is bought; the photo set and
+/// recordings sit behind the paywall.
 enum FreeTier {
     static let speciesIDs: Set<String> = [
         "Passer_montanus", "Pica_serica", "Upupa_epops", "Hirundo_rustica",

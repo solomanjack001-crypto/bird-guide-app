@@ -2,9 +2,10 @@ import Kingfisher
 import SwiftUI
 
 /// Bird species detail （晨雾青谷， 方案 A): floating back / favorite
-/// buttons, glass gallery card (carousel of real photos with the
-/// sticker as the final slide when the pack has photos, sticker-only
-/// otherwise) with name + tags + per-photo credit inside, AVONET
+/// buttons, glass gallery card (carousel of real photos, with our
+/// own sticker as the final slide when we have redrawn the species;
+/// a single chain preview image otherwise) with name + tags +
+/// per-photo credit inside, AVONET
 /// 4-grid, ID notes, range, recordings with
 /// in-row playback, and always-visible license info.
 struct SpeciesDetailView: View {
@@ -13,6 +14,7 @@ struct SpeciesDetailView: View {
     @EnvironmentObject var favorites: FavoritesStore
     @EnvironmentObject var audio: AudioPlayer
     @EnvironmentObject var entitlement: EntitlementStore
+    @EnvironmentObject var ownStickers: OwnStickerStore
     @Environment(\.dismiss) private var dismiss
     @State private var detail: SpeciesDetail?
     @State private var rangeExpanded = false
@@ -23,8 +25,10 @@ struct SpeciesDetailView: View {
     @State private var showPaywall = false
 
     /// Paywall gate （泉 2026-11-22): species outside the free
-    /// tier keep photos + recordings locked until the full
-    /// version is bought; sticker and all text data stay open.
+    /// tier keep their photo set + recordings locked until the
+    /// full version is bought; a single preview image (display
+    /// chain: own sticker → first photo → silhouette) and all
+    /// text data stay open.
     private var isLocked: Bool {
         !FreeTier.isFree(speciesId) && !entitlement.unlocked
     }
@@ -194,12 +198,14 @@ struct SpeciesDetailView: View {
     @ViewBuilder
     private func galleryMedia(_ d: SpeciesDetail) -> some View {
         // Locked species never enter the photo carousel: they
-        // fall into the sticker-only branch below.
+        // fall into the single-preview branch below.
         if !d.photos.isEmpty, !isLocked {
-            // Slides: the real photos first, the sticker as the final
-            // slide (泉 2026-11-19: the sticker stays in the carousel
-            // once photos land, it is not replaced by them).
-            let slideCount = d.photos.count + 1
+            // Slides: the real photos first; our own sticker joins
+            // as the final slide only when we have redrawn this
+            // species (泉 2026-11-19 for the sticker's place in the
+            // carousel; 2026-11-23 for it being ours or absent).
+            let ownSticker = d.ownStickerURL(own: ownStickers)
+            let slideCount = d.photos.count + (ownSticker != nil ? 1 : 0)
             ZStack {
                 TabView(selection: $photoIndex) {
                     ForEach(Array(d.photos.enumerated()), id: \.element.id) { i, photo in
@@ -216,9 +222,11 @@ struct SpeciesDetailView: View {
                         }
                         .tag(i)
                     }
-                    CutoutView(urlString: d.stickerURL, height: 236)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .tag(d.photos.count)
+                    if let ownSticker {
+                        CutoutView(urlString: ownSticker, height: 236)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .tag(d.photos.count)
+                    }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .frame(height: 236)
@@ -265,20 +273,23 @@ struct SpeciesDetailView: View {
             .clipped()
             .onTapGesture { showViewer = true }
             .fullScreenCover(isPresented: $showViewer) {
-                PhotoViewerView(photos: d.photos, stickerURL: d.stickerURL,
+                PhotoViewerView(photos: d.photos, stickerURL: ownSticker,
                                 startIndex: photoIndex)
             }
         } else {
-            // No photos in the pack yet (or species locked): the
-            // sticker is the single slide. Locked species pass an
-            // empty photo list to the viewer so no photo can leak
+            // No photos in the pack (or species locked): a single
+            // preview image from the display chain — own sticker,
+            // else (locked only, in practice) the first photo, else
+            // the silhouette. The viewer gets exactly that one
+            // image, so a locked species' photo set cannot leak
             // through the full-screen cover either.
-            CutoutView(urlString: d.stickerURL, height: 190)
+            let preview = d.displayImageURL(own: ownStickers)
+            CutoutView(urlString: preview, height: 190)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)
                 .onTapGesture { showViewer = true }
                 .fullScreenCover(isPresented: $showViewer) {
-                    PhotoViewerView(photos: isLocked ? [] : d.photos, stickerURL: d.stickerURL,
+                    PhotoViewerView(photos: [], stickerURL: preview,
                                     startIndex: 0)
                 }
         }
@@ -554,7 +565,7 @@ struct SpeciesDetailView: View {
                 if d.availableCallCount > d.calls.count {
                     NavigationLink {
                         RecordingsView(db: db, speciesId: speciesId, speciesName: d.summary.displayName,
-                                       stickerURL: d.stickerURL)
+                                       stickerURL: d.displayImageURL(own: ownStickers))
                     } label: {
                         Text("共 \(d.availableCallCount.formatted()) 条 ›")
                             .font(.system(size: 12))
@@ -570,7 +581,7 @@ struct SpeciesDetailView: View {
                 noCallsCard(d)
             } else {
                 ForEach(d.calls) { call in
-                    CallRow(call: call, speciesName: d.summary.displayName, stickerURL: d.stickerURL)
+                    CallRow(call: call, speciesName: d.summary.displayName, stickerURL: d.displayImageURL(own: ownStickers))
                 }
             }
         }

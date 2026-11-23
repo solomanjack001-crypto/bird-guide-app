@@ -4,10 +4,11 @@ import SwiftUI
 /// Grid card for the taxonomy browser （晨雾青谷 glass card, 方案 A).
 struct SpeciesGridCard: View {
     let species: SpeciesSummary
+    @EnvironmentObject var ownStickers: OwnStickerStore
 
     var body: some View {
         VStack(alignment: .center, spacing: 0) {
-            CutoutView(urlString: species.stickerURL, height: 78)
+            CutoutView(urlString: species.displayImageURL(own: ownStickers), height: 78)
             Text(species.displayName)
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(Color.ink)
@@ -44,10 +45,11 @@ struct SpeciesListRow: View {
     let species: SpeciesSummary
     let db: BirdDatabase
     @EnvironmentObject var audio: AudioPlayer
+    @EnvironmentObject var ownStickers: OwnStickerStore
 
     var body: some View {
         HStack(spacing: 12) {
-            StickerView(urlString: species.stickerURL, size: 56)
+            StickerView(urlString: species.displayImageURL(own: ownStickers), size: 56)
             VStack(alignment: .leading, spacing: 2) {
                 Text(species.displayName)
                     .font(.system(size: 17, weight: .semibold))
@@ -100,7 +102,7 @@ struct SpeciesListRow: View {
         guard let call = db.bestCall(for: species.id), let url = call.playURL else { return }
         audio.play(NowPlaying(url: url, title: species.displayName,
                               subtitle: call.displayType,
-                              speciesId: species.id, stickerURL: species.stickerURL,
+                              speciesId: species.id, stickerURL: species.displayImageURL(own: ownStickers),
                               sonoURL: call.displaySonoURL,
                               licenseLine: call.licenseLine))
     }

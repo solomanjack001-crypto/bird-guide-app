@@ -6,6 +6,7 @@ import SwiftUI
 struct DiscoverView: View {
     let db: BirdDatabase
     @EnvironmentObject var audio: AudioPlayer
+    @EnvironmentObject var ownStickers: OwnStickerStore
     @State private var daily: SpeciesSummary?
     @State private var hot: [SpeciesSummary] = []
     @State private var habitat: HabitatBucket = .waterside
@@ -122,7 +123,7 @@ struct DiscoverView: View {
             .buttonStyle(.plain)
             // Passive content (taps fall through to the link).
             HStack(spacing: 14) {
-                CutoutView(urlString: sp.stickerURL, height: 70)
+                CutoutView(urlString: sp.displayImageURL(own: ownStickers), height: 70)
                     .frame(width: 70)
                 VStack(alignment: .leading, spacing: 0) {
                     Text("今日之声")
@@ -184,7 +185,7 @@ struct DiscoverView: View {
         guard let call = db.bestCall(for: sp.id), let url = call.playURL else { return }
         audio.play(NowPlaying(url: url, title: sp.displayName,
                               subtitle: call.displayType,
-                              speciesId: sp.id, stickerURL: sp.stickerURL,
+                              speciesId: sp.id, stickerURL: sp.displayImageURL(own: ownStickers),
                               sonoURL: call.displaySonoURL,
                               licenseLine: call.licenseLine))
     }
@@ -206,7 +207,7 @@ struct DiscoverView: View {
                         SpeciesDetailView(db: db, speciesId: sp.id)
                     } label: {
                         VStack(spacing: 0) {
-                            CutoutView(urlString: sp.stickerURL, height: 64)
+                            CutoutView(urlString: sp.displayImageURL(own: ownStickers), height: 64)
                                 .padding(.top, 14)
                             Text(sp.displayName)
                                 .font(.system(size: 13, weight: .bold))
