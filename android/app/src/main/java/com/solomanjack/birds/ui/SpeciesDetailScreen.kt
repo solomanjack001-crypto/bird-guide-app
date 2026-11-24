@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.lazy.items
@@ -24,9 +25,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.Icon
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -44,6 +52,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import android.content.Intent
+import android.net.Uri
 import com.bumptech.glide.Glide
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -69,7 +79,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, onOpenPlayer: (BirdCall, SpeciesSummary) -> Unit) {
+fun SpeciesDetailScreen(
+    app: BirdsApp,
+    speciesId: String,
+    onBack: () -> Unit,
+    onOpenPlayer: (BirdCall, SpeciesSummary) -> Unit,
+    onOpenSpecies: (String) -> Unit,
+) {
     val repo = remember { app.repository() }
     val player = app.audioPlayer
     val context = LocalContext.current
@@ -101,6 +117,16 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
     val locked = !FreeTier.isFree(speciesId) && !unlocked
     val galleryPhotos = if (locked) emptyList() else photos
     var showPaywall by remember { mutableStateOf(false) }
+    // Similar species （相似物种， P1): same-genus summaries for the
+    // card strip after the ID notes.
+    var congeners by remember { mutableStateOf<List<SpeciesSummary>>(emptyList()) }
+    // Life list （见过清单， P1): the seen entry for THIS species,
+    // observed from the store so the capsule and the edit dialog
+    // stay in sync with every other surface.
+    val lifeEntries by app.lifeList.entries.collectAsState()
+    val seenEntry = lifeEntries.firstOrNull { it.speciesId == speciesId }
+    var showLifeEdit by remember { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
     // Page-scoped playback （泉 2026-11-20): leaving this species
     // page pauses its recording — except when heading into the
     // full player, which is the same playback session continued.
@@ -143,6 +169,8 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
             picks = repo.calls(speciesId)
             photos = repo.photos(speciesId)
             notes = if (AppLanguage.isChinese) repo.notesZh(speciesId) else null
+            congeners = det?.genus?.let { repo.congeners(it, speciesId) }
+                ?: emptyList()
             det
         }
         detail = d
@@ -169,7 +197,47 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
     val ecoLifestyleLabel = stringResource(R.string.eco_lifestyle)
     val ecoRangeLabel = stringResource(R.string.eco_range)
     val ecoSpreadLabel = stringResource(R.string.eco_spread)
+    // P1 labels, hoisted for the same reason (used inside section
+    // builders below, some of which sit at LazyColumn scope level).
+    val similarTitle = stringResource(R.string.similar_title)
+    val conservationTitle = stringResource(R.string.conservation_title)
+    val citesAppendixLabel = stringResource(R.string.cites_appendix)
+    val chinaClass1Label = stringResource(R.string.china_class1)
+    val chinaClass2Label = stringResource(R.string.china_class2)
+    val externalTitle = stringResource(R.string.external_title)
+    val wikipediaLabel = stringResource(R.string.external_wikipedia)
+    val seenMarkLabel = stringResource(R.string.seen_mark)
+    val seenMarkedLabel = stringResource(R.string.seen_marked)
+    val lifelistAddedLabel = stringResource(R.string.lifelist_added)
+    val lifelistUndoLabel = stringResource(R.string.lifelist_undo)
 
+    /** China protection class as a proper label (catalog strings;
+     *  the stored values are "Class I" / "Class II"). */
+    fun protectionText(cp: String): String = when (cp) {
+        "Class I" -> chinaClass1Label
+        "Class II" -> chinaClass2Label
+        else -> cp
+    }
+
+    /** Zero-friction mark （见过）: record today, confirm with a
+     *  snackbar carrying 撤销 — no form, no interruption. Marking
+     *  is the user's own data: it works for every species, locked
+     *  or not. */
+    fun markSeen() {
+        app.lifeList.mark(speciesId)
+        scope.launch {
+            val result = snackbarHostState.showSnackbar(
+                message = lifelistAddedLabel,
+                actionLabel = lifelistUndoLabel,
+                duration = SnackbarDuration.Short,
+            )
+            if (result == SnackbarResult.ActionPerformed) {
+                app.lifeList.remove(speciesId)
+            }
+        }
+    }
+
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = 24.dp),
@@ -190,6 +258,55 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                     )
                 }
                 Spacer(Modifier.weight(1f))
+                // 见过 capsule beside the heart (iOS seenButton):
+                // unmarked = one tap marks today; marked = 已见过 +
+                // the day, tap opens the edit dialog.
+                val entry = seenEntry
+                Box(
+                    modifier = Modifier
+                        .height(40.dp)
+                        .background(BirdsColors.glassFill(dark), RoundedCornerShape(50))
+                        .border(1.5.dp, BirdsColors.glassBorder(dark), RoundedCornerShape(50))
+                        .clip(RoundedCornerShape(50))
+                        .clickable {
+                            if (entry != null) showLifeEdit = true else markSeen()
+                        }
+                        .padding(horizontal = 13.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            if (entry != null) Icons.Filled.CheckCircle
+                            else Icons.Outlined.CheckCircle,
+                            contentDescription = null,
+                            tint = if (entry != null) BirdsColors.mossDeep(dark)
+                            else BirdsColors.ink(dark),
+                            modifier = Modifier.size(15.dp),
+                        )
+                        Spacer(Modifier.width(5.dp))
+                        if (entry != null) {
+                            Text(
+                                seenMarkedLabel,
+                                fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                                color = BirdsColors.mossDeep(dark),
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            Text(
+                                // "yyyy-MM-dd" -> "MM-dd" (iOS shows
+                                // month/day on the capsule).
+                                entry.seenDay.drop(5),
+                                fontSize = 11.sp, color = BirdsColors.inkSub(dark),
+                            )
+                        } else {
+                            Text(
+                                seenMarkLabel,
+                                fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                                color = BirdsColors.ink(dark),
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.width(10.dp))
                 GlassCircleButton(onClick = { isFav = favorites.toggle(speciesId) }) {
                     Icon(
                         if (isFav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
@@ -335,7 +452,7 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                             d.iucn?.let { TintPill(iucnLabelText(it), BirdsColors.iucn(it)) }
                             TintPill("${sp.orderDisplay} · ${sp.familyDisplay}", BirdsColors.mossDeep(dark))
                             d.chinaProtection?.let {
-                                TintPill(protectionLabel(it), BirdsColors.mossDeep(dark))
+                                TintPill(protectionText(it), BirdsColors.mossDeep(dark))
                             }
                         }
                     }
@@ -473,6 +590,51 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
             }
         }
 
+        // Similar species （相似物种， P1): same-genus species as a
+        // horizontal card strip, right after the ID notes — the
+        // notes say what THIS bird looks like, this strip answers
+        // "what might it be confused with". Cards run the standard
+        // single-image chain (own sticker → first photo →
+        // silhouette; locked species get that same preview chain).
+        // No difference text — the pack has no structured
+        // comparison data, and inventing distinctions is worse
+        // than none. The whole section hides when the genus has
+        // no other species.
+        if (congeners.isNotEmpty()) {
+            item {
+                SectionTitle(similarTitle, Modifier.padding(top = 12.dp))
+            }
+            item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(congeners, key = { it.id }) { kin ->
+                        Column(
+                            modifier = Modifier
+                                .width(96.dp)
+                                .clickable { onOpenSpecies(kin.id) }
+                                .padding(vertical = 2.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            StickerView(kin.displayImageUrl, size = 76)
+                            Text(
+                                kin.displayName,
+                                fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                                color = BirdsColors.ink(dark),
+                                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(top = 6.dp),
+                            )
+                            Text(
+                                kin.scientificName,
+                                fontSize = 10.sp, fontStyle = FontStyle.Italic,
+                                color = BirdsColors.inkSub(dark),
+                                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(top = 1.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         // Eco profile （生态名片）: templated intro + fact rows (iOS parity).
         val ecoRows = listOfNotNull(
             d.dietText?.let { ecoDietLabel to it },
@@ -481,7 +643,22 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
             d.realmText?.let { ecoRangeLabel to it },
             d.spreadNote?.let { ecoSpreadLabel to it },
         )
-        if (d.ecoIntro != null || ecoRows.isNotEmpty()) {
+        // Conservation chips for the eco card's 保护现状 row (P1):
+        // IUCN as stored, China's protection class, CITES appendix
+        // — only the values the pack actually has; empty when it
+        // has none of the three.
+        val conservationChips = listOfNotNull(
+            d.iucn?.takeIf { it.isNotBlank() }?.let {
+                iucnLabelText(it) to BirdsColors.iucn(it)
+            },
+            d.chinaProtection?.takeIf { it.isNotBlank() }?.let {
+                protectionText(it) to BirdsColors.mossDeep(dark)
+            },
+            d.cites?.takeIf { it.isNotBlank() }?.let {
+                "$citesAppendixLabel $it" to BirdsColors.mossDeep(dark)
+            },
+        )
+        if (d.ecoIntro != null || ecoRows.isNotEmpty() || conservationChips.isNotEmpty()) {
             item {
                 SectionTitle(stringResource(R.string.eco_title), Modifier.padding(top = 12.dp))
             }
@@ -503,6 +680,20 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
                                     modifier = Modifier.width(64.dp),
                                 )
                                 Text(value, fontSize = 12.5.sp, color = BirdsColors.ink(dark), lineHeight = 18.sp)
+                            }
+                        }
+                        if (conservationChips.isNotEmpty()) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    conservationTitle,
+                                    fontSize = 12.5.sp, color = BirdsColors.inkSub(dark),
+                                    modifier = Modifier.width(64.dp),
+                                )
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    conservationChips.forEach { (text, color) ->
+                                        TintPill(text, color)
+                                    }
+                                }
                             }
                         }
                     }
@@ -644,6 +835,78 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
             }
         }
 
+        // External links （外部资料， P1): outbound reference links
+        // built from the species row's external ids, in a fixed
+        // order — Wikipedia （中文）, eBird, Avibase, GBIF,
+        // Wikidata — one row per id the pack actually has. All
+        // open in the system browser; nothing is embedded.
+        val externalLinks: List<Pair<String, String>> = mutableListOf<Pair<String, String>>().apply {
+            d.wikipediaZh?.takeIf { it.isNotBlank() }?.let { add(wikipediaLabel to it) }
+            d.ebirdCode?.takeIf { it.isNotBlank() }?.let {
+                add("eBird" to "https://ebird.org/species/$it")
+            }
+            d.avibaseId?.takeIf { it.isNotBlank() }?.let { raw ->
+                val id = raw.removePrefix("avibase-")
+                add("Avibase" to "https://avibase.bsc-eoc.org/species.jsp?avibaseid=$id")
+            }
+            d.gbifId?.takeIf { it.isNotBlank() }?.let {
+                add("GBIF" to "https://www.gbif.org/species/$it")
+            }
+            d.wikidataId?.takeIf { it.isNotBlank() }?.let {
+                add("Wikidata" to "https://www.wikidata.org/wiki/$it")
+            }
+        }
+        if (externalLinks.isNotEmpty()) {
+            item {
+                SectionTitle(externalTitle, Modifier.padding(top = 12.dp))
+            }
+            item {
+                GlassCard(Modifier.fillMaxWidth(), radius = 20) {
+                    Column(Modifier.fillMaxWidth()) {
+                        externalLinks.forEachIndexed { idx, (name, url) ->
+                            if (idx > 0) {
+                                Box(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .height(1.dp)
+                                        .padding(start = 16.dp)
+                                        .background(BirdsColors.hairline(dark))
+                                )
+                            }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        try {
+                                            context.startActivity(
+                                                Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                                            )
+                                        } catch (e: Exception) {
+                                            // No browser installed: the
+                                            // row simply does nothing.
+                                        }
+                                    }
+                                    .padding(horizontal = 16.dp, vertical = 13.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    name,
+                                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                                    color = BirdsColors.ink(dark),
+                                )
+                                Spacer(Modifier.weight(1f))
+                                Icon(
+                                    Icons.Filled.ChevronRight, contentDescription = null,
+                                    tint = BirdsColors.inkSub(dark).copy(alpha = 0.6f),
+                                    modifier = Modifier.size(15.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // License card (iOS detail page has a dedicated one).
         item {
             SectionTitle(stringResource(R.string.license_title), Modifier.padding(top = 12.dp))
@@ -664,6 +927,13 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
             }
         }
     }
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(16.dp),
+        )
+    }
     viewerIndex?.let { start ->
         PhotoViewerDialog(
             photos = galleryPhotos,
@@ -674,6 +944,23 @@ fun SpeciesDetailScreen(app: BirdsApp, speciesId: String, onBack: () -> Unit, on
     }
     if (showPaywall) {
         PaywallDialog(app = app, onDismiss = { showPaywall = false })
+    }
+    if (showLifeEdit) {
+        seenEntry?.let { entry ->
+            LifeListEditDialog(
+                entry = entry,
+                speciesName = detail?.summary?.displayName ?: speciesId,
+                onDismiss = { showLifeEdit = false },
+                onSave = { day, location, note ->
+                    app.lifeList.update(entry, day, location, note)
+                    showLifeEdit = false
+                },
+                onRemove = {
+                    app.lifeList.remove(speciesId)
+                    showLifeEdit = false
+                },
+            )
+        }
     }
 }
 
@@ -750,12 +1037,4 @@ private fun migrationLabel(raw: String?): String {
     }
 }
 
-/** China protection class, rendered as a proper label (iOS protectionLabel). */
-private fun protectionLabel(cp: String): String {
-    val zh = AppLanguage.isChinese
-    return when (cp) {
-        "Class I" -> if (zh) "国家一级保护" else "China Class I Protected"
-        "Class II" -> if (zh) "国家二级保护" else "China Class II Protected"
-        else -> cp
-    }
-}
+

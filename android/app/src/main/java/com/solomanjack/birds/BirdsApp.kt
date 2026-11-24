@@ -18,6 +18,11 @@ class BirdsApp : Application() {
     val history: com.solomanjack.birds.data.HistoryStore by lazy {
         com.solomanjack.birds.data.HistoryStore(this)
     }
+    /** Life list （见过清单）: the user's own seen records, in a
+     *  dedicated JSON file — never in the datapack DB. */
+    val lifeList: com.solomanjack.birds.data.LifeListStore by lazy {
+        com.solomanjack.birds.data.LifeListStore(this)
+    }
     /** Paywall （付费墙第一期）: unlock state + Play Billing skeleton. */
     val entitlements: EntitlementStore by lazy { EntitlementStore(this) }
     val billing: BillingManager by lazy { BillingManager(this, entitlements) }

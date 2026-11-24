@@ -13,12 +13,14 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.OpenInFull
 import androidx.compose.material.icons.filled.Pause
@@ -452,12 +454,34 @@ fun SpeciesGridCard(species: SpeciesSummary, modifier: Modifier = Modifier, onCl
     }
 }
 
+/** Seen badge for life-list species (iOS SpeciesListRow overlay):
+ *  a white disc with a moss check, pinned to the thumbnail's
+ *  bottom-trailing corner. */
+@Composable
+fun SeenBadge(modifier: Modifier = Modifier, discSize: Int = 15) {
+    val dark = isSystemInDarkTheme()
+    Box(
+        modifier = modifier
+            .size(discSize.dp)
+            .background(Color.White, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            Icons.Filled.Check,
+            contentDescription = null,
+            tint = BirdsColors.moss(dark),
+            modifier = Modifier.size((discSize * 0.68).dp),
+        )
+    }
+}
+
 /** List card with inline play (iOS SpeciesListRow). */
 @Composable
 fun SpeciesListRow(
     species: SpeciesSummary,
     isPlayingThis: Boolean,
     onPlayBest: (() -> Unit)?,
+    seen: Boolean = false,
     onClick: () -> Unit,
 ) {
     val dark = isSystemInDarkTheme()
@@ -469,7 +493,16 @@ fun SpeciesListRow(
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            StickerView(species.displayImageUrl, size = 56)
+            Box {
+                StickerView(species.displayImageUrl, size = 56)
+                if (seen) {
+                    SeenBadge(
+                        Modifier
+                            .align(Alignment.BottomEnd)
+                            .offset(3.dp, 3.dp)
+                    )
+                }
+            }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -745,12 +778,28 @@ fun CallRow(
                     listOfNotNull(
                         call.quality?.let { if (AppLanguage.isChinese) "$it 级" else "Grade $it" },
                         formatLength(call.lengthSec),
-                        call.country,
                         if (call.source == "inaturalist") "iNaturalist" else null,
                     ).joinToString(" · "),
                     fontSize = 11.sp, color = BirdsColors.inkSub(dark),
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
+                // Recording place + date on their own sub-line
+                // （泉 2026-11-24), the stored strings shown as-is;
+                // each part appears only when present, and there
+                // is no line at all when the pack has neither.
+                // (The country used to ride inside the meta line
+                // above — it moved here so nothing prints twice.)
+                val placeDate = listOfNotNull(
+                    call.country?.takeIf { it.isNotBlank() },
+                    call.recordedDate?.takeIf { it.isNotBlank() },
+                ).joinToString(" · ")
+                if (placeDate.isNotEmpty()) {
+                    Text(
+                        placeDate,
+                        fontSize = 11.sp, color = BirdsColors.inkSub(dark),
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
             Spacer(Modifier.width(4.dp))
             // 36dp circular play button on a 48dp touch target

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -51,13 +52,23 @@ import kotlinx.coroutines.withContext
 /** Profile tab (iOS MineView parity): real local stats, favorites,
  *  listening history, data-source attribution, feedback. */
 @Composable
-fun ProfileScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
+fun ProfileScreen(
+    app: BirdsApp,
+    onOpenSpecies: (String) -> Unit,
+    onOpenLifeList: () -> Unit,
+) {
     val dark = isSystemInDarkTheme()
     val context = LocalContext.current
     val favorites = remember { FavoritesStore(context) }
     val scope = rememberCoroutineScope()
     var favSpecies by remember { mutableStateOf<List<SpeciesSummary>>(emptyList()) }
     var historySpecies by remember { mutableStateOf<List<SpeciesSummary>>(emptyList()) }
+    // Life list （见过清单， P1): summary card data + row badges.
+    val lifeEntries by app.lifeList.entries.collectAsState()
+    val lifeSeenIds = remember(lifeEntries) {
+        lifeEntries.mapTo(HashSet()) { it.speciesId }
+    }
+    var lifeRecent by remember { mutableStateOf<List<SpeciesSummary>>(emptyList()) }
     // Paywall entry （付费墙第一期）: unlock row / unlocked status row.
     val unlocked by app.entitlements.unlocked.collectAsState()
     var showPaywall by remember { mutableStateOf(false) }
@@ -71,6 +82,13 @@ fun ProfileScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
             favSpecies = favorites.ids().mapNotNull { repo.speciesById(it) }
                 .sortedBy { it.displayName }
             historySpecies = app.history.recent().mapNotNull { repo.speciesById(it) }
+        }
+    }
+
+    LaunchedEffect(lifeEntries) {
+        lifeRecent = withContext(Dispatchers.IO) {
+            val repo = app.repository()
+            app.lifeList.recent(3).mapNotNull { repo.speciesById(it.speciesId) }
         }
     }
 
@@ -94,6 +112,47 @@ fun ProfileScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                     stringResource(R.string.profile_stat_favorites), dark)
                 StatCard(Modifier.weight(1f), app.history.listenedCount().toString(),
                     stringResource(R.string.profile_stat_listened), dark)
+            }
+        }
+        item {
+            // Life-list summary card (P1): total + this-year count
+            // and the three most recent sightings' thumbnails
+            // (sticker-first chain, like everywhere in the list);
+            // tap opens the Life List screen.
+            GlassCard(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable { onOpenLifeList() },
+                radius = 20,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.lifelist_total, lifeEntries.size),
+                            fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                            color = BirdsColors.ink(dark),
+                        )
+                        Text(
+                            "${stringResource(R.string.lifelist_new_this_year)} · ${app.lifeList.thisYearCount}",
+                            fontSize = 12.sp, color = BirdsColors.inkSub(dark),
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+                    }
+                    lifeRecent.forEach { sp ->
+                        StickerView(sp.displayImageUrl, size = 40)
+                        Spacer(Modifier.width(6.dp))
+                    }
+                    Icon(
+                        Icons.Filled.ChevronRight, contentDescription = null,
+                        tint = BirdsColors.inkSub(dark),
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
             }
         }
         item {
@@ -136,7 +195,10 @@ fun ProfileScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
             }
         }
         items(favSpecies, key = { "fav-${it.id}" }) { sp ->
-            SpeciesListRow(sp, isPlayingThis = false, onPlayBest = null) { onOpenSpecies(sp.id) }
+            SpeciesListRow(
+                sp, isPlayingThis = false, onPlayBest = null,
+                seen = lifeSeenIds.contains(sp.id),
+            ) { onOpenSpecies(sp.id) }
         }
         item {
             SectionTitle(stringResource(R.string.profile_history), dark)
@@ -145,7 +207,10 @@ fun ProfileScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
             }
         }
         items(historySpecies, key = { "his-${it.id}" }) { sp ->
-            SpeciesListRow(sp, isPlayingThis = false, onPlayBest = null) { onOpenSpecies(sp.id) }
+            SpeciesListRow(
+                sp, isPlayingThis = false, onPlayBest = null,
+                seen = lifeSeenIds.contains(sp.id),
+            ) { onOpenSpecies(sp.id) }
         }
         item {
             SectionTitle(stringResource(R.string.profile_about_title), dark)

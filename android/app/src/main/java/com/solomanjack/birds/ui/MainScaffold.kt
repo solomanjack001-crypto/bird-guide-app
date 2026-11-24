@@ -195,7 +195,25 @@ fun MainScaffold(app: BirdsApp) {
                     QuizScreen(app) { id -> navController.navigate("species/$id") }
                 }
                 composable("profile") {
-                    ProfileScreen(app) { id -> navController.navigate("species/$id") }
+                    ProfileScreen(
+                        app,
+                        onOpenSpecies = { id -> navController.navigate("species/$id") },
+                        onOpenLifeList = { navController.navigate("lifelist") },
+                    )
+                }
+                composable("lifelist") {
+                    LifeListScreen(
+                        app,
+                        onBack = { navController.popBackStack() },
+                        onOpenSpecies = { id -> navController.navigate("species/$id") },
+                        onGoGuide = {
+                            navController.navigate("guide") {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                    )
                 }
                 composable("player") {
                     PlayerScreen(app) { navController.popBackStack() }
@@ -210,6 +228,7 @@ fun MainScaffold(app: BirdsApp) {
                             PlayerHandoff.species = summary
                             navController.navigate("player")
                         },
+                        onOpenSpecies = { id2 -> navController.navigate("species/$id2") },
                     )
                 }
             }

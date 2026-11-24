@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -35,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import com.bumptech.glide.Glide
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -89,6 +91,13 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
     val familySpecies = remember { mutableStateMapOf<String, List<SpeciesSummary>>() }
     val showAll = remember { mutableStateMapOf<String, Boolean>() }
     var allFamilies by remember { mutableStateOf<List<Pair<OrderInfo, FamilyInfo>>>(emptyList()) }
+
+    // Life-list membership for the ✓ cell badges （见过清单， P1):
+    // a Set lookup per row, rebuilt only when the list changes.
+    val lifeEntries by app.lifeList.entries.collectAsState()
+    val seenIds = remember(lifeEntries) {
+        lifeEntries.mapTo(HashSet()) { it.speciesId }
+    }
 
     var query by rememberSaveable { mutableStateOf("") }
     var orderHits by remember { mutableStateOf<List<OrderInfo>>(emptyList()) }
@@ -447,6 +456,7 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                                 tag = stringResource(R.string.tag_species),
                                 title = sp.displayName, sub = sp.scientificName,
                                 imageUrl = sp.displayImageUrl, dark = dark,
+                                seen = seenIds.contains(sp.id),
                             ) { onOpenSpecies(sp.id) }
                         }
                         return@LazyColumn
@@ -529,7 +539,10 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
                                         if (showAll[family.en] == true) list
                                         else list.take(50)
                                     shown.forEach { sp ->
-                                        GuideSpeciesRow(sp, dark) { onOpenSpecies(sp.id) }
+                                        GuideSpeciesRow(
+                                            sp, dark,
+                                            seen = seenIds.contains(sp.id),
+                                        ) { onOpenSpecies(sp.id) }
                                     }
                                     if (list.size > shown.size) {
                                         Text(
@@ -572,7 +585,12 @@ fun GuideScreen(app: BirdsApp, onOpenSpecies: (String) -> Unit) {
 
 /** Slim species row inside an expanded family card (spec: 38dp sticker). */
 @Composable
-private fun GuideSpeciesRow(sp: SpeciesSummary, dark: Boolean, onClick: () -> Unit) {
+private fun GuideSpeciesRow(
+    sp: SpeciesSummary,
+    dark: Boolean,
+    seen: Boolean = false,
+    onClick: () -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -580,7 +598,17 @@ private fun GuideSpeciesRow(sp: SpeciesSummary, dark: Boolean, onClick: () -> Un
             .padding(horizontal = 13.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        StickerView(sp.displayImageUrl, 38)
+        Box {
+            StickerView(sp.displayImageUrl, 38)
+            if (seen) {
+                SeenBadge(
+                    Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(2.dp, 2.dp),
+                    discSize = 13,
+                )
+            }
+        }
         Spacer(Modifier.width(9.dp))
         Column(Modifier.weight(1f)) {
             Text(
@@ -613,6 +641,7 @@ private fun GuideHitRow(
     sub: String,
     imageUrl: String?,
     dark: Boolean,
+    seen: Boolean = false,
     onClick: () -> Unit,
 ) {
     Row(
@@ -625,7 +654,17 @@ private fun GuideHitRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (imageUrl != null) {
-            StickerView(imageUrl, 38)
+            Box {
+                StickerView(imageUrl, 38)
+                if (seen) {
+                    SeenBadge(
+                        Modifier
+                            .align(Alignment.BottomEnd)
+                            .offset(2.dp, 2.dp),
+                        discSize = 13,
+                    )
+                }
+            }
         } else {
             Box(
                 modifier = Modifier

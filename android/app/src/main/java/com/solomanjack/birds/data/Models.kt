@@ -92,6 +92,18 @@ data class SpeciesDetail(
     val migration: String?,
     val iucn: String?,
     val chinaProtection: String?,
+    /** CITES appendix ("I"/"II"/"III") from the conservation table;
+     *  only ~178 species carry one (P1 保护现状 row). */
+    val cites: String? = null,
+    /** Genus from the species row; backs the 相似物种 query. */
+    val genus: String? = null,
+    /** External database ids (species table), backing the 外部资料
+     *  link rows; null when the species has no entry there (P1). */
+    val wikipediaZh: String? = null,
+    val ebirdCode: String? = null,
+    val avibaseId: String? = null,
+    val gbifId: String? = null,
+    val wikidataId: String? = null,
     val hasNotesZh: Boolean,
     val trophicLevel: String?,
     val trophicNiche: String?,
@@ -383,6 +395,9 @@ data class BirdCall(
     val callType: String?,
     val lengthSec: Double?,
     val country: String?,
+    /** Recording date from the pack calls table ("yyyy-MM-dd"), shown
+     *  with the country on the row's place/date sub-line (P1). */
+    val recordedDate: String? = null,
     val fileUrl: String?,
     val mirrorUrl: String?,
     val sonoUrl: String?,

@@ -119,4 +119,35 @@
     <string name="paywall_unavailable">Purchases are not available yet</string>
     <string name="paywall_unlocked">Full Version Unlocked</string>
     <string name="paywall_free_note">The free version includes the sticker and basic info</string>
+
+    <string name="similar_title">Similar Species</string>
+    <string name="conservation_title">Conservation Status</string>
+    <string name="cites_appendix">CITES Appendix</string>
+    <string name="china_class1">Class I Protected (China)</string>
+    <string name="china_class2">Class II Protected (China)</string>
+    <string name="external_title">External Resources</string>
+    <string name="external_wikipedia">Wikipedia</string>
+    <string name="seen_mark">Mark as Seen</string>
+    <string name="seen_marked">Seen</string>
+    <string name="lifelist_title">Life List</string>
+    <string name="lifelist_added">Added to Life List</string>
+    <string name="lifelist_undo">Undo</string>
+    <string name="lifelist_edit">Edit Record</string>
+    <string name="lifelist_date">Date Seen</string>
+    <string name="lifelist_location_hint">Location (optional)</string>
+    <string name="lifelist_note_hint">Note (optional)</string>
+    <string name="lifelist_remove">Remove Mark</string>
+    <string name="lifelist_remove_title">Remove This Mark?</string>
+    <string name="lifelist_remove_body">This sighting record will be deleted. This cannot be undone.</string>
+    <string name="lifelist_export">Export Backup</string>
+    <string name="lifelist_empty_title">No records yet</string>
+    <string name="lifelist_empty_body">Find the first bird you\'ve seen in the guide and tap \"Seen\" to add it here.</string>
+    <string name="lifelist_go_guide">Browse the Guide</string>
+    <string name="lifelist_by_time">By Date</string>
+    <string name="lifelist_by_taxonomy">By Taxonomy</string>
+    <string name="lifelist_search_hint">Search your list</string>
+    <string name="lifelist_new_this_year">New This Year</string>
+    <string name="lifelist_total">%1$d species seen</string>
+    <string name="save">Save</string>
+    <string name="confirm_delete">Confirm Delete</string>
 </resources>

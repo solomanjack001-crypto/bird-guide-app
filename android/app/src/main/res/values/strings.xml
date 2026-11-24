@@ -121,4 +121,35 @@
     <string name="paywall_unavailable">暂不可购买</string>
     <string name="paywall_unlocked">已解锁完整版</string>
     <string name="paywall_free_note">免费版可查看贴纸与基础资料</string>
+
+    <string name="similar_title">相似物种</string>
+    <string name="conservation_title">保护现状</string>
+    <string name="cites_appendix">CITES 附录</string>
+    <string name="china_class1">国家一级保护</string>
+    <string name="china_class2">国家二级保护</string>
+    <string name="external_title">外部资料</string>
+    <string name="external_wikipedia">维基百科</string>
+    <string name="seen_mark">见过</string>
+    <string name="seen_marked">已见过</string>
+    <string name="lifelist_title">见过清单</string>
+    <string name="lifelist_added">已加入见过清单</string>
+    <string name="lifelist_undo">撤销</string>
+    <string name="lifelist_edit">编辑记录</string>
+    <string name="lifelist_date">见过日期</string>
+    <string name="lifelist_location_hint">地点（选填）</string>
+    <string name="lifelist_note_hint">备注（选填）</string>
+    <string name="lifelist_remove">取消标记</string>
+    <string name="lifelist_remove_title">确认取消标记</string>
+    <string name="lifelist_remove_body">将删除这条见过记录，此操作不可撤销</string>
+    <string name="lifelist_export">导出备份</string>
+    <string name="lifelist_empty_title">还没有记录</string>
+    <string name="lifelist_empty_body">去图鉴找到你见过的第一只鸟，点「见过」把它收进来。</string>
+    <string name="lifelist_go_guide">去图鉴看看</string>
+    <string name="lifelist_by_time">按时间</string>
+    <string name="lifelist_by_taxonomy">按分类</string>
+    <string name="lifelist_search_hint">搜索清单里的鸟</string>
+    <string name="lifelist_new_this_year">本年新增</string>
+    <string name="lifelist_total">共见过 %1$d 种</string>
+    <string name="save">保存</string>
+    <string name="confirm_delete">确认删除</string>
 </resources>

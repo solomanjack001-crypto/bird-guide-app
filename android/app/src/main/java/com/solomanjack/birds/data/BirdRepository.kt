@@ -135,11 +135,12 @@ class BirdRepository(
         val head = speciesById(id) ?: return null
         val base = db.rawQuery(
             """SELECT s.range_zh, s.range_text, s.range_breeding_region,
+                      s.genus, s.wikipedia_zh, s.ebird, s.avibase, s.gbif, s.wikidata,
                       t.mass_g, t.wing_mm, t.habitat, t.migration,
                       t.trophic_level, t.trophic_niche, t.primary_lifestyle,
                       t.beak_culmen_mm, t.beak_width_mm, t.beak_depth_mm,
                       t.hand_wing_index, t.tail_mm, t.tarsus_mm, t.habitat_density,
-                      c.iucn, c.china_protection,
+                      c.iucn, c.china_protection, c.cites,
                       EXISTS(SELECT 1 FROM notes_zh n WHERE n.species_id = s.id) AS has_notes
                FROM species s
                LEFT JOIN traits t ON t.species_id = s.id
@@ -158,6 +159,13 @@ class BirdRepository(
                 migration = c.str("migration"),
                 iucn = c.str("iucn"),
                 chinaProtection = c.str("china_protection"),
+                cites = c.str("cites"),
+                genus = c.str("genus"),
+                wikipediaZh = c.str("wikipedia_zh"),
+                ebirdCode = c.str("ebird"),
+                avibaseId = c.str("avibase"),
+                gbifId = c.str("gbif"),
+                wikidataId = c.str("wikidata"),
                 hasNotesZh = (c.dbl("has_notes") ?: 0.0) > 0.5,
                 trophicLevel = c.str("trophic_level"),
                 trophicNiche = c.str("trophic_niche"),
@@ -265,6 +273,7 @@ class BirdRepository(
                     callType = c.str("call_type"),
                     lengthSec = c.dbl("length_sec"),
                     country = c.str("country"),
+                    recordedDate = c.str("recorded_date"),
                     fileUrl = c.str("file_url"),
                     mirrorUrl = c.str("mirror_url"),
                     sonoUrl = c.str("sono_url"),
@@ -278,6 +287,17 @@ class BirdRepository(
 
     fun bestCall(speciesId: String): BirdCall? =
         calls(speciesId, 50).firstOrNull { it.playUrl != null }
+
+    /** Same-genus species in taxonomy order (detail 相似物种， P1 —
+     *  same query as iOS BirdDatabase.congeners). */
+    fun congeners(genus: String, excludeId: String, limit: Int = 12): List<SpeciesSummary> {
+        val out = ArrayList<SpeciesSummary>()
+        db.rawQuery(
+            "$summarySql WHERE s.genus = ? AND s.id != ? ORDER BY s.seq LIMIT ?",
+            arrayOf(genus, excludeId, limit.toString())
+        ).use { c -> while (c.moveToNext()) out += summary(c) }
+        return out
+    }
 
     fun notesZh(speciesId: String): NotesZh? {
         db.rawQuery(
