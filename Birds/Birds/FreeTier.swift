@@ -31,19 +31,50 @@ enum FreeTier {
 /// in UserDefaults so gating is instant at launch; StoreKit's
 /// current entitlements are the source of truth and re-checked
 /// via refreshEntitlements() (launch, restore, purchase).
+///
+/// What views read (`unlocked`) is the StoreKit truth OR'd with
+/// a separate DEBUG override flag: refreshEntitlements() only
+/// ever reconciles the StoreKit side, so a manual debug flip
+/// survives relaunches. The override can only be flipped from
+/// the #if DEBUG toggle in MineView — release builds ship no
+/// UI for it.
 final class EntitlementStore: ObservableObject {
     @Published private(set) var unlocked: Bool
+    /// DEBUG-only manual override, persisted separately from
+    /// the StoreKit truth.
+    @Published private(set) var debugUnlocked: Bool
 
     static let productID = "club.tangoai.alcedo.full"
     private let defaultsKey = "alcedo.fullUnlocked"
+    private let debugDefaultsKey = "alcedo.debugUnlocked"
+    /// StoreKit truth only; persisted under `defaultsKey`.
+    private var storeKitTruth: Bool
 
     init() {
-        unlocked = UserDefaults.standard.bool(forKey: defaultsKey)
+        let truth = UserDefaults.standard.bool(forKey: defaultsKey)
+        let debug = UserDefaults.standard.bool(forKey: debugDefaultsKey)
+        storeKitTruth = truth
+        debugUnlocked = debug
+        unlocked = truth || debug
     }
 
+    private func recompute() {
+        unlocked = storeKitTruth || debugUnlocked
+    }
+
+    /// Purchase / restore path: records the StoreKit side only.
     func setUnlocked(_ value: Bool) {
-        unlocked = value
+        storeKitTruth = value
         UserDefaults.standard.set(value, forKey: defaultsKey)
+        recompute()
+    }
+
+    /// DEBUG override: persists the flag and re-evaluates
+    /// `unlocked` immediately (no relaunch needed).
+    func setDebugUnlocked(_ value: Bool) {
+        debugUnlocked = value
+        UserDefaults.standard.set(value, forKey: debugDefaultsKey)
+        recompute()
     }
 
     /// Reconcile the cached flag with StoreKit: unlocked iff a
@@ -60,7 +91,7 @@ final class EntitlementStore: ObservableObject {
             }
         }
         await MainActor.run {
-            if hasFull != unlocked { setUnlocked(hasFull) }
+            if hasFull != storeKitTruth { setUnlocked(hasFull) }
         }
     }
 }

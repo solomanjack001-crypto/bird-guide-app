@@ -33,6 +33,10 @@ struct MineView: View {
                         .padding(.top, 18)
                     fullVersionCard
                         .padding(.top, 14)
+#if DEBUG
+                    debugCard
+                        .padding(.top, 14)
+#endif
                     rowsCard
                         .padding(.top, 14)
                     appearanceCard
@@ -252,6 +256,36 @@ struct MineView: View {
         }
         .glassCard(radius: 20)
     }
+
+#if DEBUG
+    // MARK: - Debug (DEBUG builds only)
+
+    /// Manual entitlement override for previewing the full
+    /// (paid) experience before the App Store Connect product
+    /// exists. Compiled out of release builds entirely.
+    private var debugCard: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "wrench.and.screwdriver")
+                .font(.system(size: 14))
+                .foregroundStyle(Color.mossDeep)
+                .frame(width: 30, height: 30)
+                .background(Color.mossTint, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            Text(verbatim: "调试解锁 · Unlock all (DEBUG)")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Color.ink)
+            Spacer()
+            Toggle("", isOn: Binding(
+                get: { entitlement.debugUnlocked },
+                set: { entitlement.setDebugUnlocked($0) }
+            ))
+            .labelsHidden()
+            .tint(Color.mossDeep)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .glassCard(radius: 20)
+    }
+#endif
 
     // MARK: - Rows
 
