@@ -51,6 +51,10 @@ android {
     }
     buildFeatures {
         compose = true
+        // AGP 8.8 does not generate BuildConfig by default; the
+        // Profile screen's DEBUG-only unlock toggle reads
+        // BuildConfig.DEBUG.
+        buildConfig = true
     }
     packaging {
         resources {

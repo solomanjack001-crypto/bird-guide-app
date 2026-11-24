@@ -22,6 +22,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -40,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.solomanjack.birds.BirdsApp
+import com.solomanjack.birds.BuildConfig
 import com.solomanjack.birds.R
 import com.solomanjack.birds.data.BirdsApi
 import com.solomanjack.birds.data.FavoritesStore
@@ -71,6 +73,8 @@ fun ProfileScreen(
     var lifeRecent by remember { mutableStateOf<List<SpeciesSummary>>(emptyList()) }
     // Paywall entry （付费墙第一期）: unlock row / unlocked status row.
     val unlocked by app.entitlements.unlocked.collectAsState()
+    // DEBUG override state (toggle row below is DEBUG-gated).
+    val debugUnlocked by app.entitlements.debugUnlocked.collectAsState()
     var showPaywall by remember { mutableStateOf(false) }
     var showFeedback by remember { mutableStateOf(false) }
     var feedbackText by remember { mutableStateOf("") }
@@ -185,6 +189,34 @@ fun ProfileScreen(
                         fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
                         color = BirdsColors.ink(dark),
                     )
+                }
+            }
+        }
+        if (BuildConfig.DEBUG) {
+            item {
+                // DEBUG-only entitlement override: preview the
+                // full (paid) experience before the Play product
+                // exists. Release builds never render this row.
+                GlassCard(Modifier.fillMaxWidth(), radius = 20) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "调试解锁 · Unlock all (DEBUG)",
+                            fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                            color = BirdsColors.ink(dark),
+                            modifier = Modifier.weight(1f),
+                        )
+                        Switch(
+                            checked = debugUnlocked,
+                            onCheckedChange = {
+                                app.entitlements.setDebugUnlocked(it)
+                            },
+                        )
+                    }
                 }
             }
         }
