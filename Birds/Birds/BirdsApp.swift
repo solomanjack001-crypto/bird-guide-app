@@ -8,6 +8,7 @@ struct BirdsApp: App {
     @StateObject private var audio = AudioPlayer()
     @StateObject private var entitlement = EntitlementStore()
     @StateObject private var ownStickers = OwnStickerStore()
+    @StateObject private var lifeList = LifeListStore()
 
     init() {
         // Image cache (Kingfisher): memory + disk tiers, sized for the
@@ -26,6 +27,7 @@ struct BirdsApp: App {
                 .environmentObject(audio)
                 .environmentObject(entitlement)
                 .environmentObject(ownStickers)
+                .environmentObject(lifeList)
                 .task { await pack.bootstrap() }
                 // Paywall: reconcile the cached unlock flag with
                 // StoreKit entitlements at launch.

@@ -11,6 +11,7 @@ struct MineView: View {
     @EnvironmentObject var audio: AudioPlayer
     @EnvironmentObject var entitlement: EntitlementStore
     @EnvironmentObject var ownStickers: OwnStickerStore
+    @EnvironmentObject var lifeList: LifeListStore
     @State private var showPaywall = false
     @Environment(\.requestReview) private var requestReview
     @AppStorage("appearance") private var appearance = 0
@@ -28,8 +29,10 @@ struct MineView: View {
                     statsRow
                         .padding(.top, 14)
                     favoritesSection
-                    fullVersionCard
+                    lifeListCard
                         .padding(.top, 18)
+                    fullVersionCard
+                        .padding(.top, 14)
                     rowsCard
                         .padding(.top, 14)
                     appearanceCard
@@ -177,6 +180,57 @@ struct MineView: View {
                 .padding(.top, 14)
             }
         }
+    }
+
+    // MARK: - Life list
+
+    /// 见过清单 summary card: total seen + this year's additions,
+    /// the three most recent sightings as sticker thumbnails
+    /// (sticker-first chain), tapping through to the full list.
+    private var lifeListCard: some View {
+        NavigationLink {
+            LifeListView(db: db)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 14))
+                    .foregroundStyle(Color.mossDeep)
+                    .frame(width: 30, height: 30)
+                    .background(Color.mossTint, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("见过清单")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Color.ink)
+                    Text(lifeListSummaryText)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Color.inkSub)
+                }
+                Spacer(minLength: 0)
+                HStack(spacing: -10) {
+                    ForEach(lifeList.recent(3)) { entry in
+                        if let sp = db.summary(for: entry.speciesId) {
+                            StickerView(urlString: sp.displayImageURL(own: ownStickers), size: 40)
+                        }
+                    }
+                }
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Color.inkSub.opacity(0.6))
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .glassCard(radius: 20)
+    }
+
+    private var lifeListSummaryText: String {
+        var parts = [String(format: String(localized: "共见过 %d 种"), lifeList.entries.count)]
+        if lifeList.thisYearCount > 0 {
+            parts.append("\(String(localized: "本年新增")) \(lifeList.thisYearCount)")
+        }
+        return parts.joined(separator: " · ")
     }
 
     // MARK: - Full version

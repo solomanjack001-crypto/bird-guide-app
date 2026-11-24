@@ -215,6 +215,12 @@ final class BirdDatabase {
             """).map { summary(from: $0) }.first
     }
 
+    /// Same-genus species in taxonomy order (detail 相似物种）.
+    func congeners(genus: String, exclude speciesId: String, limit: Int = 12) -> [SpeciesSummary] {
+        query(enrichedSpeciesSQL + " WHERE s.genus = ? AND s.id != ? ORDER BY s.seq LIMIT \(limit)",
+              [genus, speciesId]).map { summary(from: $0) }
+    }
+
     /// Same-family species that do have recordings (empty-state fallback, spec §3.3).
     func relatedWithCalls(familyEn: String, exclude speciesId: String, limit: Int = 3) -> [SpeciesSummary] {
         query(enrichedSpeciesSQL + """
@@ -379,6 +385,10 @@ final class BirdDatabase {
         if hasXcCount, let xc = dbl(s, "xc_count") {
             result.xcCount = Int(xc)
         }
+        result.ebirdCode = str(s, "ebird")
+        result.avibaseID = str(s, "avibase")
+        result.gbifID = str(s, "gbif") ?? dbl(s, "gbif").map { String(Int($0)) }
+        result.wikidataID = str(s, "wikidata")
         result.photos = photos(for: speciesId)
         result.subspecies = query(
             "SELECT name, authority, range_text FROM subspecies WHERE species_id = ? ORDER BY name",

@@ -10,6 +10,7 @@ import SwiftUI
 struct GuideView: View {
     let db: BirdDatabase
     @EnvironmentObject var ownStickers: OwnStickerStore
+    @EnvironmentObject var lifeList: LifeListStore
     @State private var orders: [TaxonGroup] = []
     @State private var selectedOrder: TaxonGroup?
     @State private var families: [TaxonGroup] = []
@@ -333,6 +334,15 @@ struct GuideView: View {
         } label: {
             HStack(spacing: 9) {
                 StickerView(urlString: sp.displayImageURL(own: ownStickers), size: 38)
+                    .overlay(alignment: .bottomTrailing) {
+                        if lifeList.contains(sp.id) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .symbolRenderingMode(.palette)
+                                .foregroundStyle(.white, Color.moss)
+                                .font(.system(size: 13))
+                                .offset(x: 2, y: 2)
+                        }
+                    }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(sp.displayName)
                         .font(.system(size: 12.5, weight: .bold))
@@ -456,20 +466,29 @@ struct GuideView: View {
                 } label: {
                     hitContent(tagKey: "tag.species", title: sp.displayName,
                                sub: sp.scientificName, sticker: sp.displayImageURL(own: ownStickers),
-                               useImage: true)
+                               useImage: true, seen: lifeList.contains(sp.id))
                 }
                 .buttonStyle(.plain)
             }
         }
     }
 
-    private func hitContent(tagKey: String, title: String, sub: String, sticker: String?, useImage: Bool) -> some View {
+    private func hitContent(tagKey: String, title: String, sub: String, sticker: String?, useImage: Bool, seen: Bool = false) -> some View {
         HStack(spacing: 9) {
             if useImage {
                 // Species hit: the display-chain image; a nil URL
                 // (no own sticker, no photo) renders the silhouette
                 // placeholder inside StickerView.
                 StickerView(urlString: sticker, size: 38)
+                    .overlay(alignment: .bottomTrailing) {
+                        if seen {
+                            Image(systemName: "checkmark.circle.fill")
+                                .symbolRenderingMode(.palette)
+                                .foregroundStyle(.white, Color.moss)
+                                .font(.system(size: 13))
+                                .offset(x: 2, y: 2)
+                        }
+                    }
             } else {
                 ZStack {
                     RoundedRectangle(cornerRadius: 10, style: .continuous)

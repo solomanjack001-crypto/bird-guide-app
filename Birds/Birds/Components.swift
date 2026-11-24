@@ -46,10 +46,20 @@ struct SpeciesListRow: View {
     let db: BirdDatabase
     @EnvironmentObject var audio: AudioPlayer
     @EnvironmentObject var ownStickers: OwnStickerStore
+    @EnvironmentObject var lifeList: LifeListStore
 
     var body: some View {
         HStack(spacing: 12) {
             StickerView(urlString: species.displayImageURL(own: ownStickers), size: 56)
+                .overlay(alignment: .bottomTrailing) {
+                    if lifeList.contains(species.id) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .symbolRenderingMode(.palette)
+                            .foregroundStyle(.white, Color.moss)
+                            .font(.system(size: 15))
+                            .offset(x: 3, y: 3)
+                    }
+                }
             VStack(alignment: .leading, spacing: 2) {
                 Text(species.displayName)
                     .font(.system(size: 17, weight: .semibold))
@@ -139,6 +149,12 @@ struct CallRow: View {
                     .font(.system(size: 11))
                     .foregroundStyle(Color.inkSub)
                     .lineLimit(1)
+                if let placeDateLine {
+                    Text(placeDateLine)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.inkSub)
+                        .lineLimit(1)
+                }
                 if showsLicense {
                     Text(call.licenseLine)
                         .font(.caption2)
@@ -244,10 +260,20 @@ struct CallRow: View {
         var parts: [String] = []
         if let q = call.quality, !q.isEmpty { parts.append(String(localized: "\(q) 级")) }
         if let len = call.lengthText { parts.append(len) }
-        if let country = call.country, !country.isEmpty { parts.append(country) }
-        if showsLicense, let date = call.recordedDate, !date.isEmpty { parts.append(date) }
         if call.source == "inaturalist" { parts.append("iNaturalist") }
         return parts.joined(separator: " · ")
+    }
+
+    /// Recording place + date on their own sub-line under the meta
+    /// line （泉 2026-11-24), the stored strings shown as-is; each
+    /// part appears only when present, and there is no line at all
+    /// when the pack has neither. (Place/date used to ride inside
+    /// metaLine — they moved here so nothing prints twice.)
+    private var placeDateLine: String? {
+        var parts: [String] = []
+        if let country = call.country, !country.isEmpty { parts.append(country) }
+        if let date = call.recordedDate, !date.isEmpty { parts.append(date) }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
     private var isActive: Bool { audio.nowPlaying?.url == call.playURL && call.playURL != nil }

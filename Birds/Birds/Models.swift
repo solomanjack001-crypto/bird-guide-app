@@ -259,6 +259,12 @@ struct SpeciesDetail {
         if let xc = xcCount, xc > 0 { return min(xc, 30) }
         return callCount
     }
+    /// External database ids (species table), backing the
+    /// 外部资料 link rows; nil when the species has no entry there.
+    var ebirdCode: String? = nil
+    var avibaseID: String? = nil
+    var gbifID: String? = nil
+    var wikidataID: String? = nil
     /// Real photos for the gallery (datapack v1.5+); empty before that.
     var photos: [BirdPhoto] = []
     /// Subspecies list (AviList); ~4,993 species have any.

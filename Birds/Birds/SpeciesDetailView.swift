@@ -15,6 +15,7 @@ struct SpeciesDetailView: View {
     @EnvironmentObject var audio: AudioPlayer
     @EnvironmentObject var entitlement: EntitlementStore
     @EnvironmentObject var ownStickers: OwnStickerStore
+    @EnvironmentObject var lifeList: LifeListStore
     @Environment(\.dismiss) private var dismiss
     @State private var detail: SpeciesDetail?
     @State private var rangeExpanded = false
@@ -23,6 +24,9 @@ struct SpeciesDetailView: View {
     @State private var galleryTouched = false
     @State private var showViewer = false
     @State private var showPaywall = false
+    @State private var showLifeEdit = false
+    @State private var seenToast = false
+    @State private var toastToken = 0
 
     /// Paywall gate （泉 2026-11-22): species outside the free
     /// tier keep their photo set + recordings locked until the
@@ -48,6 +52,7 @@ struct SpeciesDetailView: View {
                             // (notes_zh); other languages skip the
                             // section instead of showing Chinese text.
                             if let note = d.note, AppLanguage.isChinese { noteSection(note) }
+                            similarSection(d)
                             ecoSection(d)
                             rangeSection(d)
                             subspeciesSection(d)
@@ -59,6 +64,7 @@ struct SpeciesDetailView: View {
                             } else {
                                 callsSection(d)
                             }
+                            externalLinksSection(d)
                             if !d.calls.isEmpty { licenseInfoSection(d) }
                             licenseFooter(d)
                         }
@@ -72,7 +78,14 @@ struct SpeciesDetailView: View {
             }
         }
         .paperBackground()
+        .overlay(alignment: .bottom) { seenToastView }
         .sheet(isPresented: $showPaywall) { PaywallView() }
+        .sheet(isPresented: $showLifeEdit) {
+            if let entry = lifeList.entry(for: speciesId) {
+                LifeListEditSheet(entry: entry,
+                                  speciesName: detail?.summary.displayName ?? speciesId)
+            }
+        }
         .toolbar(.hidden, for: .navigationBar)
         // Immersive detail （泉 2026-11-20): no bottom tab bar here.
         .toolbar(.hidden, for: .tabBar)
@@ -97,6 +110,8 @@ struct SpeciesDetailView: View {
             photoIndex = 0
             galleryTouched = false
             showAllSubspecies = false
+            seenToast = false
+            showLifeEdit = false
         }
         BirdsAPI.prefetchCalls(speciesId: id)
     }
@@ -118,6 +133,7 @@ struct SpeciesDetailView: View {
             }
             .buttonStyle(.plain)
             Spacer()
+            seenButton
             Button {
                 favorites.toggle(speciesId)
             } label: {
@@ -133,6 +149,89 @@ struct SpeciesDetailView: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 8)
+    }
+
+    // MARK: - Life list （见过）
+
+    /// 见过 toggle beside the favorite heart, same glass treatment.
+    /// Unmarked: one tap records the species as seen today (no form,
+    /// no interruption). Marked: the capsule reads 已见过 + the day,
+    /// and tapping opens the edit sheet. Marking is the user's own
+    /// data — it works for every species, locked or not.
+    private var seenButton: some View {
+        let entry = lifeList.entry(for: speciesId)
+        return Button {
+            if entry != nil {
+                showLifeEdit = true
+            } else {
+                markSeen()
+            }
+        } label: {
+            HStack(spacing: 5) {
+                Image(systemName: entry != nil ? "checkmark.circle.fill" : "checkmark.circle")
+                    .font(.system(size: 15))
+                if let entry {
+                    Text("已见过")
+                        .font(.system(size: 12, weight: .bold))
+                    Text(entry.seenDate?.formatted(.dateTime.month().day()) ?? entry.seenDay)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.inkSub)
+                } else {
+                    Text("见过")
+                        .font(.system(size: 12, weight: .bold))
+                }
+            }
+            .foregroundStyle(entry != nil ? Color.mossDeep : Color.ink)
+            .padding(.horizontal, 13)
+            .frame(height: 40)
+            .background(Color.glassFill, in: Capsule())
+            .overlay(Capsule().strokeBorder(Color.glassBorder, lineWidth: 1.5))
+            .shadow(color: Color.glassShadow, radius: 8, y: 3)
+        }
+        .buttonStyle(.plain)
+        .padding(.trailing, 10)
+    }
+
+    private func markSeen() {
+        lifeList.mark(speciesId: speciesId)
+        toastToken += 1
+        let token = toastToken
+        withAnimation { seenToast = true }
+        Task {
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            if toastToken == token {
+                withAnimation { seenToast = false }
+            }
+        }
+    }
+
+    /// Lightweight confirmation after marking: 已加入见过清单 + 撤销，
+    /// auto-dismisses after ~4 s, never blocks browsing.
+    @ViewBuilder
+    private var seenToastView: some View {
+        if seenToast {
+            HStack(spacing: 8) {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(Color.moss)
+                Text("已加入见过清单")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.ink)
+                Spacer(minLength: 8)
+                Button("撤销") {
+                    lifeList.remove(speciesId: speciesId)
+                    withAnimation { seenToast = false }
+                }
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(Color.mossDeep)
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .glassCard(radius: 18)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 20)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+        }
     }
 
     // MARK: - Gallery card
@@ -412,6 +511,54 @@ struct SpeciesDetailView: View {
         }
     }
 
+    // MARK: - Similar species （相似物种）
+
+    /// Same-genus species as a horizontal card strip, right after
+    /// the ID notes: the notes say what THIS bird looks like, this
+    /// strip answers "what might it be confused with". Cards run
+    /// the standard single-image chain (own sticker → first photo
+    /// → silhouette; locked species get that same preview chain).
+    /// No difference text — the pack has no structured comparison
+    /// data, and inventing distinctions is worse than none. The
+    /// whole section hides when the genus has no other species.
+    private func similarSection(_ d: SpeciesDetail) -> some View {
+        let kin = d.genus.flatMap { db.congeners(genus: $0, exclude: speciesId) } ?? []
+        return Group {
+            if !kin.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    SectionTitle(text: "相似物种")
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(alignment: .top, spacing: 10) {
+                            ForEach(kin) { sp in
+                                NavigationLink {
+                                    SpeciesDetailView(db: db, speciesId: sp.id)
+                                } label: {
+                                    VStack(spacing: 0) {
+                                        StickerView(urlString: sp.displayImageURL(own: ownStickers), size: 76)
+                                        Text(sp.displayName)
+                                            .font(.system(size: 12, weight: .bold))
+                                            .foregroundStyle(Color.ink)
+                                            .lineLimit(1)
+                                            .padding(.top, 6)
+                                        Text(sp.scientificName)
+                                            .font(.system(size: 10))
+                                            .italic()
+                                            .foregroundStyle(Color.inkSub)
+                                            .lineLimit(1)
+                                            .padding(.top, 1)
+                                    }
+                                    .frame(width: 96)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                }
+            }
+        }
+    }
+
     // MARK: - Eco profile （生态名片）
 
     /// 科普 card （泉 2026-11-21): a templated intro sentence plus
@@ -429,8 +576,9 @@ struct SpeciesDetailView: View {
         ]
         let rows: [(label: LocalizedStringKey, value: String)] =
             rawRows.compactMap { pair in pair.value.map { (label: pair.label, value: $0) } }
+        let chips = conservationChips(d)
         return Group {
-            if d.ecoIntro != nil || !rows.isEmpty {
+            if d.ecoIntro != nil || !rows.isEmpty || !chips.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     SectionTitle(text: "生态名片")
                     if let intro = d.ecoIntro {
@@ -447,9 +595,44 @@ struct SpeciesDetailView: View {
                                 .foregroundStyle(Color.ink)
                         }
                     }
+                    if !chips.isEmpty {
+                        HStack(alignment: .top, spacing: 10) {
+                            Text("保护现状")
+                                .font(.subheadline)
+                                .foregroundStyle(Color.inkSub)
+                                .frame(minWidth: 60, alignment: .leading)
+                            HStack(spacing: 6) {
+                                ForEach(Array(chips.enumerated()), id: \.offset) { _, chip in
+                                    Text(chip.text)
+                                        .font(.system(size: 11, weight: .bold))
+                                        .foregroundStyle(chip.color)
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 4)
+                                        .background(chip.color.opacity(0.14), in: Capsule())
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
+    }
+
+    /// Conservation chips for the eco card's 保护现状 row: IUCN as
+    /// stored, China's protection class, CITES appendix — only the
+    /// values the pack actually has; empty when it has none.
+    private func conservationChips(_ d: SpeciesDetail) -> [(text: String, color: Color)] {
+        var chips: [(text: String, color: Color)] = []
+        if let iucn = d.iucn, !iucn.isEmpty {
+            chips.append((iucnLabel(iucn), Color.iucn(iucn)))
+        }
+        if let cp = d.chinaProtection, !cp.isEmpty {
+            chips.append((protectionLabel(cp), Color.mossDeep))
+        }
+        if let cites = d.cites, !cites.isEmpty {
+            chips.append(("\(String(localized: "CITES 附录")) \(cites)", Color.mossDeep))
+        }
+        return chips
     }
 
     private func rangeSection(_ d: SpeciesDetail) -> some View {
@@ -607,6 +790,75 @@ struct SpeciesDetailView: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassCard(radius: 20)
+    }
+
+    // MARK: - External links （外部资料）
+
+    private struct ExternalLink {
+        let name: String
+        let url: URL
+    }
+
+    /// Outbound reference links built from the species row's
+    /// external ids, in a fixed order — Wikipedia （中文）, eBird,
+    /// Avibase, GBIF, Wikidata — one row per id the pack actually
+    /// has. All open in the system browser; nothing is embedded.
+    private func externalLinks(_ d: SpeciesDetail) -> [ExternalLink] {
+        var links: [ExternalLink] = []
+        if let wiki = d.wikipediaZh, let url = URL(string: wiki) {
+            links.append(ExternalLink(name: String(localized: "维基百科"), url: url))
+        }
+        if let code = d.ebirdCode, !code.isEmpty,
+           let url = URL(string: "https://ebird.org/species/\(code)") {
+            links.append(ExternalLink(name: "eBird", url: url))
+        }
+        if let raw = d.avibaseID, !raw.isEmpty {
+            let id = raw.hasPrefix("avibase-") ? String(raw.dropFirst("avibase-".count)) : raw
+            if let url = URL(string: "https://avibase.bsc-eoc.org/species.jsp?avibaseid=\(id)") {
+                links.append(ExternalLink(name: "Avibase", url: url))
+            }
+        }
+        if let gid = d.gbifID, !gid.isEmpty,
+           let url = URL(string: "https://www.gbif.org/species/\(gid)") {
+            links.append(ExternalLink(name: "GBIF", url: url))
+        }
+        if let q = d.wikidataID, !q.isEmpty,
+           let url = URL(string: "https://www.wikidata.org/wiki/\(q)") {
+            links.append(ExternalLink(name: "Wikidata", url: url))
+        }
+        return links
+    }
+
+    @ViewBuilder
+    private func externalLinksSection(_ d: SpeciesDetail) -> some View {
+        let links = externalLinks(d)
+        if !links.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                SectionTitle(text: "外部资料")
+                VStack(spacing: 0) {
+                    ForEach(Array(links.enumerated()), id: \.offset) { idx, link in
+                        if idx > 0 {
+                            Divider().background(Color.hairline).padding(.leading, 16)
+                        }
+                        Link(destination: link.url) {
+                            HStack(spacing: 10) {
+                                Text(link.name)
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .foregroundStyle(Color.ink)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .foregroundStyle(Color.inkSub.opacity(0.6))
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 13)
+                            .contentShape(Rectangle())
+                        }
+                    }
+                }
+                .glassCard(radius: 20)
+            }
+        }
     }
 
     // MARK: - Per-recording license card
