@@ -1,16 +1,16 @@
 {
-  "pack_version": "1.5.4",
+  "pack_version": "1.5.5",
   "schema_version": 1,
-  "built_at": "2026-11-21T09:15:41Z",
+  "built_at": "2026-11-25T08:20:00Z",
   "min_app_version": "0.1.0",
   "files": {
     "sqlite_gz": {
       "url": "https://tangoai.club/birds/pack/birds.sqlite.gz",
-      "sha256": "c5dbe9c604e8583b23915cc8961e64db5748e60e14dd5c232d641d7c284d6280",
-      "bytes": 24298734
+      "sha256": "62c5ec5d0a1cce0b5da5492bcf638246c7f8f68efca3163bb165e58660a5f533",
+      "bytes": 24412327
     },
     "sqlite": {
-      "sha256": "6750d7137ef7c544053d40e3d6150e90f399d3527f69ed8ac9f740a341ef2dec",
+      "sha256": "f1bf08d24a1c8864781746281fed1e57da16f69fb290121d543c820896c7b5d6",
       "bytes": 87592960
     }
   },
