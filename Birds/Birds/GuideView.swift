@@ -31,9 +31,11 @@ struct GuideView: View {
             VStack(spacing: 0) {
                 header
                 Rectangle().fill(Color.hairline).frame(height: 1)
-                HStack(spacing: 0) {
-                    rail
-                    mainPane
+                GeometryReader { geo in
+                    HStack(spacing: 0) {
+                        rail(width: LayoutMetrics.railWidth(forWidth: geo.size.width))
+                        mainPane
+                    }
                 }
             }
             .paperBackground()
@@ -97,7 +99,7 @@ struct GuideView: View {
 
     // MARK: - Order rail
 
-    private var rail: some View {
+    private func rail(width: CGFloat) -> some View {
         VStack(spacing: 0) {
             HStack(spacing: 4) {
                 Text("鸟类目")
@@ -144,7 +146,7 @@ struct GuideView: View {
                 .opacity(railScrolled ? 0 : 1)
                 .animation(.easeOut(duration: 0.3), value: railScrolled)
         }
-        .frame(width: 106)
+        .frame(width: width)
         .background(Color.sideRail)
     }
 

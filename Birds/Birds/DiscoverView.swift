@@ -134,6 +134,7 @@ struct DiscoverView: View {
                         .font(.system(size: 19, weight: .bold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.75)
                         .padding(.top, 2)
                     Text(sp.scientificName)
                         .font(.system(size: 11.5))

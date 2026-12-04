@@ -457,6 +457,19 @@ struct StickerView: View {
     }
 }
 
+// MARK: - Responsive layout metrics
+
+/// Width-driven layout values so the same screens sit right on a
+/// 375pt iPhone SE / mini and a 440pt Pro Max alike (泉 2026-12-04:
+/// 做好 iPhone 各版本 UI 适配).
+enum LayoutMetrics {
+    /// Guide order-rail width: slimmer on narrow phones so the
+    /// species pane keeps room for names.
+    static func railWidth(forWidth w: CGFloat) -> CGFloat {
+        w < 390 ? 92 : 106
+    }
+}
+
 struct CutoutView: View {
     let urlString: String?
     var height: CGFloat = 64

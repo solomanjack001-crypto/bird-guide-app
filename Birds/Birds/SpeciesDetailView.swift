@@ -294,8 +294,19 @@ struct SpeciesDetailView: View {
         .glassCard(radius: 30)
     }
 
-    @ViewBuilder
+    /// The gallery's height follows the card's width (aspect
+    /// 1.613 ≈ the old 390×236 proportion) instead of a fixed
+    /// 236pt, so it sits right on 375pt SE/mini screens and on
+    /// 430–440pt Max screens alike (泉 2026-12-04).
     private func galleryMedia(_ d: SpeciesDetail) -> some View {
+        GeometryReader { geo in
+            galleryMediaContent(d, height: geo.size.height)
+        }
+        .aspectRatio(1.613, contentMode: .fit)
+    }
+
+    @ViewBuilder
+    private func galleryMediaContent(_ d: SpeciesDetail, height: CGFloat) -> some View {
         // Locked species never enter the photo carousel: they
         // fall into the single-preview branch below.
         if !d.photos.isEmpty, !isLocked {
@@ -313,7 +324,7 @@ struct SpeciesDetailView: View {
                                 KFImage(url)
                                     .placeholder { BirdPlaceholder(seed: url.absoluteString, ratio: 0.70) }
                                     .setProcessor(DownsamplingImageProcessor(
-                                        size: CGSize(width: 420, height: 236)))
+                                        size: CGSize(width: 440, height: 292)))
                                     .fade(duration: 0.2)
                                     .resizable()
                                     .scaledToFill()
@@ -322,13 +333,13 @@ struct SpeciesDetailView: View {
                         .tag(i)
                     }
                     if let ownSticker {
-                        CutoutView(urlString: ownSticker, height: 236)
+                        CutoutView(urlString: ownSticker, height: height)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .tag(d.photos.count)
                     }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
-                .frame(height: 236)
+                .frame(height: height)
                 .onChange(of: photoIndex) { _, _ in galleryTouched = true }
 
                 VStack {
@@ -366,9 +377,9 @@ struct SpeciesDetailView: View {
                     }
                     .padding(.bottom, 12)
                 }
-                .frame(height: 236)
+                .frame(height: height)
             }
-            .frame(height: 236)
+            .frame(height: height)
             .clipped()
             .onTapGesture { showViewer = true }
             .fullScreenCover(isPresented: $showViewer) {
@@ -383,7 +394,7 @@ struct SpeciesDetailView: View {
             // image, so a locked species' photo set cannot leak
             // through the full-screen cover either.
             let preview = d.displayImageURL(own: ownStickers)
-            CutoutView(urlString: preview, height: 190)
+            CutoutView(urlString: preview, height: height - 36)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)
                 .onTapGesture { showViewer = true }
