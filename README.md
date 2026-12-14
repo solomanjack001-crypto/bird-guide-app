@@ -29,7 +29,6 @@ bird-guide-app/
 ├── android/        # Android app (Kotlin, Compose, Media3 ExoPlayer)
 ├── backend/        # birds-api: Python-stdlib API server
 ├── data/           # datapack manifests and license records
-├── data-pipeline/  # datapack build pipeline
 ├── scripts/        # localization and asset tooling
 └── docs/           # product, i18n and release documentation
 ```
