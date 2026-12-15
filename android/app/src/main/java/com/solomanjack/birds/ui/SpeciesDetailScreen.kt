@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import android.content.Intent
@@ -262,9 +263,16 @@ fun SpeciesDetailScreen(
                 // unmarked = one tap marks today; marked = 已见过 +
                 // the day, tap opens the edit dialog.
                 val entry = seenEntry
+                // Spring pop on mark/unmark (graphicsLayer only,
+                // no layout change).
+                val seenPop = rememberSpringPopScale(entry != null, peak = 1.12f)
                 Box(
                     modifier = Modifier
                         .height(40.dp)
+                        .graphicsLayer {
+                            scaleX = seenPop
+                            scaleY = seenPop
+                        }
                         .background(BirdsColors.glassFill(dark), RoundedCornerShape(50))
                         .border(1.5.dp, BirdsColors.glassBorder(dark), RoundedCornerShape(50))
                         .clip(RoundedCornerShape(50))
@@ -307,12 +315,17 @@ fun SpeciesDetailScreen(
                     }
                 }
                 Spacer(Modifier.width(10.dp))
+                // Heart spring-pops on every favorite toggle.
+                val favPop = rememberSpringPopScale(isFav, peak = 1.35f)
                 GlassCircleButton(onClick = { isFav = favorites.toggle(speciesId) }) {
                     Icon(
                         if (isFav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                         contentDescription = null,
                         tint = if (isFav) BirdsColors.Heart else BirdsColors.inkSub(dark),
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(20.dp).graphicsLayer {
+                            scaleX = favPop
+                            scaleY = favPop
+                        },
                     )
                 }
             }

@@ -1,5 +1,10 @@
 package com.solomanjack.birds.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.keyframes
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,6 +47,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -277,16 +284,64 @@ private fun QuizOptionRow(
         2 -> BirdsColors.Danger.copy(alpha = 0.12f)
         else -> BirdsColors.glassFill(dark)
     }
-    val border = when (state) {
-        1 -> BirdsColors.moss(dark)
-        2 -> BirdsColors.Danger
-        else -> BirdsColors.glassBorder(dark)
+    // Answer feedback micro-interactions (晨雾青谷 palette):
+    // correct = 青碧 -> 琥珀 gradient border + soft moss glow +
+    // spring pop; wrong pick = one gentle shake. All transform /
+    // shadow only — row size and logic are untouched.
+    val correctPop = rememberSpringPopScale(state == 1, peak = 1.03f, popOnTrueOnly = true)
+    val glow by animateFloatAsState(
+        targetValue = if (state == 1) 12f else 0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "quiz-glow",
+    )
+    val shakeX = remember { Animatable(0f) }
+    LaunchedEffect(state) {
+        if (state == 2) {
+            shakeX.animateTo(
+                targetValue = 0f,
+                animationSpec = keyframes {
+                    durationMillis = 280
+                    0f at 0
+                    -6f at 60
+                    6f at 130
+                    -4f at 200
+                    0f at 280
+                },
+            )
+        }
     }
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .graphicsLayer {
+                scaleX = correctPop
+                scaleY = correctPop
+                translationX = shakeX.value
+            }
+            .shadow(
+                // coerce: the bouncy spring can overshoot below 0
+                // on the way back down; shadow elevation must not.
+                elevation = glow.coerceAtLeast(0f).dp, shape = shape,
+                ambientColor = BirdsColors.moss(dark).copy(alpha = 0.45f),
+                spotColor = BirdsColors.ochre(dark).copy(alpha = 0.45f),
+            )
             .background(bg, shape)
-            .border(1.5.dp, border, shape)
+            .then(
+                when (state) {
+                    1 -> Modifier.border(
+                        1.5.dp,
+                        Brush.linearGradient(
+                            listOf(BirdsColors.moss(dark), BirdsColors.ochre(dark))
+                        ),
+                        shape,
+                    )
+                    2 -> Modifier.border(1.5.dp, BirdsColors.Danger, shape)
+                    else -> Modifier.border(1.5.dp, BirdsColors.glassBorder(dark), shape)
+                }
+            )
             .clip(shape)
             .clickable { onClick() }
             .padding(horizontal = 12.dp, vertical = 10.dp),

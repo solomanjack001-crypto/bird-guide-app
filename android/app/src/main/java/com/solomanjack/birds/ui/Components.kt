@@ -62,14 +62,18 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -96,6 +100,50 @@ import kotlinx.coroutines.delay
  * the mock's exact metrics. If a number looks arbitrary, it comes from
  * there — change both sides together.
  */
+
+/**
+ * Spring pop scale for micro-interactions: whenever [active] flips,
+ * the target jumps to [peak] for a beat, then springs back to 1 with
+ * a bouncy overshoot. First composition never pops. With
+ * [popOnTrueOnly] only the false -> true edge pops (quiz feedback).
+ * Pure graphicsLayer scale — never affects layout.
+ */
+@Composable
+internal fun rememberSpringPopScale(
+    active: Boolean,
+    peak: Float = 1.3f,
+    popOnTrueOnly: Boolean = false,
+): Float {
+    var target by remember { mutableFloatStateOf(1f) }
+    var first by remember { mutableStateOf(true) }
+    // Arm after a beat so async state loads landing right after
+    // first composition (favorite/seen lookups) don't pop on entry.
+    var armed by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(400)
+        armed = true
+    }
+    LaunchedEffect(active) {
+        if (first) {
+            first = false
+            return@LaunchedEffect
+        }
+        if (!armed) return@LaunchedEffect
+        if (popOnTrueOnly && !active) return@LaunchedEffect
+        target = peak
+        delay(90)
+        target = 1f
+    }
+    val scale by animateFloatAsState(
+        targetValue = target,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium,
+        ),
+        label = "spring-pop",
+    )
+    return scale
+}
 
 /** Glass card: fill white 68% (dark 8%), 1.5dp white rim, teal-tinted
  *  soft shadow. iOS blurs the backdrop; the translucent fill over the
@@ -616,6 +664,7 @@ private fun DrawScope.drawSonoBars(
     progress: Float,
     frame: Int,
     animating: Boolean,
+    brush: Brush? = null,
 ) {
     val slot = size.width / barCount
     var h = seedKey
@@ -627,12 +676,22 @@ private fun DrawScope.drawSonoBars(
         // （泉 2026-11-21).
         val bounce = SONO_LEVELS[(frame + i) % SONO_LEVELS.size]
         val bh = size.height * frac * bounce
-        drawRoundRect(
-            color = if (i.toFloat() / barCount <= progress) tinted else base,
-            topLeft = Offset(i * slot + slot * 0.25f, (size.height - bh) / 2),
-            size = Size(slot * 0.5f, bh),
-            cornerRadius = CornerRadius(slot * 0.25f, slot * 0.25f),
-        )
+        val topLeft = Offset(i * slot + slot * 0.25f, (size.height - bh) / 2)
+        val barSize = Size(slot * 0.5f, bh)
+        val corner = CornerRadius(slot * 0.25f, slot * 0.25f)
+        if (brush != null) {
+            // Playing strip: brand gradient fill (青碧 -> 晨光琥珀),
+            // phase-shifted by the caller so the amber band flows
+            // across the bars. Heights/rhythm are untouched.
+            drawRoundRect(brush = brush, topLeft = topLeft, size = barSize, cornerRadius = corner)
+        } else {
+            drawRoundRect(
+                color = if (i.toFloat() / barCount <= progress) tinted else base,
+                topLeft = topLeft,
+                size = barSize,
+                cornerRadius = corner,
+            )
+        }
     }
 }
 
@@ -655,7 +714,10 @@ fun SonoBars(
 
 /** Frame-animated variant, shown while its recording is playing:
  *  a frame counter advances every 200ms and bar heights snap
- *  between SONO_LEVELS — no interpolation. */
+ *  between SONO_LEVELS — no interpolation. When [gradientColors]
+ *  is given (recording rows), the bars fill with that brand
+ *  gradient and its phase flows across the strip; without it the
+ *  tinted/base progress colors apply as before (full player). */
 @Composable
 fun AnimatedSonoBars(
     seedKey: Int,
@@ -664,6 +726,7 @@ fun AnimatedSonoBars(
     base: Color,
     modifier: Modifier = Modifier,
     progress: Float = 0f,
+    gradientColors: List<Color>? = null,
 ) {
     var frame by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
@@ -672,8 +735,33 @@ fun AnimatedSonoBars(
             frame = (frame + 1) % SONO_LEVELS.size
         }
     }
+    // Gradient phase 0 -> 1 looping linearly; only composed when a
+    // gradient is actually requested. The state is read inside the
+    // draw lambda below, so phase ticks redraw without recomposing.
+    val phaseState = if (gradientColors != null) {
+        val transition = rememberInfiniteTransition(label = "sono-gradient")
+        transition.animateFloat(
+            initialValue = 0f, targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                tween(2400, easing = LinearEasing), RepeatMode.Restart),
+            label = "sono-phase",
+        )
+    } else {
+        null
+    }
     Canvas(modifier = modifier) {
-        drawSonoBars(seedKey, barCount, tinted, base, progress, frame, true)
+        val brush = gradientColors?.let { colors ->
+            // A one-strip-wide gradient window sliding left -> right;
+            // colors start and end on the same teal, so bars outside
+            // the window clamp to teal and the amber band sweeps by.
+            val shift = (phaseState?.value ?: 0f) * size.width * 2f
+            Brush.linearGradient(
+                colors = colors,
+                start = Offset(-size.width + shift, 0f),
+                end = Offset(shift, 0f),
+            )
+        }
+        drawSonoBars(seedKey, barCount, tinted, base, progress, frame, true, brush)
     }
 }
 
@@ -738,6 +826,15 @@ fun CallRow(
                         seedKey = call.id.hashCode(), barCount = 20,
                         tinted = Color(0xFF74C69D), base = Color(0xFF74C69D),
                         modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
+                        // Playing: 青碧 -> 晨光琥珀 brand gradient
+                        // flowing across the bars; rest stays the
+                        // plain green frame below, unchanged.
+                        gradientColors = listOf(
+                            BirdsColors.moss(dark),
+                            BirdsColors.PriBright,
+                            BirdsColors.ochre(dark),
+                            BirdsColors.moss(dark),
+                        ),
                     )
                 } else {
                     SonoBars(
@@ -804,6 +901,12 @@ fun CallRow(
             Spacer(Modifier.width(4.dp))
             // 36dp circular play button on a 48dp touch target
             // （泉 2026-11-21: the bare 36dp button was hard to hit).
+            // Micro-interactions: the icon spring-pops on every
+            // play/pause toggle, and while playing a 青碧 -> 琥珀
+            // gradient ring breathes around the button (composed
+            // only while playing, so pause removes it at once).
+            val playingThis = isActive && isPlaying
+            val iconPop = rememberSpringPopScale(playingThis, peak = 1.35f)
             Box(
                 modifier = Modifier
                     .size(48.dp)
@@ -812,6 +915,44 @@ fun CallRow(
                     .clickable(enabled = url != null) { onPlay(call) },
                 contentAlignment = Alignment.Center,
             ) {
+                if (playingThis) {
+                    val ringTransition =
+                        rememberInfiniteTransition(label = "play-ring")
+                    val ringScale by ringTransition.animateFloat(
+                        initialValue = 0.94f, targetValue = 1.08f,
+                        animationSpec = infiniteRepeatable(
+                            tween(900, easing = FastOutSlowInEasing),
+                            RepeatMode.Reverse),
+                        label = "play-ring-scale",
+                    )
+                    val ringAlpha by ringTransition.animateFloat(
+                        initialValue = 0.35f, targetValue = 0.9f,
+                        animationSpec = infiniteRepeatable(
+                            tween(900, easing = FastOutSlowInEasing),
+                            RepeatMode.Reverse),
+                        label = "play-ring-alpha",
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(42.dp)
+                            .graphicsLayer {
+                                scaleX = ringScale
+                                scaleY = ringScale
+                                alpha = ringAlpha
+                            }
+                            .border(
+                                2.dp,
+                                Brush.sweepGradient(
+                                    listOf(
+                                        BirdsColors.moss(dark),
+                                        BirdsColors.ochre(dark),
+                                        BirdsColors.moss(dark),
+                                    )
+                                ),
+                                CircleShape,
+                            ),
+                    )
+                }
                 Box(
                     modifier = Modifier
                         .size(36.dp)
@@ -838,11 +979,19 @@ fun CallRow(
                         )
                         isActive && isPlaying -> Icon(
                             Icons.Filled.Pause, contentDescription = null,
-                            tint = tint, modifier = Modifier.size(18.dp),
+                            tint = tint,
+                            modifier = Modifier.size(18.dp).graphicsLayer {
+                                scaleX = iconPop
+                                scaleY = iconPop
+                            },
                         )
                         else -> Icon(
                             Icons.Filled.PlayArrow, contentDescription = null,
-                            tint = tint, modifier = Modifier.size(18.dp),
+                            tint = tint,
+                            modifier = Modifier.size(18.dp).graphicsLayer {
+                                scaleX = iconPop
+                                scaleY = iconPop
+                            },
                         )
                     }
                 }
