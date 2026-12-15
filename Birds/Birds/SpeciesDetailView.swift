@@ -17,6 +17,10 @@ struct SpeciesDetailView: View {
     @EnvironmentObject var ownStickers: OwnStickerStore
     @EnvironmentObject var lifeList: LifeListStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Spring pop scales for the favorite heart / seen capsule.
+    @State private var heartScale: CGFloat = 1
+    @State private var seenScale: CGFloat = 1
     @State private var detail: SpeciesDetail?
     @State private var rangeExpanded = false
     @State private var showAllSubspecies = false
@@ -135,15 +139,21 @@ struct SpeciesDetailView: View {
             Spacer()
             seenButton
             Button {
+                pop($heartScale)
                 favorites.toggle(speciesId)
             } label: {
                 Image(systemName: favorites.contains(speciesId) ? "heart.fill" : "heart")
                     .font(.system(size: 17))
                     .foregroundStyle(Color.heart)
+                    .contentTransition(.symbolEffect(.replace))
                     .frame(width: 40, height: 40)
                     .background(Color.glassFill, in: Circle())
                     .overlay(Circle().strokeBorder(Color.glassBorder, lineWidth: 1.5))
                     .shadow(color: Color.glassShadow, radius: 8, y: 3)
+                    .scaleEffect(heartScale)
+                    .animation(reduceMotion ? nil
+                               : .spring(response: 0.35, dampingFraction: 0.5),
+                               value: favorites.contains(speciesId))
             }
             .buttonStyle(.plain)
         }
@@ -161,6 +171,7 @@ struct SpeciesDetailView: View {
     private var seenButton: some View {
         let entry = lifeList.entry(for: speciesId)
         return Button {
+            pop($seenScale)
             if entry != nil {
                 showLifeEdit = true
             } else {
@@ -170,6 +181,7 @@ struct SpeciesDetailView: View {
             HStack(spacing: 5) {
                 Image(systemName: entry != nil ? "checkmark.circle.fill" : "checkmark.circle")
                     .font(.system(size: 15))
+                    .contentTransition(.symbolEffect(.replace))
                 if let entry {
                     Text("已见过")
                         .font(.system(size: 12, weight: .bold))
@@ -187,9 +199,28 @@ struct SpeciesDetailView: View {
             .background(Color.glassFill, in: Capsule())
             .overlay(Capsule().strokeBorder(Color.glassBorder, lineWidth: 1.5))
             .shadow(color: Color.glassShadow, radius: 8, y: 3)
+            .scaleEffect(seenScale)
+            // No .animation(value: entry) here: the capsule width
+            // changes with the 已见过 + date text, and animating
+            // that would shift the heart button (layout motion).
+            // The spring pop + symbol replace carry the transition.
         }
         .buttonStyle(.plain)
         .padding(.trailing, 10)
+    }
+
+    /// Spring pop: scale overshoots to 1.18, then settles back
+    /// to 1. Reduce Motion keeps only the state switch.
+    private func pop(_ scale: Binding<CGFloat>) {
+        guard !reduceMotion else { return }
+        withAnimation(.spring(response: 0.22, dampingFraction: 0.45)) {
+            scale.wrappedValue = 1.18
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) {
+                scale.wrappedValue = 1
+            }
+        }
     }
 
     private func markSeen() {

@@ -107,6 +107,11 @@ extension LinearGradient {
     static let amberCTA = LinearGradient(
         colors: [Color(hex: 0xFFC65C), Color(hex: 0xF5A424), Color(hex: 0xF08C1E)],
         startPoint: .leading, endPoint: .trailing)
+    /// 青碧 → 晨光琥珀 brand flow (micro-interaction accents:
+    /// quiz correct border, playing-state highlights).
+    static let brandFlow = LinearGradient(
+        colors: [Color.moss, Color.priBright, Color.ochre],
+        startPoint: .topLeading, endPoint: .bottomTrailing)
 }
 
 /// IUCN badge label, localized: 「LC 无危」 / "LC Least Concern".
@@ -555,21 +560,28 @@ struct WaveformView: View {
     var tinted: Color = .ochre
     var base: Color = Color.white.opacity(0.28)
     var animating: Bool = false
+    /// While animating, played bars fill with a 青碧 → 晨光琥珀
+    /// gradient whose phase flows along the strip (one full cycle
+    /// per 20 frames = 4 s, stepped with the same 200 ms frame
+    /// rhythm as the bar heights). At rest the strip is unchanged.
+    var flowingGradient: Bool = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Discrete bar-height levels of the frame loop.
     static let levels: [Double] = [1.0, 0.55, 0.8, 0.35, 0.65, 0.45]
 
     var body: some View {
-        if animating {
+        if animating && !reduceMotion {
             TimelineView(.periodic(from: .now, by: 0.2)) { ctx in
-                barsView(frame: Int(ctx.date.timeIntervalSinceReferenceDate / 0.2))
+                barsView(frame: Int(ctx.date.timeIntervalSinceReferenceDate / 0.2),
+                         flowing: flowingGradient)
             }
         } else {
-            barsView(frame: 0)
+            barsView(frame: 0, flowing: false)
         }
     }
 
-    private func barsView(frame: Int) -> some View {
+    private func barsView(frame: Int, flowing: Bool) -> some View {
         GeometryReader { geo in
             let bars = Self.bars(seed: seed, count: barCount)
             HStack(alignment: .center, spacing: 2) {
@@ -578,14 +590,40 @@ struct WaveformView: View {
                     // frame (frame 0), so pressing play never makes
                     // the strip jump （泉 2026-11-21).
                     let level = Self.levels[(frame + i) % Self.levels.count]
+                    let played = Double(i) / Double(max(barCount, 1)) <= progress
                     RoundedRectangle(cornerRadius: 1.5)
-                        .fill(Double(i) / Double(max(barCount, 1)) <= progress ? tinted : base)
+                        .fill(flowing && played
+                              ? AnyShapeStyle(gradientBar(index: i, frame: frame))
+                              : AnyShapeStyle(played ? tinted : base))
                         .frame(width: max(2, (geo.size.width - CGFloat(barCount) * 2) / CGFloat(barCount)),
                                height: max(3, h * level * geo.size.height))
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+    }
+
+    /// Gradient slice for one bar: the bar shows the colour at its
+    /// position along a moss → amber → moss cycle, offset by the
+    /// frame phase so the colour flows along the strip while
+    /// playing. The gradient span is stretched to the full strip
+    /// width (in bar units) so each bar reads as one slice.
+    private func gradientBar(index: Int, frame: Int) -> LinearGradient {
+        let position = Double(index) / Double(max(barCount, 1))
+        let phase = Double(frame % 20) / 20.0
+        var fraction = position + phase
+        fraction -= floor(fraction)
+        let span = Double(max(barCount, 1))
+        let startX = 0.5 - fraction * span
+        return LinearGradient(
+            stops: [
+                .init(color: Color.moss, location: 0),
+                .init(color: Color.priBright, location: 0.35),
+                .init(color: Color.ochre, location: 0.65),
+                .init(color: Color.moss, location: 1),
+            ],
+            startPoint: UnitPoint(x: startX, y: 0.5),
+            endPoint: UnitPoint(x: startX + span, y: 0.5))
     }
 
     static func bars(seed: String, count: Int) -> [Double] {

@@ -9,6 +9,9 @@ struct QuizView: View {
     @EnvironmentObject var audio: AudioPlayer
     @EnvironmentObject var ownStickers: OwnStickerStore
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Horizontal shake offset for a wrong pick.
+    @State private var shakeOffset: CGFloat = 0
     @State private var quiz: BirdsAPI.Quiz?
     @State private var index = 0
     @State private var picked: String?
@@ -125,6 +128,7 @@ struct QuizView: View {
                 if picked != nil {
                     Button(LocalizedStringKey(index + 1 < total ? "下一题" : "看成绩")) {
                         picked = nil
+                        shakeOffset = 0
                         index += 1
                     }
                     .font(.system(size: 15.5, weight: .bold))
@@ -195,6 +199,7 @@ struct QuizView: View {
                 quizCorrect += 1
             } else {
                 streak = 0
+                shakeWrongPick()
             }
             audio.stop()
         } label: {
@@ -214,14 +219,19 @@ struct QuizView: View {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .fill(answered && isAnswer ? Color.dyn(0xEAF9F1, 0x14301F) : Color.glassFill)
             )
-            .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(
-                        answered && isAnswer ? Color(hex: 0x35B96F)
-                            : answered && isPicked ? Color.danger
-                            : Color.glassBorder,
-                        lineWidth: answered && (isAnswer || isPicked) ? 2 : 1.5)
-            )
+            .overlay {
+                if answered && isAnswer {
+                    // Correct: 青碧 → 晨光琥珀 gradient border
+                    // (brandFlow) instead of the old flat green.
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(LinearGradient.brandFlow, lineWidth: 2)
+                } else {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(
+                            answered && isPicked ? Color.danger : Color.glassBorder,
+                            lineWidth: answered && isPicked ? 2 : 1.5)
+                }
+            }
             .overlay(alignment: .topTrailing) {
                 if answered && isAnswer {
                     Image(systemName: "checkmark")
@@ -233,8 +243,34 @@ struct QuizView: View {
                 }
             }
             .opacity(answered && !isAnswer ? 0.45 : 1)
+            // Correct card pops slightly with a soft teal glow;
+            // wrong pick shakes (offset only). Both are
+            // transform/opacity effects — layout never moves.
+            .scaleEffect(answered && isAnswer && !reduceMotion ? 1.03 : 1)
+            .offset(x: answered && isPicked && !isAnswer ? shakeOffset : 0)
+            .shadow(color: answered && isAnswer ? Color.moss.opacity(0.35) : Color.clear,
+                    radius: answered && isAnswer ? 12 : 0, y: 4)
+            .animation(reduceMotion ? nil
+                       : .spring(response: 0.38, dampingFraction: 0.6),
+                       value: picked)
         }
         .buttonStyle(.plain)
+    }
+
+    /// Light horizontal shake for a wrong pick: −6 → 6 → −3 → 0.
+    /// Reduce Motion keeps the existing red-border feedback only.
+    private func shakeWrongPick() {
+        guard !reduceMotion else { return }
+        withAnimation(.easeInOut(duration: 0.07)) { shakeOffset = -6 }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.07) {
+            withAnimation(.easeInOut(duration: 0.07)) { shakeOffset = 6 }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.14) {
+            withAnimation(.easeInOut(duration: 0.07)) { shakeOffset = -3 }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.21) {
+            withAnimation(.easeInOut(duration: 0.07)) { shakeOffset = 0 }
+        }
     }
 
     // MARK: - Result

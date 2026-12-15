@@ -116,7 +116,8 @@ struct PlayerView: View {
                 WaveformView(seed: np.url, progress: progress, barCount: 56,
                              tinted: Color.moss,
                              base: Color(hex: 0x74C69D).opacity(0.35),
-                             animating: audio.isPlaying)
+                             animating: audio.isPlaying,
+                             flowingGradient: true)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 18)
                 // Played fraction wash + amber scan line (mock `.p-prog`).

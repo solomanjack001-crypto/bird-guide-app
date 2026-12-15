@@ -131,6 +131,11 @@ struct CallRow: View {
     /// has a dedicated 许可信息 card instead.
     var showsLicense: Bool = false
     @EnvironmentObject var audio: AudioPlayer
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Spring pop scale for the play/pause button on toggle.
+    @State private var buttonScale: CGFloat = 1
+    /// Breathing phase for the gradient ring while playing.
+    @State private var ringPulse = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -177,6 +182,7 @@ struct CallRow: View {
                         Image(systemName: icon)
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(isActive ? .white : Color.moss)
+                            .contentTransition(.symbolEffect(.replace))
                     }
                 }
                 .frame(width: 36, height: 36)
@@ -186,6 +192,33 @@ struct CallRow: View {
                         Circle().strokeBorder(Color.moss, lineWidth: 1.5)
                     }
                 }
+                // Playing: 青碧 → 晨光琥珀 gradient ring breathing
+                // around the button (scale/opacity only, no layout
+                // impact); gone the moment playback pauses.
+                .overlay {
+                    if isActive && audio.isPlaying && !reduceMotion {
+                        Circle()
+                            .strokeBorder(
+                                AngularGradient(
+                                    colors: [Color.moss, Color.priBright, Color.ochre, Color.moss],
+                                    center: .center),
+                                lineWidth: 2)
+                            .frame(width: 42, height: 42)
+                            .scaleEffect(ringPulse ? 1.10 : 1.0)
+                            .opacity(ringPulse ? 0.35 : 0.9)
+                            .onAppear {
+                                withAnimation(.easeInOut(duration: 1.1)
+                                    .repeatForever(autoreverses: true)) {
+                                    ringPulse = true
+                                }
+                            }
+                            .onDisappear { ringPulse = false }
+                    }
+                }
+                .scaleEffect(buttonScale)
+                .animation(reduceMotion ? nil
+                           : .spring(response: 0.32, dampingFraction: 0.5),
+                           value: icon)
                 // 36pt visual on a 44pt touch target.
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
@@ -236,9 +269,12 @@ struct CallRow: View {
     /// line under the strip while active.
     private var thumb: some View {
         ZStack {
-            WaveformView(seed: call.sourceRecordingId, progress: 0, barCount: 20,
+            WaveformView(seed: call.sourceRecordingId,
+                         progress: isActive && audio.isPlaying ? 1 : 0,
+                         barCount: 20,
                          tinted: Color(hex: 0x74C69D), base: Color(hex: 0x74C69D),
-                         animating: isActive && audio.isPlaying)
+                         animating: isActive && audio.isPlaying,
+                         flowingGradient: true)
                 .padding(.horizontal, 6)
         }
         .frame(width: 96, height: 30)
@@ -289,6 +325,7 @@ struct CallRow: View {
 
     private func toggle(openPlayer: Bool = false) {
         guard let url = call.playURL else { return }
+        popButton()
         if isActive {
             if openPlayer {
                 NotificationCenter.default.post(name: .openFullPlayer, object: nil)
@@ -304,6 +341,21 @@ struct CallRow: View {
                               licenseLine: call.licenseLine))
         if openPlayer {
             NotificationCenter.default.post(name: .openFullPlayer, object: nil)
+        }
+    }
+
+    /// Spring pop on toggle: scale overshoots to 1.22, then the
+    /// spring settles it back to 1. Reduce Motion keeps only the
+    /// icon/state switch.
+    private func popButton() {
+        guard !reduceMotion else { return }
+        withAnimation(.spring(response: 0.22, dampingFraction: 0.45)) {
+            buttonScale = 1.22
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) {
+                buttonScale = 1
+            }
         }
     }
 }
